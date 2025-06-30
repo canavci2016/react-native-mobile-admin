@@ -5,7 +5,7 @@ export default function NotFoundScreen() {
   return (
     <View style={styles.container}>
       <Text>This screen does not exist.</Text>
-      <Link href="/">
+      <Link href="/tabs">
         <Text>Go to home screen!</Text>
       </Link>
     </View>
