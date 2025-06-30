@@ -32,7 +32,7 @@ export default function Login() {
       const token = await AsyncStorage.getItem("token");
 
       if (token) {
-        router.replace("/");
+        router.replace("/tabs");
       }
     };
 
@@ -57,7 +57,11 @@ export default function Login() {
             "token",
             res.data?.AdminApp_Auth_login?.access_token
           );
-          router.replace("/");
+          await AsyncStorage.setItem(
+            "role",
+            res.data?.AdminApp_Auth_login?.role
+          );
+          router.replace("/tabs");
         }
       })
       .catch((err) => console.log(err.message, "err"));

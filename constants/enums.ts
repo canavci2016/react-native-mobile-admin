@@ -1,0 +1,4 @@
+export enum USER_ROLES {
+  EMPLOYEE = "EMPLOYEE",
+  COMPANY = "COMPANY",
+}

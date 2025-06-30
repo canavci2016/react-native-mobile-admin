@@ -1,5 +1,8 @@
+import { Colors } from "@/constants/Colors";
 import { AdminApp_Employee_updateProfile } from "@/graphql/employee/AdminApp_Employee_updateProfile";
+import useUserRole from "@/hooks/useUserRole";
 import { useMutation } from "@apollo/client";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
@@ -18,6 +21,7 @@ Notifications.setNotificationHandler({
 
 export default function TabLayout() {
   const [setUserDeviceToken] = useMutation(AdminApp_Employee_updateProfile);
+  const { isEmployee } = useUserRole();
   const [expoPushToken, setExpoPushToken] = useState("");
   const [channels, setChannels] = useState<Notifications.NotificationChannel[]>(
     []
@@ -27,7 +31,7 @@ export default function TabLayout() {
   >(undefined);
 
   useEffect(() => {
-    if (expoPushToken) {
+    if (expoPushToken && isEmployee) {
       setUserDeviceToken({
         variables: {
           payload: {
@@ -36,7 +40,7 @@ export default function TabLayout() {
         },
       });
     }
-  }, [expoPushToken, setUserDeviceToken]);
+  }, [expoPushToken, isEmployee, setUserDeviceToken]);
 
   async function registerForPushNotificationsAsync() {
     let token;
@@ -77,7 +81,6 @@ export default function TabLayout() {
             projectId,
           })
         ).data;
-        console.log(token);
       } catch (e) {
         token = `${e}`;
       }
@@ -115,25 +118,23 @@ export default function TabLayout() {
     };
   }, []);
 
-  console.log(expoPushToken);
-
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: "absolute",
-          },
-          default: {},
-        }),
-      }}
-    >
+    <Tabs>
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: "",
+          headerShown: true,
+          headerTitle: "Anasayfa",
+          tabBarIcon: ({ color, focused }) => (
+            <FontAwesome
+              size={28}
+              name="home"
+              color={
+                focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
+              }
+            />
+          ),
         }}
       />
     </Tabs>

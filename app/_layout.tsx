@@ -1,18 +1,5 @@
-import { setContext } from "@apollo/client/link/context";
-import { onError } from "@apollo/client/link/error";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
-import { useFonts } from "expo-font";
-import { SplashScreen, Stack, useRouter } from "expo-router";
-
-import "react-native-reanimated";
-
 import { useColorScheme } from "@/hooks/useColorScheme";
-import tamaguiConfig from "@/tamagui.config";
+import { tamaguiConfig } from "@/tamagui.config";
 import {
   ApolloClient,
   ApolloLink,
@@ -21,8 +8,22 @@ import {
   from,
   InMemoryCache,
 } from "@apollo/client";
+import { setContext } from "@apollo/client/link/context";
+import { onError } from "@apollo/client/link/error";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider,
+} from "@react-navigation/native";
 import { TamaguiProvider } from "@tamagui/core";
+import { useFonts } from "expo-font";
+import { SplashScreen, Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
+
+import "react-native-reanimated";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const router = useRouter();
@@ -88,7 +89,7 @@ export default function RootLayout() {
   });
 
   const client = new ApolloClient({
-    link: from([httpLink, authLink, logLink, errorLink]),
+    link: from([authLink, errorLink, httpLink, logLink]),
     cache: new InMemoryCache({
       addTypename: false,
       resultCaching: false,
@@ -132,7 +133,7 @@ export default function RootLayout() {
       <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
         <ApolloProvider client={client}>
           <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="tabs" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ headerShown: false }} />
             <Stack.Screen name="+not-found" options={{ headerShown: false }} />
           </Stack>
