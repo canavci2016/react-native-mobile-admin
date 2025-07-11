@@ -37,20 +37,20 @@
           "backgroundColor": "#ffffff"
         }
       ],
+      "expo-web-browser",
       [
         "expo-build-properties",
         {
           "android": {
-            "compileSdkVersion": 23,
-            "targetSdkVersion": 23,
-            "buildToolsVersion": "23.0.0"
+            "minSdkVersion": 24,
+            "compileSdkVersion": 35,
+            "targetSdkVersion": 34
           },
           "ios": {
             "deploymentTarget": "15.1"
           }
         }
-      ],
-      "expo-web-browser"
+      ]
     ],
     "experiments": {
       "typedRoutes": true
