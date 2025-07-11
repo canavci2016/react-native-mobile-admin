@@ -37,6 +37,19 @@
           "backgroundColor": "#ffffff"
         }
       ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 23,
+            "targetSdkVersion": 23,
+            "buildToolsVersion": "23.0.0"
+          },
+          "ios": {
+            "deploymentTarget": "15.1"
+          }
+        }
+      ],
       "expo-web-browser"
     ],
     "experiments": {
