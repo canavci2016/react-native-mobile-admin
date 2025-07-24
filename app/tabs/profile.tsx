@@ -1,4 +1,4 @@
-import Container from "@/components/containers/Container";
+import ScrollContainer from "@/components/containers/ScrollContainer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -14,8 +14,8 @@ export default function ProfileScreen() {
   };
 
   return (
-    <Container>
+    <ScrollContainer>
       <Text onPress={handleLogout}>Çıkış Yap</Text>
-    </Container>
+    </ScrollContainer>
   );
 }

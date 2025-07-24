@@ -5,7 +5,7 @@ import useUserRole from "@/hooks/useUserRole";
 import { Appointment } from "@/interfaces/Appointment";
 import { Text, View } from "@tamagui/core";
 import { useEffect, useState } from "react";
-import { FlatList, StatusBar, StyleSheet } from "react-native";
+import { FlatList, StyleSheet } from "react-native";
 
 export default function HomeScreen() {
   const [appointmentList, setAppointmentList] = useState<Appointment[] | []>(
@@ -32,11 +32,25 @@ export default function HomeScreen() {
     }
   }, [employeeData, companyData]);
 
-  type ItemProps = { title: string };
+  type ItemProps = { item: Appointment };
 
-  const Item = ({ title }: ItemProps) => (
+  const Item = ({ item }: ItemProps) => (
     <View style={styles.item}>
-      <Text style={styles.title}>{title}</Text>
+      <View style={styles.itemRow}>
+        <Text style={styles.itemRowLeft}>Çalışan : </Text>
+        <View style={styles.itemRowRight}>
+          <Text style={styles.title}>{item.employee.name}</Text>
+          <Text style={styles.title}>{item.employee.lastName}</Text>
+        </View>
+      </View>
+
+      <View style={styles.itemRow}>
+        <Text style={styles.itemRowLeft}>Kullanıcı : </Text>
+        <View style={styles.itemRowRight}>
+          <Text style={styles.title}>{item.user.name}</Text>
+          <Text style={styles.title}>{item.user.lastName}</Text>
+        </View>
+      </View>
     </View>
   );
 
@@ -44,7 +58,7 @@ export default function HomeScreen() {
     <Container>
       <FlatList
         data={appointmentList}
-        renderItem={({ item }) => <Item title={item.status} />}
+        renderItem={({ item }) => <Item item={item} />}
         keyExtractor={(item) => item.id!}
       />
     </Container>
@@ -52,17 +66,30 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    marginTop: StatusBar.currentHeight || 0,
-  },
   item: {
-    backgroundColor: "#f9c2ff",
-    padding: 20,
-    marginVertical: 8,
-    marginHorizontal: 16,
+    flex: 1,
+    flexDirection: "column",
+    gap: 10,
+    borderWidth: 1,
+    borderColor: "#DDDDDD",
+    padding: 12,
+    borderRadius: 12,
+  },
+  itemRow: {
+    flex: 5,
+    flexDirection: "row",
+    gap: 10,
+  },
+  itemRowLeft: {
+    flex: 7,
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+  itemRowRight: {
+    flexDirection: "row",
+    gap: 10,
   },
   title: {
-    fontSize: 32,
+    fontSize: 16,
   },
 });
