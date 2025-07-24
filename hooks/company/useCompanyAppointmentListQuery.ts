@@ -1,0 +1,69 @@
+import { gql, useLazyQuery } from "@apollo/client";
+
+export const AdminApp_Company_Appointment_list = gql`
+  query AdminApp_Company_Appointment_list(
+    $employeeId: String
+    $endDate: String
+    $startDate: String
+    $status: UserEmployeeAppointmentStatus
+    $userId: String
+  ) {
+    AdminApp_Company_Appointment_list(
+      employeeId: $employeeId
+      endDate: $endDate
+      startDate: $startDate
+      status: $status
+      userId: $userId
+    ) {
+      id
+      status
+      user {
+        id
+        lastName
+        name
+        userName
+      }
+      userId
+      comment
+      employee {
+        id
+        name
+        lastName
+        userName
+      }
+      employeeAvailability {
+        id
+        startTime
+        endTime
+        employeeId
+        availableDate
+      }
+    }
+  }
+`;
+
+export const useCompanyAppointmentListQuery = (
+  employeeId?: string,
+  startDate?: string,
+  endDate?: string,
+  status?: string,
+  userId?: string
+) => {
+  const [getCompanyAppointmentList, { data }] = useLazyQuery(
+    AdminApp_Company_Appointment_list,
+    {
+      variables: {
+        employeeId,
+        startDate,
+        endDate,
+        status,
+        userId,
+      },
+    }
+  );
+
+  return {
+    getCompanyAppointmentList,
+    data: data?.AdminApp_Company_Appointment_list,
+  };
+};

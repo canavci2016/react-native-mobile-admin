@@ -3,7 +3,11 @@ import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 export default function LoadingOverlay() {
   return (
-    <BlurView intensity={100} tint="light" style={StyleSheet.absoluteFill}>
+    <BlurView
+      intensity={100}
+      tint="light"
+      style={[StyleSheet.absoluteFill, { zIndex: 999 }]}
+    >
       <View style={styles.centered}>
         <ActivityIndicator size="large" color="#000" />
       </View>

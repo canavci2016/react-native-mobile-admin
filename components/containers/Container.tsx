@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
-import { ScrollView, View } from "tamagui";
+import { StatusBar } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView } from "tamagui";
 
 type ContainerProps = {
   children: ReactNode;
@@ -11,16 +13,20 @@ export default function Container({
   isCentered = false,
 }: ContainerProps) {
   return (
-    <View
-      style={{
-        display: "flex",
-        flex: 1,
-        justifyContent: isCentered ? "center" : "flex-start",
-        alignItems: isCentered ? "center" : "flex-start",
-        backgroundColor: "#FFFFFF",
-      }}
-    >
-      <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>
-    </View>
+    <>
+      <StatusBar barStyle="default" />
+      <SafeAreaView
+        style={{
+          display: "flex",
+          flex: 1,
+          justifyContent: isCentered ? "center" : "flex-start",
+          alignItems: isCentered ? "center" : "flex-start",
+          backgroundColor: "#FFFFFF",
+          padding: 12,
+        }}
+      >
+        <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>
+      </SafeAreaView>
+    </>
   );
 }

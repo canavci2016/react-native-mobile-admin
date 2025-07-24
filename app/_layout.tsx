@@ -8,6 +8,7 @@ import {
   from,
   InMemoryCache,
 } from "@apollo/client";
+import { loadDevMessages, loadErrorMessages } from "@apollo/client/dev";
 import { setContext } from "@apollo/client/link/context";
 import { onError } from "@apollo/client/link/error";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -17,8 +18,7 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import { TamaguiProvider } from "@tamagui/core";
-import { useFonts } from "expo-font";
-import { SplashScreen, Stack, useRouter } from "expo-router";
+import { SplashScreen, Stack, usePathname, useRouter } from "expo-router";
 import { useEffect } from "react";
 
 import "react-native-reanimated";
@@ -28,10 +28,30 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const router = useRouter();
   const colorScheme = useColorScheme();
+  const pathName = usePathname();
 
-  const [loaded] = useFonts({
-    SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
-  });
+  const _DEV_ = process.env.NODE_ENV !== "production";
+
+  if (_DEV_) {
+    loadDevMessages();
+    loadErrorMessages();
+  }
+
+  useEffect(() => {
+    SplashScreen.hideAsync();
+  }, []);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const token = await AsyncStorage.getItem("token");
+
+      if (!token) {
+        router.replace("/login");
+      }
+    };
+
+    checkAuth();
+  }, [pathName]);
 
   const removeToken = async () => {
     await AsyncStorage.removeItem("token");
@@ -89,7 +109,7 @@ export default function RootLayout() {
   });
 
   const client = new ApolloClient({
-    link: from([authLink, errorLink, httpLink, logLink]),
+    link: from([logLink, authLink, errorLink, httpLink]),
     cache: new InMemoryCache({
       addTypename: false,
       resultCaching: false,
@@ -108,31 +128,11 @@ export default function RootLayout() {
     },
   });
 
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      const token = await AsyncStorage.getItem("token");
-
-      if (!token) {
-        router.replace("/login");
-      }
-    };
-
-    checkAuth();
-  }, [router]);
-
-  if (!loaded) return null;
-
   return (
     <TamaguiProvider config={tamaguiConfig} defaultTheme={colorScheme!}>
       <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
         <ApolloProvider client={client}>
-          <Stack>
+          <Stack initialRouteName="tabs">
             <Stack.Screen name="tabs" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ headerShown: false }} />
             <Stack.Screen name="+not-found" options={{ headerShown: false }} />
