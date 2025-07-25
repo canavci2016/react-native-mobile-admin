@@ -22,6 +22,7 @@ import { SplashScreen, Stack, usePathname, useRouter } from "expo-router";
 import { useEffect } from "react";
 
 import "react-native-reanimated";
+import { PortalProvider } from "tamagui";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -46,15 +47,21 @@ export default function RootLayout() {
       const token = await AsyncStorage.getItem("token");
 
       if (!token) {
-        router.replace("/login");
+        redirectToLogin();
       }
     };
 
     checkAuth();
-  }, [pathName]);
+  }, []);
 
   const removeToken = async () => {
     await AsyncStorage.removeItem("token");
+  };
+
+  const redirectToLogin = () => {
+    if (pathName != "/login") {
+      router.push("/login");
+    }
   };
 
   const errorLink = onError(({ graphQLErrors, networkError }) => {
@@ -62,7 +69,7 @@ export default function RootLayout() {
       for (const err of graphQLErrors) {
         if (err.extensions?.code === "UNAUTHENTICATED") {
           removeToken();
-          router.push("/login"); // veya logout işlemi yapılabilir
+          redirectToLogin();
         }
       }
     }
@@ -72,7 +79,7 @@ export default function RootLayout() {
       "statusCode" in networkError &&
       networkError.statusCode === 401
     ) {
-      router.push("/login");
+      redirectToLogin();
     }
   });
 
@@ -131,13 +138,19 @@ export default function RootLayout() {
   return (
     <TamaguiProvider config={tamaguiConfig} defaultTheme={colorScheme!}>
       <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-        <ApolloProvider client={client}>
-          <Stack initialRouteName="tabs">
-            <Stack.Screen name="tabs" options={{ headerShown: false }} />
-            <Stack.Screen name="login" options={{ headerShown: false }} />
-            <Stack.Screen name="+not-found" options={{ headerShown: false }} />
-          </Stack>
-        </ApolloProvider>
+        <PortalProvider shouldAddRootHost>
+          <ApolloProvider client={client}>
+            <Stack initialRouteName="tabs">
+              <Stack.Screen name="index" options={{ headerShown: false }} />
+              <Stack.Screen name="tabs" options={{ headerShown: false }} />
+              <Stack.Screen name="login" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="+not-found"
+                options={{ headerShown: false }}
+              />
+            </Stack>
+          </ApolloProvider>
+        </PortalProvider>
       </ThemeProvider>
     </TamaguiProvider>
   );

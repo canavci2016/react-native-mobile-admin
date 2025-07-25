@@ -43,7 +43,7 @@ export default function TabLayout() {
                     : Colors.tabIcons.secondary,
                 }}
               >
-                Rezervasyonlarım
+                Randevu
               </Text>
             );
           },

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import React = require("react");
 
 type ContainerProps = {
   children: ReactNode;
@@ -12,7 +13,7 @@ export default function Container({
   isCentered = false,
 }: ContainerProps) {
   return (
-    <>
+    <React.Fragment>
       <StatusBar barStyle="default" />
       <SafeAreaView
         style={{
@@ -26,6 +27,6 @@ export default function Container({
       >
         {children}
       </SafeAreaView>
-    </>
+    </React.Fragment>
   );
 }

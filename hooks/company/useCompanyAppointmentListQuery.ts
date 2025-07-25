@@ -17,6 +17,7 @@ export const AdminApp_Company_Appointment_list = gql`
     ) {
       id
       status
+      createdAt
       user {
         id
         lastName
@@ -49,7 +50,7 @@ export const useCompanyAppointmentListQuery = (
   status?: string,
   userId?: string
 ) => {
-  const [getCompanyAppointmentList, { data }] = useLazyQuery(
+  const [getCompanyAppointmentList, { data, refetch, loading }] = useLazyQuery(
     AdminApp_Company_Appointment_list,
     {
       variables: {
@@ -63,7 +64,9 @@ export const useCompanyAppointmentListQuery = (
   );
 
   return {
-    getCompanyAppointmentList,
     data: data?.AdminApp_Company_Appointment_list,
+    getCompanyAppointmentList,
+    refetch,
+    loading,
   };
 };
