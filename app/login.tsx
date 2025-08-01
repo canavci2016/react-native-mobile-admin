@@ -7,7 +7,7 @@ import { useMutation } from "@apollo/client";
 import { yupResolver } from "@hookform/resolvers/yup";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
-import React, { useEffect } from "react";
+import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Text, useWindowDimensions, View } from "tamagui";
 import * as yup from "yup";
@@ -26,18 +26,6 @@ export default function Login() {
   const router = useRouter();
   const [loginUser, { loading, error }] = useMutation(AdminApp_Auth_login);
   const { width } = useWindowDimensions();
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      const token = await AsyncStorage.getItem("token");
-
-      if (token) {
-        router.replace("/tabs");
-      }
-    };
-
-    checkAuth();
-  }, [router]);
 
   const { handleSubmit, control } = useForm<FormType>({
     defaultValues: {

@@ -48,6 +48,8 @@ export default function RootLayout() {
 
       if (!token) {
         redirectToLogin();
+      } else {
+        redirectToHome();
       }
     };
 
@@ -60,7 +62,13 @@ export default function RootLayout() {
 
   const redirectToLogin = () => {
     if (pathName != "/login") {
-      router.push("/login");
+      router.replace("/login");
+    }
+  };
+
+  const redirectToHome = () => {
+    if (pathName == "/login") {
+      router.replace("/");
     }
   };
 
