@@ -1,7 +1,6 @@
 import { Colors } from "@/constants/Colors";
 import { AdminApp_Employee_updateProfile } from "@/graphql/employee/AdminApp_Employee_updateProfile";
 import { usePushNotification } from "@/hooks/usePushNotification";
-import useUserRole from "@/hooks/useUserRole";
 import { useMutation } from "@apollo/client";
 import Feather from "@expo/vector-icons/Feather";
 
@@ -12,11 +11,10 @@ import { Text } from "tamagui";
 
 export default function TabLayout() {
   const [setUserDeviceToken] = useMutation(AdminApp_Employee_updateProfile);
-  const { isEmployee } = useUserRole();
   const { expoPushToken } = usePushNotification();
 
   useEffect(() => {
-    if (expoPushToken && isEmployee) {
+    if (expoPushToken) {
       setUserDeviceToken({
         variables: {
           payload: {
@@ -25,7 +23,7 @@ export default function TabLayout() {
         },
       });
     }
-  }, [expoPushToken, isEmployee, setUserDeviceToken]);
+  }, [expoPushToken, setUserDeviceToken]);
 
   return (
     <Tabs>
