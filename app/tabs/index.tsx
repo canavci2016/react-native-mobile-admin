@@ -5,11 +5,14 @@ import { useCompanyAppointmentListQuery } from "@/hooks/company/useCompanyAppoin
 import { useEmployeeAppointmentListQuery } from "@/hooks/employee/useEmployeeAppointmentListQuery";
 import useUserRole from "@/hooks/useUserRole";
 import { Appointment } from "@/interfaces/Appointment";
+import { useRouter } from "expo-router";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import { FlatList } from "react-native";
+import { Button, XStack } from "tamagui";
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [appointmentList, setAppointmentList] = useState<Appointment[] | []>(
     []
   );
@@ -58,6 +61,20 @@ export default function HomeScreen() {
   return (
     <Container>
       {(employeeLoading || companyLoading) && <LoadingOverlay />}
+      <XStack
+        display="flex"
+        justify={"space-between"}
+        gap={"$2"}
+        marginBlockStart={"$4"}
+        marginBlockEnd={"$4"}
+      >
+        <Button flex={1} onPress={() => router.push("/new-appointment")}>
+          Yeni Randevu
+        </Button>
+        <Button flex={1} onPress={() => router.push("/availability")}>
+          Müsaitlik
+        </Button>
+      </XStack>
       <FlatList
         showsVerticalScrollIndicator={false}
         data={appointmentList}

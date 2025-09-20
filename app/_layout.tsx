@@ -1,16 +1,8 @@
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { tamaguiConfig } from "@/tamagui.config";
-import {
-  ApolloClient,
-  ApolloLink,
-  ApolloProvider,
-  createHttpLink,
-  from,
-  InMemoryCache,
-} from "@apollo/client";
-import { loadDevMessages, loadErrorMessages } from "@apollo/client/dev";
-import { setContext } from "@apollo/client/link/context";
-import { onError } from "@apollo/client/link/error";
+import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
+import { SetContextLink } from "@apollo/client/link/context";
+import { ApolloProvider } from "@apollo/client/react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   DarkTheme,
@@ -31,13 +23,6 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const pathName = usePathname();
 
-  const _DEV_ = process.env.NODE_ENV !== "production";
-
-  if (_DEV_) {
-    loadDevMessages();
-    loadErrorMessages();
-  }
-
   useEffect(() => {
     SplashScreen.hideAsync();
   }, []);
@@ -56,10 +41,6 @@ export default function RootLayout() {
     checkAuth();
   }, []);
 
-  const removeToken = async () => {
-    await AsyncStorage.removeItem("token");
-  };
-
   const redirectToLogin = () => {
     if (pathName != "/login") {
       router.replace("/login");
@@ -72,34 +53,16 @@ export default function RootLayout() {
     }
   };
 
-  const errorLink = onError(({ graphQLErrors, networkError }) => {
-    if (graphQLErrors) {
-      for (const err of graphQLErrors) {
-        if (err.extensions?.code === "UNAUTHENTICATED") {
-          removeToken();
-          redirectToLogin();
-        }
-      }
-    }
-
-    if (
-      networkError &&
-      "statusCode" in networkError &&
-      networkError.statusCode === 401
-    ) {
-      redirectToLogin();
-    }
-  });
-
-  const httpLink = createHttpLink({
+  const httpLink = new HttpLink({
     uri: process.env.EXPO_PUBLIC_API_URL,
     credentials: "include",
   });
 
-  const authLink = setContext(async (_, { headers }) => {
+  const authLink = new SetContextLink(async ({ headers }) => {
     const token = await AsyncStorage.getItem("token");
 
     const companySecretKey = process.env.EXPO_PUBLIC_COMPANY_SECRET_KEY;
+
     return {
       headers: {
         ...headers,
@@ -109,38 +72,11 @@ export default function RootLayout() {
     };
   });
 
-  const logLink = new ApolloLink((operation, forward) => {
-    const headers = operation.getContext().headers;
-
-    console.log(`[GraphQL Request] ${operation.operationName}`);
-    console.log("Request Headers:", headers);
-    console.log("Request Variables:", operation.variables);
-    console.log("Query:", operation.query?.loc?.source?.body);
-
-    return forward(operation).map((result) => {
-      console.log(`[GraphQL Response] ${operation.operationName}`, result);
-      return result;
-    });
-  });
+  const cache = new InMemoryCache();
 
   const client = new ApolloClient({
-    link: from([logLink, authLink, errorLink, httpLink]),
-    cache: new InMemoryCache({
-      addTypename: false,
-      resultCaching: false,
-    }),
-    connectToDevTools: true,
-    defaultOptions: {
-      watchQuery: {
-        fetchPolicy: "no-cache",
-      },
-      query: {
-        fetchPolicy: "no-cache",
-      },
-      mutate: {
-        fetchPolicy: "no-cache",
-      },
-    },
+    link: authLink.concat(httpLink),
+    cache,
   });
 
   return (
@@ -152,6 +88,14 @@ export default function RootLayout() {
               <Stack.Screen name="index" options={{ headerShown: false }} />
               <Stack.Screen name="tabs" options={{ headerShown: false }} />
               <Stack.Screen name="login" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="availability"
+                options={{ headerShown: true, headerTitle: "Müsaitlik" }}
+              />
+              <Stack.Screen
+                name="new-appointment"
+                options={{ headerShown: true, headerTitle: "Yeni Randevu" }}
+              />
               <Stack.Screen
                 name="+not-found"
                 options={{ headerShown: false }}

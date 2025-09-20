@@ -1,7 +1,6 @@
-import { ReactNode } from "react";
+import React, { ReactNode } from "react";
 import { StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import React = require("react");
 
 type ContainerProps = {
   children: ReactNode;

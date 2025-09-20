@@ -1,4 +1,5 @@
-import { gql, useMutation } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 
 export const AdminApp_Company_Appointment_reject = gql`
   mutation AdminApp_Company_Appointment_reject($comment: String, $id: String!) {
@@ -7,7 +8,7 @@ export const AdminApp_Company_Appointment_reject = gql`
 `;
 
 export const useCompanyAppointmentRejectMutation = () => {
-  const [rejectCompanyAppointment, { data, loading }] = useMutation(
+  const [rejectCompanyAppointment, { data, loading }] = useMutation<any>(
     AdminApp_Company_Appointment_reject
   );
 

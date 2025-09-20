@@ -1,4 +1,5 @@
-import { gql, useLazyQuery } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useLazyQuery } from "@apollo/client/react";
 
 export const AdminApp_Company_getProfile = gql`
   query AdminApp_Company_getProfile {
@@ -12,7 +13,7 @@ export const AdminApp_Company_getProfile = gql`
 `;
 
 export const useCompanyGetProfileQuery = () => {
-  const [getCompanyProfile, { data, loading }] = useLazyQuery(
+  const [getCompanyProfile, { data, loading }] = useLazyQuery<any>(
     AdminApp_Company_getProfile
   );
 

@@ -3,7 +3,7 @@ import KeyboardAvoidingContainer from "@/components/containers/KeyboardAvoidingC
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import TextInput from "@/components/inputs/TextInput";
 import { AdminApp_Auth_login } from "@/graphql/users/AdminApp_Auth_login";
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
@@ -24,7 +24,7 @@ type FormType = {
 
 export default function Login() {
   const router = useRouter();
-  const [loginUser, { loading, error }] = useMutation(AdminApp_Auth_login);
+  const [loginUser, { loading, error }] = useMutation<any>(AdminApp_Auth_login);
   const { width } = useWindowDimensions();
 
   const { handleSubmit, control } = useForm<FormType>({

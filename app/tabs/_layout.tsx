@@ -1,7 +1,7 @@
 import { Colors } from "@/constants/Colors";
 import { AdminApp_Employee_updateProfile } from "@/graphql/employee/AdminApp_Employee_updateProfile";
 import { usePushNotification } from "@/hooks/usePushNotification";
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import Feather from "@expo/vector-icons/Feather";
 
 import AntDesign from "@expo/vector-icons/AntDesign";
@@ -48,6 +48,35 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Feather
               name="calendar"
+              size={24}
+              color={
+                focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
+              }
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="packages"
+        options={{
+          headerShown: false,
+          headerTitle: "Paketler",
+          tabBarLabel: ({ color, focused }) => {
+            return (
+              <Text
+                style={{
+                  color: focused
+                    ? Colors.tabIcons.primary
+                    : Colors.tabIcons.secondary,
+                }}
+              >
+                Paketler
+              </Text>
+            );
+          },
+          tabBarIcon: ({ color, focused }) => (
+            <Feather
+              name="package"
               size={24}
               color={
                 focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary

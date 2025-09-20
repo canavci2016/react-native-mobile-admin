@@ -1,4 +1,5 @@
-import { gql, useLazyQuery } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useLazyQuery } from "@apollo/client/react";
 
 export const AdminApp_Employee_Appointment_list = gql`
   query AdminApp_Employee_Appointment_list(
@@ -50,9 +51,8 @@ export const useEmployeeAppointmentListQuery = (
   status?: string,
   userId?: string
 ) => {
-  const [getEmployeeAppointmentList, { data, refetch, loading }] = useLazyQuery(
-    AdminApp_Employee_Appointment_list,
-    {
+  const [getEmployeeAppointmentList, { data, refetch, loading }] =
+    useLazyQuery<any>(AdminApp_Employee_Appointment_list, {
       variables: {
         employeeId,
         startDate,
@@ -60,8 +60,7 @@ export const useEmployeeAppointmentListQuery = (
         status,
         userId,
       },
-    }
-  );
+    });
 
   return {
     data: data?.AdminApp_Employee_Appointment_list,
