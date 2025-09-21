@@ -2,13 +2,19 @@ import EmployeeAvailabilityCalendar from "@/components/availability/employee-ava
 import EmployeeListSelect from "@/components/availability/employee-list-select";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View } from "tamagui";
 
 const Availability = () => {
   const [val, setVal] = useState("");
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (items && items.length > 0) {
+      setVal(items[0]?.id);
+    }
+  }, [items]);
 
   return (
     <Container>

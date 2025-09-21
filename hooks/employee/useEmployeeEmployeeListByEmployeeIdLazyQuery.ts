@@ -32,7 +32,7 @@ export const AdminApp_Employee_Availability_list = gql`
 `;
 
 export const useEmployeeEmployeeListByEmployeeIdLazyQuery = () => {
-  const [getEmployeeListById, { data, loading }] = useLazyQuery<any>(
+  const [getEmployeeListById, { data, loading, refetch }] = useLazyQuery<any>(
     AdminApp_Employee_Availability_list
   );
 
@@ -40,5 +40,6 @@ export const useEmployeeEmployeeListByEmployeeIdLazyQuery = () => {
     data: data?.AdminApp_Employee_Availability_list,
     getEmployeeListById,
     loading,
+    refetch,
   };
 };

@@ -1,22 +1,27 @@
 import { Colors } from "@/constants/Colors";
 import {
-  TextInput as ReactNativeTextInput,
+  StyleProp,
   StyleSheet,
   Text,
   TextInputProps,
   useWindowDimensions,
   View,
+  ViewStyle,
 } from "react-native";
+import { Input } from "tamagui";
 
 interface Props extends TextInputProps {
   error?: string;
+  containerStyle?: StyleProp<ViewStyle>;
+  label?: string;
 }
 
 export default function TextInput({ error, ...props }: Props) {
   const { width } = useWindowDimensions();
   return (
-    <View style={styles.container}>
-      <ReactNativeTextInput
+    <View style={[styles.container, props.containerStyle]}>
+      {props.label && <Text style={{ marginBottom: 6 }}>{props.label}</Text>}
+      <Input
         {...props}
         autoCapitalize="none"
         placeholderTextColor={Colors.textInput.placeHolderColor}
@@ -28,6 +33,7 @@ export default function TextInput({ error, ...props }: Props) {
               ? Colors.textInput.errorColor
               : Colors.textInput.borderColor,
           },
+          props.style,
         ]}
       />
       {error && <Text style={styles.error}>{error}</Text>}

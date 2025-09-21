@@ -38,21 +38,16 @@ export default function Login() {
   const onSubmit = (values: FormType) => {
     loginUser({
       variables: { userName: values.userName, password: values.password },
-    })
-      .then(async (res) => {
-        if (res.data?.AdminApp_Auth_login) {
-          await AsyncStorage.setItem(
-            "token",
-            res.data?.AdminApp_Auth_login?.access_token
-          );
-          await AsyncStorage.setItem(
-            "role",
-            res.data?.AdminApp_Auth_login?.role
-          );
-          router.replace("/tabs");
-        }
-      })
-      .catch((err) => console.log(err.message, "err"));
+    }).then(async (res) => {
+      if (res.data?.AdminApp_Auth_login) {
+        await AsyncStorage.setItem(
+          "token",
+          res.data?.AdminApp_Auth_login?.access_token
+        );
+        await AsyncStorage.setItem("role", res.data?.AdminApp_Auth_login?.role);
+        router.replace("/tabs");
+      }
+    });
   };
 
   return (
