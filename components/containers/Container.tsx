@@ -18,8 +18,8 @@ export default function Container({
         style={{
           display: "flex",
           flex: 1,
-          justifyContent: isCentered ? "center" : undefined,
-          alignItems: isCentered ? "center" : undefined,
+          justifyContent: isCentered ? "center" : "flex-start",
+          alignItems: isCentered ? "center" : "flex-start",
           backgroundColor: "#FFFFFF",
           padding: 12,
         }}

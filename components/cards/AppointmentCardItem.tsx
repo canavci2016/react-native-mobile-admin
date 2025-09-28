@@ -403,6 +403,7 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
           flex: 1,
           justifyContent: "space-between",
           alignItems: "center",
+          width: "100%",
         }}
       >
         <Text
@@ -503,6 +504,7 @@ const styles = StyleSheet.create({
     borderColor: "#DDDDDD",
     padding: 12,
     borderRadius: 12,
+    width: "100%",
   },
 });
 

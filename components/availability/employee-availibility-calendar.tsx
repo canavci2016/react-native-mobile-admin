@@ -2,21 +2,37 @@ import { useCompanyEmployeeListByEmployeeIdLazyQuery } from "@/hooks/company/use
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
 import useUserRole from "@/hooks/useUserRole";
 import moment from "moment";
-import "moment/locale/tr";
 import React, { useEffect, useState } from "react";
 import { FlatList, TouchableOpacity } from "react-native";
 import { Text, View } from "tamagui";
+import AvailabilityAddModal from "./availability-add-modal";
 import AvailabilityDeleteModal from "./availability-delete-modal";
 import AvailabilityEditModal from "./availability-edit-modal";
+import EmployeeListSelect from "./employee-list-select";
+
 moment.locale("tr");
 
 type EmployeeAvailabilityCalendarProps = {
   employeeId: string;
+  items: any;
+  setSelectedDate: any;
+  selectedDate: any;
+  setVal: any;
+  val: any;
+  setItems: any;
+  setIsLoading: any;
   setIsEmployeeAvailabilityLoading: any;
 };
 
 export default function EmployeeAvailabilityCalendar({
   employeeId,
+  setSelectedDate,
+  items,
+  selectedDate,
+  setVal,
+  val,
+  setIsLoading,
+  setItems,
   setIsEmployeeAvailabilityLoading,
 }: EmployeeAvailabilityCalendarProps) {
   const { isCompany, isLoading } = useUserRole();
@@ -45,15 +61,15 @@ export default function EmployeeAvailabilityCalendar({
         getCompanyEmployeeListById({
           variables: {
             employeeId,
-            startDate: moment(startDate).format("YYYY-MM-DD"),
-            endDate: moment(startDate).add("days", 1).format("YYYY-MM-DD"),
+            startDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
+            endDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
           },
         }).finally(() => setIsEmployeeAvailabilityLoading(false));
       } else {
         getEmployeeListById({
           variables: {
-            startDate: moment(startDate).format("YYYY-MM-DD"),
-            endDate: moment(startDate).add("days", 1).format("YYYY-MM-DD"),
+            startDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
+            endDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
           },
         }).finally(() => setIsEmployeeAvailabilityLoading(false));
       }
@@ -61,11 +77,11 @@ export default function EmployeeAvailabilityCalendar({
   }, [isLoading, employeeId, startDate]);
 
   useEffect(() => {
-    if (employeeAvailability && employeeAvailability?.length > 0) {
+    if (employeeAvailability) {
       setData(employeeAvailability);
     }
 
-    if (companyAvailability && companyAvailability?.length > 0) {
+    if (companyAvailability) {
       setData(companyAvailability);
     }
   }, [employeeAvailability, companyAvailability]);
@@ -84,6 +100,7 @@ export default function EmployeeAvailabilityCalendar({
       <TouchableOpacity
         onPress={() => {
           setStartDate(item);
+          setSelectedDate(item);
           setSelectedTime(null);
         }}
         style={{
@@ -214,24 +231,43 @@ export default function EmployeeAvailabilityCalendar({
   };
 
   return (
-    <View>
+    <View
+      style={{
+        width: "100%",
+      }}
+    >
+      <AvailabilityAddModal
+        employees={items}
+        selectedDate={selectedDate}
+        refetch={isCompany ? refetchCompany : refetchEmployee}
+      />
+      <EmployeeListSelect
+        setVal={setVal}
+        val={val}
+        items={items}
+        setItems={setItems}
+        setIsEmployeeListLoading={setIsLoading}
+      />
       <FlatList
         horizontal
         data={days}
         keyExtractor={(item) => item}
         renderItem={renderItem}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 10, paddingVertical: 10 }}
+        contentContainerStyle={{
+          paddingHorizontal: 10,
+          paddingVertical: 10,
+          marginBlockEnd: 20,
+        }}
       />
       <FlatList
         data={data}
+        ListEmptyComponent={
+          <Text style={{ textAlign: "center" }}>İçerik bulunamadı</Text>
+        }
         keyExtractor={(item) => item?.id}
         showsHorizontalScrollIndicator={false}
         renderItem={renderTimeItem}
-        contentContainerStyle={{
-          paddingHorizontal: 10,
-          paddingVertical: 30,
-        }}
       />
     </View>
   );

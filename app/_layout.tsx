@@ -77,6 +77,9 @@ export default function RootLayout() {
   const client = new ApolloClient({
     link: authLink.concat(httpLink),
     cache,
+    devtools: {
+      enabled: true,
+    },
   });
 
   return (

@@ -27,7 +27,7 @@ export default function TimeInput({
     if (event.type === "set" && selectedDate) {
       onValueChange(selectedDate);
     }
-    setShow(false); // her durumda kapat
+    setShow(false);
   };
 
   return (
@@ -51,6 +51,9 @@ export default function TimeInput({
 
       {show && (
         <DateTimePicker
+          locale="tr"
+          display="spinner"
+          minuteInterval={15}
           value={value}
           mode="time"
           is24Hour={true}

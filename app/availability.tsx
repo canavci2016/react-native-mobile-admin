@@ -1,14 +1,13 @@
 import EmployeeAvailabilityCalendar from "@/components/availability/employee-availibility-calendar";
-import EmployeeListSelect from "@/components/availability/employee-list-select";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import React, { useEffect, useState } from "react";
-import { View } from "tamagui";
 
 const Availability = () => {
   const [val, setVal] = useState("");
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedDate, setSelectedDate] = useState();
 
   useEffect(() => {
     if (items && items.length > 0) {
@@ -19,19 +18,17 @@ const Availability = () => {
   return (
     <Container>
       {isLoading && <LoadingOverlay />}
-      <View flex={1} items={"flex-start"}>
-        <EmployeeListSelect
-          setVal={setVal}
-          val={val}
-          items={items}
-          setItems={setItems}
-          setIsEmployeeListLoading={setIsLoading}
-        />
-        <EmployeeAvailabilityCalendar
-          employeeId={val}
-          setIsEmployeeAvailabilityLoading={setIsLoading}
-        />
-      </View>
+      <EmployeeAvailabilityCalendar
+        setIsLoading={setIsLoading}
+        items={items}
+        setVal={setVal}
+        val={val}
+        setItems={setItems}
+        selectedDate={selectedDate}
+        employeeId={val}
+        setSelectedDate={setSelectedDate}
+        setIsEmployeeAvailabilityLoading={setIsLoading}
+      />
     </Container>
   );
 };
