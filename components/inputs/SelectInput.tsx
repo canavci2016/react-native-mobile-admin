@@ -58,11 +58,7 @@ export default function SelectInput({
               () =>
                 options?.map((item, i) => {
                   return (
-                    <Select.Item
-                      index={i}
-                      key={item[labelKey]}
-                      value={item[valueKey]}
-                    >
+                    <Select.Item index={i} key={i} value={item[valueKey]}>
                       <Select.ItemText>{item[labelKey]}</Select.ItemText>
                       <Select.ItemIndicator marginLeft="auto">
                         <Check size={16} />

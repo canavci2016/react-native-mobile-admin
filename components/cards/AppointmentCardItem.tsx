@@ -468,15 +468,36 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
             flexDirection: "row",
           }}
         >
-          <AntDesign name="clockcircleo" size={14} color="#555879" />
-          <Text
+          <AntDesign name="clock-circle" size={14} color="#555879" />
+          <View
             style={{
-              fontSize: 14,
-              color: "#555879",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 5,
             }}
           >
-            {item.employeeAvailability.startTime}
-          </Text>
+            <Text
+              style={{
+                fontSize: 14,
+                color: "#555879",
+              }}
+            >
+              {moment(item.employeeAvailability.startTime, "HH:mm:ss").format(
+                "HH:mm"
+              )}{" "}
+            </Text>
+            <Text
+              style={{
+                fontSize: 14,
+                color: "#555879",
+              }}
+            >
+              {moment(item.employeeAvailability.endTime, "HH:mm:ss").format(
+                "HH:mm"
+              )}
+            </Text>
+          </View>
         </View>
       </View>
 
