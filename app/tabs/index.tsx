@@ -9,7 +9,7 @@ import { useRouter } from "expo-router";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import { FlatList } from "react-native";
-import { Button, XStack } from "tamagui";
+import { Button, Text, XStack } from "tamagui";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -68,11 +68,19 @@ export default function HomeScreen() {
         marginBlockStart={"$4"}
         marginBlockEnd={"$4"}
       >
-        <Button flex={1} onPress={() => router.push("/new-appointment")}>
-          Yeni Randevu
+        <Button
+          flex={1}
+          onPress={() => router.push("/new-appointment")}
+          style={{ backgroundColor: "black" }}
+        >
+          <Text style={{ color: "white" }}>Yeni Randevu</Text>
         </Button>
-        <Button flex={1} onPress={() => router.push("/availability")}>
-          Müsaitlik
+        <Button
+          variant="outlined"
+          flex={1}
+          onPress={() => router.push("/availability")}
+        >
+          <Text>Müsaitlik</Text>
         </Button>
       </XStack>
       <FlatList

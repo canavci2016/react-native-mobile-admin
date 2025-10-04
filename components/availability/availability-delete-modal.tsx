@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
+import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 
 export default function AvailabilityDeleteModal({
   selectedItem,
@@ -163,14 +164,7 @@ export default function AvailabilityDeleteModal({
                   istediğinize emin misiniz?
                 </Text>
               </View>
-              <Button
-                onPress={handleSubmit}
-                style={{
-                  backgroundColor: "red",
-                }}
-              >
-                Sil
-              </Button>
+              <ButtonWithoutFeedback onPress={handleSubmit} text="Sil" />
             </View>
           </Dialog.Content>
         </Dialog.Portal>

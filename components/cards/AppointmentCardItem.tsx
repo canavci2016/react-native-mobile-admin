@@ -31,6 +31,7 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
     useEmployeeAppointmentAcceptMutation();
 
   const renderStatusItem = (item: Appointment) => {
+    console.log(item.status);
     if (item.status === APPOINTMENT_STATUSES.ACCEPTED) {
       return (
         <Text

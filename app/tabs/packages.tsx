@@ -88,11 +88,11 @@ const Packages = () => {
           {item.isActive && (
             <Text
               style={{
-                backgroundColor: "green",
-                color: "white",
-                paddingVertical: 4,
-                paddingHorizontal: 8,
-                borderRadius: 4,
+                backgroundColor: "#E8FFD7",
+                color: "#004030",
+                fontSize: 12,
+                padding: 4,
+                borderRadius: 8,
               }}
             >
               Aktif
@@ -101,11 +101,11 @@ const Packages = () => {
           {!item.isActive && (
             <Text
               style={{
-                backgroundColor: "red",
-                color: "white",
-                paddingVertical: 4,
-                paddingHorizontal: 8,
-                borderRadius: 4,
+                backgroundColor: "#FFD8D8",
+                color: "#ED3500",
+                fontSize: 12,
+                padding: 4,
+                borderRadius: 8,
               }}
             >
               Pasif

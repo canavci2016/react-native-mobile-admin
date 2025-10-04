@@ -17,11 +17,7 @@ const UpdatePackageModal = ({ refetch, item }: { refetch: any; item: any }) => {
       {loading && <LoadingOverlay />}
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <Button
-            variant="outlined"
-            size={34}
-            icon={<PenSquare size={20} color={"blue"} />}
-          ></Button>
+          <PenSquare size={20} color={"gray"} />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay

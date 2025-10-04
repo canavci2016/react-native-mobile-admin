@@ -4,7 +4,6 @@ import {
   Text,
   TouchableWithoutFeedback,
   TouchableWithoutFeedbackProps,
-  useWindowDimensions,
 } from "react-native";
 
 interface ButtonWithoutFeedbackProps extends TouchableWithoutFeedbackProps {
@@ -15,20 +14,9 @@ export default function ButtonWithoutFeedback({
   text,
   ...props
 }: ButtonWithoutFeedbackProps) {
-  const { width } = useWindowDimensions();
-
   return (
     <TouchableWithoutFeedback {...props}>
-      <Text
-        style={[
-          styles.button,
-          {
-            width: width * 0.8,
-          },
-        ]}
-      >
-        {text}
-      </Text>
+      <Text style={[styles.button]}>{text}</Text>
     </TouchableWithoutFeedback>
   );
 }
@@ -43,5 +31,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.buttons.primary.backgroundColor,
     color: Colors.buttons.primary.color,
     textAlign: "center",
+    width: "100%",
   },
 });

@@ -1,8 +1,9 @@
 import { Check } from "@tamagui/lucide-icons";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Button, Checkbox, Input, Label } from "tamagui";
+import { Checkbox, Input, Label } from "tamagui";
 import { Toast } from "toastify-react-native";
+import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import SelectInput from "../inputs/SelectInput";
 
 type expiresInType = "DAY" | "MONTH" | "YEAR";
@@ -58,11 +59,7 @@ const PackageForm = ({
         name: defaultValues.name,
         quota: defaultValues.quota,
       };
-      console.log("-------------------------");
-      console.log(defaultValues);
-      console.log("-------------------------");
 
-      console.log(values);
       setForm(values);
     }
   }, [defaultValues]);
@@ -163,7 +160,7 @@ const PackageForm = ({
         <Label htmlFor={"active"}>Aktif/Pasif</Label>
       </View>
       <View style={{ width: "100%" }}>
-        <Button onPress={handleSubmit}>Kaydet</Button>
+        <ButtonWithoutFeedback onPress={handleSubmit} text="Kaydet" />
       </View>
     </View>
   );

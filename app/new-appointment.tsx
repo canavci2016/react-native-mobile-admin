@@ -1,4 +1,5 @@
 import EmployeeListSelect from "@/components/availability/employee-list-select";
+import ButtonWithoutFeedback from "@/components/buttons/ButtonWithoutFeedback";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import DateInput from "@/components/inputs/DateInput";
@@ -13,7 +14,7 @@ import useUserRole from "@/hooks/useUserRole";
 import { useRouter } from "expo-router";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
-import { Button, View } from "tamagui";
+import { View } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
 
 const NewAppointment = () => {
@@ -196,7 +197,10 @@ const NewAppointment = () => {
         />
       </View>
       <View style={{ width: "100%", marginBlockEnd: 20 }}>
-        <Button onPress={handleAppointmentCreate}>Randevu Oluştur</Button>
+        <ButtonWithoutFeedback
+          onPress={handleAppointmentCreate}
+          text="Randevu Oluştur"
+        />
       </View>
     </Container>
   );

@@ -35,11 +35,7 @@ export default function PackageDeleteModal({
 
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <Button
-            variant="outlined"
-            size={34}
-            icon={<Trash size={20} color={"red"} />}
-          ></Button>
+          <Trash size={20} color={"red"} />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay

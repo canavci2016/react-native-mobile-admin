@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
+import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import DateInput from "../inputs/DateInput";
 import SelectInput from "../inputs/SelectInput";
 import TimeInput from "../inputs/TimeInput";
@@ -122,13 +123,7 @@ export default function AvailabilityAddModal({
 
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <Button
-            style={{
-              marginBlockEnd: 10,
-            }}
-          >
-            Yeni Ekle
-          </Button>
+          <ButtonWithoutFeedback text="Yeni Ekle" />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay
@@ -199,7 +194,7 @@ export default function AvailabilityAddModal({
                 onValueChange={(e: any) => setEndTime(e)}
                 label="Bitiş Saati"
               />
-              <Button onPress={handleSubmit}>Kaydet</Button>
+              <ButtonWithoutFeedback onPress={handleSubmit} text="Kaydet" />
             </View>
           </Dialog.Content>
         </Dialog.Portal>

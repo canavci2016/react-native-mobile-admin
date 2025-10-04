@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
+import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import TextInput from "../inputs/TextInput";
 import TimeInput from "../inputs/TimeInput";
 
@@ -80,7 +81,7 @@ export default function AvailabilityEditModal({
 
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <PenSquare size={20} color={"blue"} />
+          <PenSquare size={20} color={"gray"} />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay
@@ -145,7 +146,7 @@ export default function AvailabilityEditModal({
                 onValueChange={(e: any) => setEndTime(e)}
                 label="Bitiş Saati"
               />
-              <Button onPress={handleSubmit}>Güncelle</Button>
+              <ButtonWithoutFeedback onPress={handleSubmit} text="Güncelle" />
             </View>
           </Dialog.Content>
         </Dialog.Portal>

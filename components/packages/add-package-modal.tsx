@@ -3,6 +3,7 @@ import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
+import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
 import PackageForm from "./package-form";
 
@@ -16,13 +17,12 @@ const AddPackageModal = ({ refetch }: { refetch: any }) => {
       {loading && <LoadingOverlay />}
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <Button
+          <ButtonWithoutFeedback
             style={{
               marginBlockEnd: 10,
             }}
-          >
-            Yeni Ekle
-          </Button>
+            text="Yeni Ekle"
+          />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay
