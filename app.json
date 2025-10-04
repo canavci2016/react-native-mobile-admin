@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Slotory",
-    "slug": "multi-reservation-mobile-admin",
+    "slug": "slotory",
     "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
@@ -23,7 +23,11 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.multireservation.multireservationmobileadmin"
+      "package": "com.multireservation.multireservationmobileadmin",
+      "permissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -66,8 +70,10 @@
     },
     "extra": {
       "eas": {
-        "projectId": "c1a10352-be46-45c2-94ce-616e358039a5"
-      }
-    }
+        "projectId": "2d35bcc1-d167-4984-bf11-f14edfd79fdc"
+      },
+      "router": {}
+    },
+    "owner": "multi-reservation"
   }
 }
