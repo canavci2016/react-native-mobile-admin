@@ -93,7 +93,6 @@ export default function Login() {
       <ButtonWithoutFeedback
         onPress={handleSubmit(onSubmit)}
         text="Giriş Yap"
-        style={{ width: "100%", flex: 1 }}
       />
     </KeyboardAvoidingContainer>
   );
