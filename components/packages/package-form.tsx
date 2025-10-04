@@ -1,5 +1,5 @@
 import { Check } from "@tamagui/lucide-icons";
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { Button, Checkbox, Input, Label } from "tamagui";
 import { Toast } from "toastify-react-native";
@@ -8,6 +8,7 @@ import SelectInput from "../inputs/SelectInput";
 type expiresInType = "DAY" | "MONTH" | "YEAR";
 
 type FormType = {
+  id?: string;
   expiresInNumber: number;
   expiresInType: expiresInType;
   isActive: boolean;
@@ -15,36 +16,61 @@ type FormType = {
   quota: number;
 };
 
-const AddNewPackageForm = ({
+const PackageForm = ({
   setIsOpen,
   refetch,
-  addCompanyUserPackage,
+  mutation,
+  defaultValues = null,
 }: {
   setIsOpen: any;
   refetch: any;
-  addCompanyUserPackage: any;
+  mutation: any;
+  defaultValues?: any;
 }) => {
   const [form, setForm] = useState<FormType>({} as FormType);
 
-  const selectItems = [
-    {
-      label: "Günlük",
-      value: "DAY",
-    },
-    {
-      label: "Aylık",
-      value: "MONTH",
-    },
-    {
-      label: "Yıllık",
-      value: "YEAR",
-    },
-  ];
+  const selectItems = useMemo(
+    () => [
+      {
+        label: "Günlük",
+        value: "DAY",
+      },
+      {
+        label: "Aylık",
+        value: "MONTH",
+      },
+      {
+        label: "Yıllık",
+        value: "YEAR",
+      },
+    ],
+    []
+  );
+
+  useEffect(() => {
+    if (defaultValues) {
+      const values = {
+        expiresInNumber: defaultValues.expiresInNumber,
+        expiresInType: selectItems?.find(
+          (x) => x.value == defaultValues?.expiresInType
+        )?.value as expiresInType,
+        isActive: defaultValues.isActive,
+        name: defaultValues.name,
+        quota: defaultValues.quota,
+      };
+      console.log("-------------------------");
+      console.log(defaultValues);
+      console.log("-------------------------");
+
+      console.log(values);
+      setForm(values);
+    }
+  }, [defaultValues]);
 
   const handleSubmit = () => {
-    console.log(form);
-    addCompanyUserPackage({
+    mutation({
       variables: {
+        id: defaultValues?.id,
         payload: form,
       },
       onCompleted() {
@@ -57,11 +83,19 @@ const AddNewPackageForm = ({
     });
   };
 
+  const handleSetVal = useCallback((value: string) => {
+    setForm((prev) => ({
+      ...prev,
+      expiresInType: value as expiresInType,
+    }));
+  }, []);
+
   return (
     <View style={{ width: "100%" }}>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Adı"
+          defaultValue={form?.name}
           onChangeText={(e) =>
             setForm({
               ...form,
@@ -73,6 +107,7 @@ const AddNewPackageForm = ({
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Period"
+          defaultValue={form?.expiresInNumber?.toString()}
           onChangeText={(value: string) =>
             setForm({
               ...form,
@@ -84,6 +119,7 @@ const AddNewPackageForm = ({
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Kota"
+          defaultValue={form?.quota?.toString()}
           onChangeText={(value: string) =>
             setForm({
               ...form,
@@ -96,12 +132,7 @@ const AddNewPackageForm = ({
         <SelectInput
           options={selectItems}
           label="Period Tipi"
-          setVal={(value: string) =>
-            setForm({
-              ...form,
-              expiresInType: value as expiresInType,
-            })
-          }
+          setVal={handleSetVal}
           val={form?.expiresInType}
           labelKey="label"
           valueKey="value"
@@ -119,6 +150,7 @@ const AddNewPackageForm = ({
       >
         <Checkbox
           id="active"
+          checked={form?.isActive}
           onCheckedChange={(value: boolean) =>
             setForm({ ...form, isActive: Boolean(value) })
           }
@@ -137,4 +169,4 @@ const AddNewPackageForm = ({
   );
 };
 
-export default AddNewPackageForm;
+export default PackageForm;

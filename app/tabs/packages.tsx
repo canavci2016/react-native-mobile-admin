@@ -1,11 +1,12 @@
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import AddPackageModal from "@/components/packages/add-package-modal";
+import PackageDeleteModal from "@/components/packages/package-delete-modal";
+import UpdatePackageModal from "@/components/packages/update-package-modal";
 import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
-import { PenSquare, Trash } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { FlatList } from "react-native";
-import { Button, Text, View } from "tamagui";
+import { Text, View } from "tamagui";
 import ToastManager from "toastify-react-native";
 
 const Packages = () => {
@@ -121,16 +122,8 @@ const Packages = () => {
               marginBlockStart: 10,
             }}
           >
-            <Button
-              variant="outlined"
-              size={34}
-              icon={<Trash size={20} color={"red"} />}
-            ></Button>
-            <Button
-              variant="outlined"
-              size={34}
-              icon={<PenSquare size={20} color={"blue"} />}
-            ></Button>
+            <PackageDeleteModal selectedItem={item} refetch={refetch} />
+            <UpdatePackageModal item={item} refetch={refetch} />
           </View>
         )}
       </View>

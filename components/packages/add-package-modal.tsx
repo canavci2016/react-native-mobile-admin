@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
-import AddNewPackageForm from "./add-new-package-form";
+import PackageForm from "./package-form";
 
 const AddPackageModal = ({ refetch }: { refetch: any }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,10 +70,10 @@ const AddPackageModal = ({ refetch }: { refetch: any }) => {
               />
             </Dialog.Close>
             <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <AddNewPackageForm
+              <PackageForm
                 setIsOpen={setIsOpen}
                 refetch={refetch}
-                addCompanyUserPackage={addCompanyUserPackage}
+                mutation={addCompanyUserPackage}
               />
             </View>
           </Dialog.Content>

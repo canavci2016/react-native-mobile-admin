@@ -2,10 +2,10 @@ import { ReactNode } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   ScrollView,
   useWindowDimensions,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 type KeyboardAvoidingContainerProps = {
   children: ReactNode;

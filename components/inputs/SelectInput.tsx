@@ -22,7 +22,7 @@ export default function SelectInput({
   const { width } = useWindowDimensions();
 
   return (
-    <Select defaultValue={val} value={val} onValueChange={setVal}>
+    <Select value={val} onValueChange={setVal}>
       <Select.Trigger
         iconAfter={ChevronDown}
         style={{
@@ -30,7 +30,9 @@ export default function SelectInput({
           margin: "auto",
         }}
       >
-        <Select.Value placeholder={label} />
+        <Select.Value placeholder={label}>
+          {options?.find((item) => item[valueKey] === val)?.[labelKey] ?? label}
+        </Select.Value>
       </Select.Trigger>
       <Adapt when="maxMd" platform="touch">
         <Sheet modal dismissOnSnapToBottom animation="medium">
