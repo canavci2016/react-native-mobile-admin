@@ -39,3 +39,7 @@ yarn-error.*
 app-example
 service-account.json
 .env
+/android
+/ios
+android/
+ios/
