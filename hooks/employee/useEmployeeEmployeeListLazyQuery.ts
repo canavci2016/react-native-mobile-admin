@@ -15,7 +15,7 @@ export const AdminApp_Employee_Employee_list = gql`
 `;
 
 export const useEmployeeEmployeeListLazyQuery = () => {
-  const [getEmployeeList, { data, loading }] = useLazyQuery<any>(
+  const [getEmployeeList, { data, loading, refetch }] = useLazyQuery<any>(
     AdminApp_Employee_Employee_list
   );
 
@@ -23,5 +23,6 @@ export const useEmployeeEmployeeListLazyQuery = () => {
     data: data?.AdminApp_Employee_Employee_list,
     getEmployeeList,
     loading,
+    refetch,
   };
 };

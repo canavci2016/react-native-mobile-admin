@@ -15,13 +15,13 @@ export const AdminApp_Company_Employee_list = gql`
 `;
 
 export const useCompanyEmployeeListLazyQuery = () => {
-  const [getCompanyEmployeeList, { data, loading }] = useLazyQuery<any>(
-    AdminApp_Company_Employee_list
-  );
+  const [getCompanyEmployeeList, { data, loading, refetch }] =
+    useLazyQuery<any>(AdminApp_Company_Employee_list);
 
   return {
     data: data?.AdminApp_Company_Employee_list,
     getCompanyEmployeeList,
     loading,
+    refetch,
   };
 };

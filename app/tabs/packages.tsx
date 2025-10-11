@@ -4,19 +4,21 @@ import AddPackageModal from "@/components/packages/add-package-modal";
 import PackageDeleteModal from "@/components/packages/package-delete-modal";
 import UpdatePackageModal from "@/components/packages/update-package-modal";
 import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
+import useUserRole from "@/hooks/useUserRole";
 import React, { useState } from "react";
-import { FlatList } from "react-native";
+import { FlatList, Pressable } from "react-native";
 import { Text, View } from "tamagui";
 import ToastManager from "toastify-react-native";
 
 const Packages = () => {
+  const { isCompany, isLoading } = useUserRole();
   const [selectedItem, setSelectedItem] = useState({} as any);
 
   const { data, loading, refetch } = useCompanyUserPackageListQuery();
 
   const renderItem = ({ item }: { item: any }) => {
     return (
-      <View
+      <Pressable
         onPress={() => setSelectedItem(item)}
         style={{
           width: "100%",
@@ -126,7 +128,7 @@ const Packages = () => {
             <UpdatePackageModal item={item} refetch={refetch} />
           </View>
         )}
-      </View>
+      </Pressable>
     );
   };
 
@@ -134,7 +136,7 @@ const Packages = () => {
     <Container>
       <ToastManager />
       {loading && <LoadingOverlay />}
-      <AddPackageModal refetch={refetch} />
+      {isCompany && !isLoading && <AddPackageModal refetch={refetch} />}
       <FlatList
         horizontal={false}
         data={data}
