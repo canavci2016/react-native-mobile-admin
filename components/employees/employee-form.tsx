@@ -26,7 +26,7 @@ const EmployeeForm = ({
   defaultValues?: any;
 }) => {
   const [form, setForm] = useState<FormType>({} as FormType);
-  console.log(defaultValues);
+
   useEffect(() => {
     if (defaultValues) {
       setForm({
