@@ -1,8 +1,9 @@
 import { useCompanyUserPackageUpdateMutation } from "@/hooks/company/useCompanyUserPackageUpdateMutation";
-import { PenSquare, X } from "@tamagui/lucide-icons";
+import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
+import PrimaryButton from "../buttons/PrimaryButton";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
 import PackageForm from "./package-form";
 
@@ -17,7 +18,7 @@ const UpdatePackageModal = ({ refetch, item }: { refetch: any; item: any }) => {
       {loading && <LoadingOverlay />}
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <PenSquare size={20} color={"gray"} />
+          <PrimaryButton text="Güncelle" variant="outline" />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay

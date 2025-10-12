@@ -1,8 +1,9 @@
 import { useCompanyEmployeeUpdateMutation } from "@/hooks/company/useCompanyEmployeeUpdateMutation";
-import { PenSquare, X } from "@tamagui/lucide-icons";
+import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
+import PrimaryButton from "../buttons/PrimaryButton";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
 import EmployeeForm from "./employee-form";
 
@@ -22,7 +23,7 @@ const UpdateEmployeeModal = ({
       {loading && <LoadingOverlay />}
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <PenSquare size={20} color={"gray"} />
+          <PrimaryButton text="Güncelle" variant="outline" />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay

@@ -1,9 +1,10 @@
 import { useCompanyEmployeeDeleteMutation } from "@/hooks/company/useCompanyEmployeeDeleteMutation";
-import { Trash, X } from "@tamagui/lucide-icons";
+import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
+import PrimaryButton from "../buttons/PrimaryButton";
 
 export default function EmployeeDeleteModal({
   selectedItem,
@@ -35,7 +36,7 @@ export default function EmployeeDeleteModal({
 
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <Trash size={20} color={"red"} />
+          <PrimaryButton text="Sil" color="danger" />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay

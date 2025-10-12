@@ -10,7 +10,9 @@ import Feather from "@expo/vector-icons/Feather";
 import moment from "moment";
 import React, { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
-import { Button, Dialog, Text, TextArea, View } from "tamagui";
+import { Dialog, Text, TextArea, View } from "tamagui";
+import Badge from "../badge";
+import PrimaryButton from "../buttons/PrimaryButton";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
 
 type AppointmentCardItemProps = {
@@ -32,61 +34,13 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
 
   const renderStatusItem = (item: Appointment) => {
     if (item.status === APPOINTMENT_STATUSES.ACCEPTED) {
-      return (
-        <Text
-          style={{
-            backgroundColor: "#E8FFD7",
-            color: "#004030",
-            fontSize: 12,
-            padding: 4,
-            borderRadius: 8,
-          }}
-        >
-          Onaylandı
-        </Text>
-      );
+      return <Badge color="success" text="Onaylandı" />;
     } else if (item.status === APPOINTMENT_STATUSES.PENDING) {
-      return (
-        <Text
-          style={{
-            backgroundColor: "#FCF8DD",
-            color: "#FFBC4C",
-            fontSize: 12,
-            padding: 4,
-            borderRadius: 8,
-          }}
-        >
-          Onay Bekliyor
-        </Text>
-      );
+      return <Badge color="warning" text="Onay Bekliyor" />;
     } else if (item.status === APPOINTMENT_STATUSES.REJECTED) {
-      return (
-        <Text
-          style={{
-            backgroundColor: "#FFD8D8",
-            color: "#ED3500",
-            fontSize: 12,
-            padding: 4,
-            borderRadius: 8,
-          }}
-        >
-          Reddedildi
-        </Text>
-      );
+      return <Badge color="danger" text="Reddedildi" />;
     } else {
-      return (
-        <Text
-          style={{
-            backgroundColor: "#FFD8D8",
-            color: "#ED3500",
-            fontSize: 12,
-            padding: 4,
-            borderRadius: 8,
-          }}
-        >
-          Bulunamadı
-        </Text>
-      );
+      return <Badge color="default" text="Bulunamadı" />;
     }
   };
 
@@ -155,14 +109,11 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
           key={`${item.id}_${item?.status}`}
         >
           <Dialog.Trigger asChild>
-            <Button
-              size="$3"
-              theme={"green"}
-              color={"green"}
+            <PrimaryButton
+              text="Onayla"
+              color="success"
               onPress={() => setOpen(true)}
-            >
-              Onayla
-            </Button>
+            />
           </Dialog.Trigger>
           <Dialog.Portal
             key={`${item.createdAt}_${item?.status}`}
@@ -199,11 +150,17 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
                 }}
               >
                 <Dialog.Close asChild>
-                  <Button variant="outlined">Kapat</Button>
+                  <PrimaryButton
+                    text="Kapat"
+                    color="default"
+                    variant="outline"
+                  />
                 </Dialog.Close>
-                <Button theme={"green"} color={"green"} onPress={handleApprove}>
-                  Onayla
-                </Button>
+                <PrimaryButton
+                  text="Onayla"
+                  color="success"
+                  onPress={handleApprove}
+                />
               </View>
             </Dialog.Content>
           </Dialog.Portal>
@@ -218,15 +175,12 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
           key={`${item.id}_${item?.status}`}
         >
           <Dialog.Trigger asChild>
-            <Button
-              size="$3"
-              variant="outlined"
-              theme={"red"}
-              color={"red"}
+            <PrimaryButton
+              text="İptal Et"
+              color="danger"
+              variant="outline"
               onPress={() => setOpen(true)}
-            >
-              İptal Et
-            </Button>
+            />
           </Dialog.Trigger>
           <Dialog.Portal
             key={`${item.createdAt}_${item?.status}`}
@@ -263,11 +217,14 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
                 }}
               >
                 <Dialog.Close asChild>
-                  <Button variant="outlined">Kapat</Button>
+                  <PrimaryButton text="Kapat" variant="outline" />
                 </Dialog.Close>
-                <Button theme={"red"} color={"red"} onPress={handleReject}>
-                  İptal Et
-                </Button>
+                <PrimaryButton
+                  text="İptal Et"
+                  color="danger"
+                  variant="outline"
+                  onPress={handleReject}
+                />
               </View>
             </Dialog.Content>
           </Dialog.Portal>
@@ -289,29 +246,24 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
                 justifyContent: "space-between",
               }}
             >
-              <Button
-                size="$3"
-                theme={"green"}
-                color={"green"}
+              <PrimaryButton
+                text="Onayla"
+                color="success"
                 onPress={() => {
                   setOpen(true);
                   setIsAccept(true);
                 }}
-              >
-                Onayla
-              </Button>
-              <Button
-                size="$3"
-                variant="outlined"
-                theme={"red"}
-                color={"red"}
+              />
+
+              <PrimaryButton
+                text="İptal Et"
+                color="danger"
+                variant="outline"
                 onPress={() => {
                   setOpen(true);
                   setIsAccept(false);
                 }}
-              >
-                İptal Et
-              </Button>
+              />
             </View>
           </Dialog.Trigger>
           <Dialog.Portal
@@ -361,20 +313,20 @@ const AppointmentCardItem = ({ item, refetch }: AppointmentCardItemProps) => {
                 }}
               >
                 <Dialog.Close asChild>
-                  <Button variant="outlined">Kapat</Button>
+                  <PrimaryButton text="Kapat" variant="outline" />
                 </Dialog.Close>
                 {isAccept ? (
-                  <Button
-                    theme={"green"}
-                    color={"green"}
+                  <PrimaryButton
+                    text="Onayla"
+                    color="success"
                     onPress={handleApprove}
-                  >
-                    Onayla
-                  </Button>
+                  />
                 ) : (
-                  <Button theme={"red"} color={"red"} onPress={handleReject}>
-                    İptal Et
-                  </Button>
+                  <PrimaryButton
+                    text="İptal Et"
+                    color="danger"
+                    onPress={handleReject}
+                  />
                 )}
               </View>
             </Dialog.Content>

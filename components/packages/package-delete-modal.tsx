@@ -1,9 +1,10 @@
 import { useCompanyUserPackageDeleteMutation } from "@/hooks/company/useCompanyUserPackageDeleteMutation";
-import { Trash, X } from "@tamagui/lucide-icons";
+import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
+import PrimaryButton from "../buttons/PrimaryButton";
 
 export default function PackageDeleteModal({
   selectedItem,
@@ -35,7 +36,7 @@ export default function PackageDeleteModal({
 
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
-          <Trash size={20} color={"red"} />
+          <PrimaryButton text="Sil" color="danger" />
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay

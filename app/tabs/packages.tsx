@@ -1,3 +1,4 @@
+import Badge from "@/components/badge";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import AddPackageModal from "@/components/packages/add-package-modal";
@@ -87,32 +88,8 @@ const Packages = () => {
           }}
         >
           <Text>Aktif/Pasif</Text>
-          {item.isActive && (
-            <Text
-              style={{
-                backgroundColor: "#E8FFD7",
-                color: "#004030",
-                fontSize: 12,
-                padding: 4,
-                borderRadius: 8,
-              }}
-            >
-              Aktif
-            </Text>
-          )}
-          {!item.isActive && (
-            <Text
-              style={{
-                backgroundColor: "#FFD8D8",
-                color: "#ED3500",
-                fontSize: 12,
-                padding: 4,
-                borderRadius: 8,
-              }}
-            >
-              Pasif
-            </Text>
-          )}
+          {item.isActive && <Badge color="success" text="Aktif" />}
+          {!item.isActive && <Badge color="danger" text="Pasif" />}
         </View>
         {selectedItem?.id === item?.id && (
           <View
