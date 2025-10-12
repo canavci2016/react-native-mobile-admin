@@ -46,7 +46,6 @@ export default function Users() {
   }, [companyUserList, employeeUserList]);
 
   const renderItem = ({ item }: { item: any }) => {
-    console.log(item);
     return (
       <Pressable
         onPress={() => setSelectedItem(item)}
