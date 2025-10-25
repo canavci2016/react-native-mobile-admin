@@ -57,13 +57,14 @@ export default function PrimaryButton({
         style={[
           buttonStyle,
           {
-            paddingBlock: 8,
+            paddingBlock: 14,
             paddingHorizontal: 12,
             borderRadius: 8,
             fontSize: 12,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            textAlign: "center",
           },
         ]}
       >

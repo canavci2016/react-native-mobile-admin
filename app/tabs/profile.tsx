@@ -1,20 +1,34 @@
+import PrimaryButton from "@/components/buttons/PrimaryButton";
 import ScrollContainer from "@/components/containers/ScrollContainer";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import { useCompanyGetProfileQuery } from "@/hooks/company/useCompanyGetProfileQuery";
+import { useCompanyUpdateProfileMutation } from "@/hooks/company/useCompanyUpdateProfileMutation";
 import { useEmployeeGetProfileQuery } from "@/hooks/employee/useEmployeeGetProfileQuery";
 import useUserRole from "@/hooks/useUserRole";
 import { Company } from "@/interfaces/Company";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Check } from "@tamagui/lucide-icons";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { Text } from "react-native";
-import { Avatar, View } from "tamagui";
+import { Avatar, Checkbox, Input, Label, View } from "tamagui";
+import ToastManager, { Toast } from "toastify-react-native";
+
+type FormValues = {
+  enableUserPackageSystem: boolean;
+  name: string;
+  userName: string;
+  password: string;
+};
 
 export default function ProfileScreen() {
   const [profileInfo, setProfileInfo] = useState<Company>();
   const { isCompany, isLoading } = useUserRole();
   const router = useRouter();
+  const [form, setForm] = useState<FormValues>({} as FormValues);
+  const { updateCompanyProfile, loading: profileLoading } =
+    useCompanyUpdateProfileMutation();
 
   const {
     getCompanyProfile,
@@ -43,15 +57,41 @@ export default function ProfileScreen() {
     }
   }, [companyData, employeeData]);
 
+  useEffect(() => {
+    if (profileInfo) {
+      setForm({
+        enableUserPackageSystem: profileInfo.enableUserPackageSystem,
+        name: profileInfo.name,
+        userName: profileInfo.userName,
+        password: "",
+      });
+    }
+  }, [profileInfo]);
+
   const handleLogout = async () => {
     await AsyncStorage.removeItem("token");
     await AsyncStorage.removeItem("role");
     router.replace("/login");
   };
 
+  const handleSubmit = () => {
+    updateCompanyProfile({
+      variables: {
+        payload: form,
+      },
+      onCompleted() {
+        Toast.success("Profil başarıyla güncellendi.");
+        isCompany ? getCompanyProfile() : getEmployeeProfile();
+      },
+    });
+  };
+
   return (
     <ScrollContainer>
-      {(employeeLoading || companyLoading) && <LoadingOverlay />}
+      {(employeeLoading || companyLoading || profileLoading) && (
+        <LoadingOverlay />
+      )}
+      <ToastManager />
       <View
         style={{
           flex: 1,
@@ -78,14 +118,77 @@ export default function ProfileScreen() {
         </Text>
       </View>
       <View
+        style={{
+          width: "100%",
+          display: "flex",
+          gap: 10,
+          flexDirection: "column",
+          marginBlockStart: 20,
+        }}
+      >
+        <View>
+          <Label>Ad Soyad</Label>
+          <Input
+            onChange={(e) => setForm({ ...form, name: e.nativeEvent.text })}
+            value={form.name}
+            placeholder="Ad Soyad"
+          />
+        </View>
+        <View>
+          <Label>Kullanıcı Adı</Label>
+          <Input
+            onChange={(e) => setForm({ ...form, userName: e.nativeEvent.text })}
+            value={form.userName}
+            placeholder="Kullanıcı Adı"
+          />
+        </View>
+        <View>
+          <Label>Şifre</Label>
+          <Input
+            onChange={(e) => setForm({ ...form, password: e.nativeEvent.text })}
+            value={form.password}
+            placeholder="Şifre"
+          />
+        </View>
+        <View
+          style={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 10,
+            marginBlockEnd: 10,
+            justifyContent: "flex-end",
+          }}
+        >
+          <Checkbox
+            id="enableUserPackageSystem"
+            checked={form?.enableUserPackageSystem}
+            onCheckedChange={(value: boolean) =>
+              setForm({ ...form, enableUserPackageSystem: Boolean(value) })
+            }
+          >
+            <Checkbox.Indicator>
+              <Check />
+            </Checkbox.Indicator>
+          </Checkbox>
+
+          <Label htmlFor={"enableUserPackageSystem"}>Aktif/Pasif</Label>
+        </View>
+
+        <View>
+          <PrimaryButton onPress={handleSubmit} text="Kaydet" />
+        </View>
+      </View>
+
+      <View
         onPress={handleLogout}
         style={{
           flex: 1,
           flexDirection: "row",
+          justifyContent: "center",
           gap: 10,
-          marginTop: 30,
-          borderBottomWidth: 1,
-          borderBottomColor: "#DDDDDD",
+          marginTop: 50,
           paddingBottom: 20,
         }}
       >
