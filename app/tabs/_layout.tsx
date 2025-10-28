@@ -60,7 +60,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="packages"
         options={{
-          headerShown: true,
+          headerShown: false,
           headerTitle: "Paketler",
           tabBarLabel: ({ color, focused }) => {
             return (

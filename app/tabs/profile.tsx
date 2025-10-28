@@ -173,7 +173,9 @@ export default function ProfileScreen() {
             </Checkbox.Indicator>
           </Checkbox>
 
-          <Label htmlFor={"enableUserPackageSystem"}>Aktif/Pasif</Label>
+          <Label htmlFor={"enableUserPackageSystem"}>
+            Paket sistemi kullanılsın
+          </Label>
         </View>
 
         <View>

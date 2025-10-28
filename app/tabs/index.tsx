@@ -1,3 +1,4 @@
+import PrimaryButton from "@/components/buttons/PrimaryButton";
 import AppointmentCardItem from "@/components/cards/AppointmentCardItem";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
@@ -9,7 +10,7 @@ import { useRouter } from "expo-router";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import { FlatList } from "react-native";
-import { Button, Text, XStack } from "tamagui";
+import { View } from "tamagui";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -61,28 +62,28 @@ export default function HomeScreen() {
   return (
     <Container>
       {(employeeLoading || companyLoading) && <LoadingOverlay />}
-      <XStack
-        display="flex"
-        justify={"space-between"}
-        gap={"$2"}
-        marginBlockStart={"$4"}
-        marginBlockEnd={"$4"}
+      <View
+        style={{
+          flexDirection: "row",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 16,
+          marginBlockEnd: 16,
+        }}
       >
-        <Button
-          flex={1}
+        <PrimaryButton
+          text="Yeni Randevu"
           onPress={() => router.push("/new-appointment")}
-          style={{ backgroundColor: "black" }}
-        >
-          <Text style={{ color: "white" }}>Yeni Randevu</Text>
-        </Button>
-        <Button
-          variant="outlined"
-          flex={1}
+          style={{ flex: 1 }}
+        />
+        <PrimaryButton
+          text="Müsaitlik"
           onPress={() => router.push("/availability")}
-        >
-          <Text>Müsaitlik</Text>
-        </Button>
-      </XStack>
+          style={{ flex: 1 }}
+          variant="outline"
+        />
+      </View>
       <FlatList
         showsVerticalScrollIndicator={false}
         data={appointmentList}

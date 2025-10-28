@@ -1,4 +1,5 @@
 import Badge from "@/components/badge";
+import PrimaryButton from "@/components/buttons/PrimaryButton";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import AddUserModal from "@/components/users/add-user-modal";
@@ -7,11 +8,13 @@ import UserDeleteModal from "@/components/users/user-delete-modal";
 import { useCompanyUserListLazyQuery } from "@/hooks/company/useCompanyUserListLazyQuery";
 import { useEmployeeUserListLazyQuery } from "@/hooks/employee/useEmployeeUserListLazyQuery";
 import useUserRole from "@/hooks/useUserRole";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
+  const router = useRouter();
   const { isCompany, isLoading } = useUserRole();
   const {
     data: companyUserList,
@@ -132,9 +135,10 @@ export default function Users() {
             style={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: "space-between",
+              justifyContent: "flex-end",
               alignItems: "center",
               marginBlockStart: 10,
+              gap: 16,
             }}
           >
             <UserDeleteModal
@@ -144,6 +148,15 @@ export default function Users() {
             <UpdateUserModal
               item={item}
               refetch={isCompany ? companyRefetch : employeeRefetch}
+            />
+            <PrimaryButton
+              text="Detay"
+              onPress={() =>
+                router.navigate({
+                  pathname: "/user-package/[id]",
+                  params: { id: item.id },
+                })
+              }
             />
           </View>
         )}

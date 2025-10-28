@@ -55,7 +55,6 @@ export default function PrimaryButton({
     <TouchableWithoutFeedback {...props}>
       <Text
         style={[
-          buttonStyle,
           {
             paddingBlock: 14,
             paddingHorizontal: 12,
@@ -66,6 +65,8 @@ export default function PrimaryButton({
             justifyContent: "center",
             textAlign: "center",
           },
+          buttonStyle,
+          props.style as any,
         ]}
       >
         {text}
