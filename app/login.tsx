@@ -9,6 +9,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
+import { Image, StyleSheet } from "react-native";
 import { Text, useWindowDimensions, View } from "tamagui";
 import * as yup from "yup";
 
@@ -53,6 +54,10 @@ export default function Login() {
   return (
     <KeyboardAvoidingContainer>
       {loading && <LoadingOverlay />}
+      <Image
+            source={require("../assets/images/logo.png")} // put your logo inside assets folder
+            style={styles.logo}
+          />
       <Controller
         name="userName"
         control={control}
@@ -94,6 +99,71 @@ export default function Login() {
         onPress={handleSubmit(onSubmit)}
         text="Giriş Yap"
       />
+
+         <Text style={styles.footerText}>
+            Şifrenimi unuttun ? <Text onPress={() => router.replace("/forget-password")} style={styles.link}>Buraya tıklayın</Text>
+          </Text>
     </KeyboardAvoidingContainer>
   );
 }
+
+
+const styles = StyleSheet.create({
+  rootContainer: {
+    flex: 1,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 24,
+  },
+  logo: {
+    width: 100,
+    height: 100,
+    resizeMode: "contain",
+    marginBottom: 32,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "700",
+    marginBottom: 24,
+    color: "#111",
+  },
+  input: {
+    width: "100%",
+    height: 50,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    fontSize: 16,
+    marginBottom: 16,
+    backgroundColor: "#fafafa",
+  },
+  button: {
+    width: "100%",
+    height: 50,
+    backgroundColor: "#000",
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 8,
+    color: 'white',
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  footerText: {
+    marginTop: 24,
+    fontSize: 14,
+    color: "#666",
+  },
+  link: {
+    color: "#000",
+    fontWeight: "600",
+  },
+});
