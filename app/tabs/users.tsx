@@ -2,6 +2,7 @@ import Badge from "@/components/badge";
 import PrimaryButton from "@/components/buttons/PrimaryButton";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
+import Pagination from "@/components/shared/pagination/pagination";
 import AddUserModal from "@/components/users/add-user-modal";
 import UpdateUserModal from "@/components/users/update-user-modal";
 import UserDeleteModal from "@/components/users/user-delete-modal";
@@ -9,13 +10,16 @@ import { useCompanyUserListLazyQuery } from "@/hooks/company/useCompanyUserListL
 import { useEmployeeUserListLazyQuery } from "@/hooks/employee/useEmployeeUserListLazyQuery";
 import useUserRole from "@/hooks/useUserRole";
 import { useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
+  const pageLength=3;
   const router = useRouter();
   const { isCompany, isLoading } = useUserRole();
+  const [currentPage, setCurrentPage] = useState(1);
+
   const {
     data: companyUserList,
     loading: companyLoading,
@@ -32,11 +36,17 @@ export default function Users() {
   const [data, setData] = useState([]);
   const [selectedItem, setSelectedItem] = useState({} as any);
 
-  useEffect(() => {
-    if (!isLoading) {
-      isCompany ? getCompanyUserList() : getEmployeeUserList();
+ const loadData = useCallback((pageNumber:number) => {
+   if (!isLoading) {
+    const variables={pagination:{number:pageNumber,length:3}};
+      isCompany ? getCompanyUserList({variables}) : getEmployeeUserList({variables});
     }
   }, [isCompany, isLoading]);
+
+  
+  useEffect(() => {
+    loadData(currentPage);
+  }, [isCompany, isLoading,currentPage]);
 
   useEffect(() => {
     if (companyUserList && companyUserList?.length > 0) {
@@ -176,6 +186,12 @@ export default function Users() {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={{ width: "100%" }}
+      />
+      <Pagination
+        defaultItemCount={pageLength}
+        itemCount={data.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
       />
     </Container>
   );
