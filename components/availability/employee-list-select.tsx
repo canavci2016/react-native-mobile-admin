@@ -24,7 +24,6 @@ export default function EmployeeListSelect({
       variables: { pagination: { number: 1, length: 10 } },
     });
 
-  setIsEmployeeListLoading(loading);
 
   useEffect(() => {
     if (Array.isArray(data?.AdminApp_Employee_list)) {
