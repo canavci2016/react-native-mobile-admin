@@ -6,57 +6,29 @@ import Pagination from "@/components/shared/pagination/pagination";
 import AddUserModal from "@/components/users/add-user-modal";
 import UpdateUserModal from "@/components/users/update-user-modal";
 import UserDeleteModal from "@/components/users/user-delete-modal";
-import { useCompanyUserListLazyQuery } from "@/hooks/company/useCompanyUserListLazyQuery";
-import { useEmployeeUserListLazyQuery } from "@/hooks/employee/useEmployeeUserListLazyQuery";
-import useUserRole from "@/hooks/useUserRole";
+import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
+import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
   const pageLength=5;
   const router = useRouter();
-  const { isCompany, isLoading } = useUserRole();
   const [currentPage, setCurrentPage] = useState(1);
-
-  const {
-    data: companyUserList,
-    loading: companyLoading,
-    refetch: companyRefetch,
-    getCompanyUserList,
-  } = useCompanyUserListLazyQuery();
-  const {
-    data: employeeUserList,
-    loading: employeeLoading,
-    refetch: employeeRefetch,
-    getEmployeeUserList,
-  } = useEmployeeUserListLazyQuery();
-
-  const [data, setData] = useState([]);
+  const { loading, error, data ,refetch} = useQuery(AdminApp_User_list, {
+    variables: { pagination: { number: 1, length: pageLength } },
+  });
   const [selectedItem, setSelectedItem] = useState({} as any);
 
- const loadData = useCallback((pageNumber:number) => {
-   if (!isLoading) {
-    const variables={pagination:{number:pageNumber,length:pageLength}};
-      isCompany ? getCompanyUserList({variables}) : getEmployeeUserList({variables});
-    }
-  }, [isCompany, isLoading]);
-
-  
   useEffect(() => {
-    loadData(currentPage);
-  }, [isCompany, isLoading,currentPage]);
+     refetch({pagination:{number:currentPage,length:pageLength}})
+  }, [currentPage]);
 
-  useEffect(() => {
-    if (companyUserList && companyUserList?.length > 0) {
-      setData(companyUserList);
-    }
-
-    if (employeeUserList && employeeUserList?.length > 0) {
-      setData(employeeUserList);
-    }
-  }, [companyUserList, employeeUserList]);
+  if(loading){
+    return <LoadingOverlay />
+  }
 
   const renderItem = ({ item }: { item: any }) => {
     return (
@@ -153,11 +125,11 @@ export default function Users() {
           >
             <UserDeleteModal
               selectedItem={item}
-              refetch={isCompany ? companyRefetch : employeeRefetch}
+              refetch={refetch}
             />
             <UpdateUserModal
               item={item}
-              refetch={isCompany ? companyRefetch : employeeRefetch}
+              refetch={refetch}
             />
             <PrimaryButton
               text="Detay"
@@ -177,11 +149,10 @@ export default function Users() {
   return (
     <Container>
       <ToastManager />
-      {(isLoading || companyLoading || employeeLoading) && <LoadingOverlay />}
-      <AddUserModal refetch={isCompany ? companyRefetch : employeeRefetch} />
+      <AddUserModal refetch={refetch} />
       <FlatList
         horizontal={false}
-        data={data}
+        data={data?.AdminApp_User_list || []}
         keyExtractor={(item) => item?.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
@@ -189,7 +160,7 @@ export default function Users() {
       />
       <Pagination
         defaultItemCount={pageLength}
-        itemCount={data.length}
+        itemCount={data?.AdminApp_User_list.length || 0}
         currentPage={currentPage}
         onPageChange={setCurrentPage}
       />
