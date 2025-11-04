@@ -3,17 +3,24 @@ import AddEmployeeModal from "@/components/employees/add-employee-modal";
 import EmployeeDeleteModal from "@/components/employees/employee-delete-modal";
 import UpdateEmployeeModal from "@/components/employees/update-employee-modal";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
+import Pagination from "@/components/shared/pagination/pagination";
 import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
 import { useQuery } from "@apollo/client/react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Employees() {
+  const pageLength=10;
+  const [currentPage, setCurrentPage] = useState(1);
     const { loading, error, data ,refetch} = useQuery(AdminApp_Employee_list, {
-    variables: { pagination: { number: 1, length: 10 } },
+    variables: { pagination: { number: 1, length: pageLength } },
   });
   const [selectedItem, setSelectedItem] = useState({} as any);
+
+  useEffect(() => {
+    refetch({ pagination: { number: currentPage, length: pageLength } });
+  }, [currentPage]);
 
   if(loading)
     return <LoadingOverlay />;
@@ -120,6 +127,12 @@ export default function Employees() {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={{ width: "100%" }}
+      />
+      <Pagination
+        defaultItemCount={pageLength}
+        itemCount={data?.AdminApp_Employee_list.length || 0}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
       />
     </Container>
   );
