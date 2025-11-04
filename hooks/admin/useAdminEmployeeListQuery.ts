@@ -1,6 +1,18 @@
-import { gql } from "@apollo/client";
+import { gql, TypedDocumentNode } from "@apollo/client";
 
-export const AdminApp_Employee_list = gql`
+type GetAdminEmployeeListQuery = {
+  AdminApp_Employee_list: {
+    id: string;
+    name: string;
+    lastName: string;
+    email: string;
+    userName: string;
+    phone: string;
+    photoUrl: string;
+  }[];
+};
+
+export const AdminApp_Employee_list: TypedDocumentNode<GetAdminEmployeeListQuery> = gql`
   query AdminApp_Employee_list($pagination: PaginationInput) {
     AdminApp_Employee_list(pagination: $pagination) {
     id
