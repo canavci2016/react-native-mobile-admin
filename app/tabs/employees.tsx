@@ -3,46 +3,20 @@ import AddEmployeeModal from "@/components/employees/add-employee-modal";
 import EmployeeDeleteModal from "@/components/employees/employee-delete-modal";
 import UpdateEmployeeModal from "@/components/employees/update-employee-modal";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
-import { useCompanyEmployeeListLazyQuery } from "@/hooks/company/useCompanyEmployeeListLazyQuery";
-import { useEmployeeEmployeeListLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListLazyQuery";
-import useUserRole from "@/hooks/useUserRole";
-import React, { useEffect, useState } from "react";
+import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
+import { useQuery } from "@apollo/client/react";
+import React, { useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Employees() {
-  const { isCompany, isLoading } = useUserRole();
-  const {
-    data: companyEmployeeList,
-    loading: companyLoading,
-    refetch: companyRefetch,
-    getCompanyEmployeeList,
-  } = useCompanyEmployeeListLazyQuery();
-  const {
-    data: employeeEmployeeList,
-    loading: employeeLoading,
-    refetch: employeeRefetch,
-    getEmployeeList,
-  } = useEmployeeEmployeeListLazyQuery();
-
-  const [data, setData] = useState([]);
+    const { loading, error, data ,refetch} = useQuery(AdminApp_Employee_list, {
+    variables: { pagination: { number: 1, length: 10 } },
+  });
   const [selectedItem, setSelectedItem] = useState({} as any);
 
-  useEffect(() => {
-    if (!isLoading) {
-      isCompany ? getCompanyEmployeeList() : getEmployeeList();
-    }
-  }, [isCompany, isLoading]);
-
-  useEffect(() => {
-    if (companyEmployeeList && companyEmployeeList?.length > 0) {
-      setData(companyEmployeeList);
-    }
-
-    if (employeeEmployeeList && employeeEmployeeList?.length > 0) {
-      setData(employeeEmployeeList);
-    }
-  }, [companyEmployeeList, employeeEmployeeList]);
+  if(loading)
+    return <LoadingOverlay />;
 
   const renderItem = ({ item }: { item: any }) => {
     return (
@@ -120,11 +94,11 @@ export default function Employees() {
           >
             <EmployeeDeleteModal
               selectedItem={item}
-              refetch={isCompany ? companyRefetch : employeeRefetch}
+              refetch={refetch}
             />
             <UpdateEmployeeModal
               item={item}
-              refetch={isCompany ? companyRefetch : employeeRefetch}
+              refetch={refetch}
             />
           </View>
         )}
@@ -135,13 +109,13 @@ export default function Employees() {
   return (
     <Container>
       <ToastManager />
-      {(isLoading || companyLoading || employeeLoading) && <LoadingOverlay />}
+      {(loading) && <LoadingOverlay />}
       <AddEmployeeModal
-        refetch={isCompany ? companyRefetch : employeeRefetch}
+        refetch={refetch}
       />
       <FlatList
         horizontal={false}
-        data={data}
+        data={data?.AdminApp_Employee_list || []}
         keyExtractor={(item) => item?.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}

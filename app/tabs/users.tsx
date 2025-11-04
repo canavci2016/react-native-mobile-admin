@@ -15,7 +15,7 @@ import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
-  const pageLength=3;
+  const pageLength=5;
   const router = useRouter();
   const { isCompany, isLoading } = useUserRole();
   const [currentPage, setCurrentPage] = useState(1);
@@ -38,7 +38,7 @@ export default function Users() {
 
  const loadData = useCallback((pageNumber:number) => {
    if (!isLoading) {
-    const variables={pagination:{number:pageNumber,length:3}};
+    const variables={pagination:{number:pageNumber,length:pageLength}};
       isCompany ? getCompanyUserList({variables}) : getEmployeeUserList({variables});
     }
   }, [isCompany, isLoading]);
