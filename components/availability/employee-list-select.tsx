@@ -1,6 +1,5 @@
-import { useCompanyEmployeeListLazyQuery } from "@/hooks/company/useCompanyEmployeeListLazyQuery";
-import { useEmployeeEmployeeListLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListLazyQuery";
-import useUserRole from "@/hooks/useUserRole";
+import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
+import { useQuery } from "@apollo/client/react";
 import React, { useEffect } from "react";
 import SelectInput from "../inputs/SelectInput";
 
@@ -19,46 +18,25 @@ export default function EmployeeListSelect({
   setVal,
   setIsEmployeeListLoading,
 }: EmployeeListSelectProps) {
-  const { isCompany, isLoading } = useUserRole();
-  const {
-    data: employeeList,
-    getEmployeeList,
-  } = useEmployeeEmployeeListLazyQuery();
-  const {
-    data: companyEmployeeList,
-    getCompanyEmployeeList,
-  } = useCompanyEmployeeListLazyQuery();
+
+
+  const { loading, error, data ,refetch} = useQuery(AdminApp_Employee_list, {
+      variables: { pagination: { number: 1, length: 10 } },
+    });
+
+  setIsEmployeeListLoading(loading);
 
   useEffect(() => {
-    if (!isLoading) {
-      setIsEmployeeListLoading(true);
-      isCompany
-        ? getCompanyEmployeeList().finally(() =>
-            setIsEmployeeListLoading(false)
-          )
-        : getEmployeeList().finally(() => setIsEmployeeListLoading(false));
-    }
-  }, [isLoading]);
-
-  useEffect(() => {
-    if (employeeList?.length > 0) {
+    if (Array.isArray(data?.AdminApp_Employee_list)) {
       setItems(
-        employeeList.map((item: any) => ({
+        data.AdminApp_Employee_list.map((item: any) => ({
           ...item,
           fullName: `${item.name} ${item.lastName}`,
         }))
       );
     }
+  }, [data]);
 
-    if (companyEmployeeList?.length > 0) {
-      setItems(
-        companyEmployeeList.map((item: any) => ({
-          ...item,
-          fullName: `${item.name} ${item.lastName}`,
-        }))
-      );
-    }
-  }, [employeeList, companyEmployeeList]);
   return (
     <SelectInput
       options={items}
