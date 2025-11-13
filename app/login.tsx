@@ -55,9 +55,9 @@ export default function Login() {
     <KeyboardAvoidingContainer>
       {loading && <LoadingOverlay />}
       <Image
-            source={require("../assets/images/logo.png")} // put your logo inside assets folder
-            style={styles.logo}
-          />
+        source={require("../assets/images/logo.png")} // put your logo inside assets folder
+        style={styles.logo}
+      />
       <Controller
         name="userName"
         control={control}
@@ -100,13 +100,18 @@ export default function Login() {
         text="Giriş Yap"
       />
 
-         <Text style={styles.footerText}>
-            Şifrenimi unuttun ? <Text onPress={() => router.replace("/forget-password")} style={styles.link}>Buraya tıklayın</Text>
-          </Text>
+      <Text style={styles.footerText}>
+        Şifrenimi unuttun ?{" "}
+        <Text
+          onPress={() => router.replace("/forget-password")}
+          style={styles.link}
+        >
+          Buraya tıklayın
+        </Text>
+      </Text>
     </KeyboardAvoidingContainer>
   );
 }
-
 
 const styles = StyleSheet.create({
   rootContainer: {
@@ -150,7 +155,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 8,
-    color: 'white',
+    color: "white",
   },
   buttonText: {
     color: "#fff",
