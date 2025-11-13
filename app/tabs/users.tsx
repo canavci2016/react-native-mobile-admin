@@ -14,20 +14,20 @@ import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
-  const pageLength=5;
+  const pageLength = 5;
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
-  const { loading, error, data ,refetch} = useQuery(AdminApp_User_list, {
+  const { loading, error, data, refetch } = useQuery(AdminApp_User_list, {
     variables: { pagination: { number: 1, length: pageLength } },
   });
   const [selectedItem, setSelectedItem] = useState({} as any);
 
   useEffect(() => {
-     refetch({pagination:{number:currentPage,length:pageLength}})
+    refetch({ pagination: { number: currentPage, length: pageLength } });
   }, [currentPage]);
 
-  if(loading){
-    return <LoadingOverlay />
+  if (loading) {
+    return <LoadingOverlay />;
   }
 
   const renderItem = ({ item }: { item: any }) => {
@@ -123,14 +123,8 @@ export default function Users() {
               gap: 16,
             }}
           >
-            <UserDeleteModal
-              selectedItem={item}
-              refetch={refetch}
-            />
-            <UpdateUserModal
-              item={item}
-              refetch={refetch}
-            />
+            <UserDeleteModal selectedItem={item} refetch={refetch} />
+            <UpdateUserModal item={item} refetch={refetch} />
             <PrimaryButton
               text="Detay"
               onPress={() =>
@@ -157,12 +151,14 @@ export default function Users() {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={{ width: "100%" }}
-      />
-      <Pagination
-        defaultItemCount={pageLength}
-        itemCount={data?.AdminApp_User_list.length || 0}
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        ListFooterComponent={
+          <Pagination
+            defaultItemCount={pageLength}
+            itemCount={data?.AdminApp_User_list.length || 0}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+          />
+        }
       />
     </Container>
   );

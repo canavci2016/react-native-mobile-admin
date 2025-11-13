@@ -11,9 +11,9 @@ import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Employees() {
-  const pageLength=10;
+  const pageLength = 10;
   const [currentPage, setCurrentPage] = useState(1);
-    const { loading, error, data ,refetch} = useQuery(AdminApp_Employee_list, {
+  const { loading, error, data, refetch } = useQuery(AdminApp_Employee_list, {
     variables: { pagination: { number: 1, length: pageLength } },
   });
   const [selectedItem, setSelectedItem] = useState({} as any);
@@ -22,8 +22,7 @@ export default function Employees() {
     refetch({ pagination: { number: currentPage, length: pageLength } });
   }, [currentPage]);
 
-  if(loading)
-    return <LoadingOverlay />;
+  if (loading) return <LoadingOverlay />;
 
   const renderItem = ({ item }: { item: any }) => {
     return (
@@ -99,14 +98,8 @@ export default function Employees() {
               marginBlockStart: 10,
             }}
           >
-            <EmployeeDeleteModal
-              selectedItem={item}
-              refetch={refetch}
-            />
-            <UpdateEmployeeModal
-              item={item}
-              refetch={refetch}
-            />
+            <EmployeeDeleteModal selectedItem={item} refetch={refetch} />
+            <UpdateEmployeeModal item={item} refetch={refetch} />
           </View>
         )}
       </Pressable>
@@ -116,10 +109,8 @@ export default function Employees() {
   return (
     <Container>
       <ToastManager />
-      {(loading) && <LoadingOverlay />}
-      <AddEmployeeModal
-        refetch={refetch}
-      />
+      {loading && <LoadingOverlay />}
+      <AddEmployeeModal refetch={refetch} />
       <FlatList
         horizontal={false}
         data={data?.AdminApp_Employee_list || []}
@@ -127,12 +118,14 @@ export default function Employees() {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={{ width: "100%" }}
-      />
-      <Pagination
-        defaultItemCount={pageLength}
-        itemCount={data?.AdminApp_Employee_list.length || 0}
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        ListFooterComponent={
+          <Pagination
+            defaultItemCount={pageLength}
+            itemCount={data?.AdminApp_Employee_list.length || 0}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+          />
+        }
       />
     </Container>
   );

@@ -2,31 +2,38 @@ import PrimaryButton from "@/components/buttons/PrimaryButton";
 import AppointmentCardItem from "@/components/cards/AppointmentCardItem";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
+import Pagination from "@/components/shared/pagination/pagination";
 import { AdminApp_Appointment_list } from "@/hooks/admin/useAdminAppointmentListQuery";
 import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import moment from "moment";
+import { useEffect, useState } from "react";
 import { FlatList } from "react-native";
 import { View } from "tamagui";
 
 export default function HomeScreen() {
+  const pageLength = 10;
   const payload = {
     startDate: moment()
       .subtract(2, "years")
       .startOf("month")
       .format("YYYY-MM-DD"),
     endDate: moment().endOf("month").format("YYYY-MM-DD"),
-    pagination: { number: 1, length: 40 },
+    pagination: { number: 1, length: pageLength },
   };
   const { data, loading, refetch } = useQuery(AdminApp_Appointment_list, {
     variables: payload,
   });
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    refetch({ pagination: { number: currentPage, length: pageLength } });
+  }, [currentPage]);
+
   const router = useRouter();
 
   async function onRefresh() {
-    refetch();
-
-    return true;
+    setCurrentPage(1);
   }
 
   const items = data?.AdminApp_Appointment_list || [];
@@ -57,6 +64,8 @@ export default function HomeScreen() {
         />
       </View>
       <FlatList
+        refreshing={loading}
+        onRefresh={onRefresh}
         showsVerticalScrollIndicator={false}
         data={items}
         renderItem={({ item }) => (
@@ -66,6 +75,14 @@ export default function HomeScreen() {
         contentContainerStyle={{
           gap: 10,
         }}
+        ListFooterComponent={
+          <Pagination
+            defaultItemCount={pageLength}
+            itemCount={items.length}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
+          />
+        }
       />
     </Container>
   );
