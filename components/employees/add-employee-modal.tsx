@@ -3,6 +3,7 @@ import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
+import ToastManager, { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
 import EmployeeForm from "./employee-form";
@@ -10,10 +11,17 @@ import EmployeeForm from "./employee-form";
 const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { addCompanyEmployee, loading } = useCompanyEmployeeAddMutation();
+  const { addCompanyEmployee, loading, error } =
+    useCompanyEmployeeAddMutation();
+
+  if (error) {
+    Toast.error("Bir hata oluştu: bütün alanların dolu olduğuna emin olunuz ");
+  }
 
   return (
     <View style={{ width: "100%" }}>
+      <ToastManager />
+
       {loading && <LoadingOverlay />}
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>

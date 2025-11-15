@@ -33,7 +33,7 @@ export default function HomeScreen() {
   const router = useRouter();
 
   async function onRefresh() {
-    setCurrentPage(1);
+    setCurrentPage(currentPage);
   }
 
   const items = data?.AdminApp_Appointment_list || [];

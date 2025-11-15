@@ -112,6 +112,8 @@ export default function Employees() {
       {loading && <LoadingOverlay />}
       <AddEmployeeModal refetch={refetch} />
       <FlatList
+        refreshing={loading}
+        onRefresh={() => refetch()}
         horizontal={false}
         data={data?.AdminApp_Employee_list || []}
         keyExtractor={(item) => item?.id}

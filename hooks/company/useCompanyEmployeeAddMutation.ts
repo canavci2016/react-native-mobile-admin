@@ -8,7 +8,7 @@ const AdminApp_Company_Employee_add = gql`
 `;
 
 export const useCompanyEmployeeAddMutation = () => {
-  const [addCompanyEmployee, { data, loading }] = useMutation<any>(
+  const [addCompanyEmployee, { data, loading, error }] = useMutation<any>(
     AdminApp_Company_Employee_add
   );
 
@@ -16,5 +16,6 @@ export const useCompanyEmployeeAddMutation = () => {
     data: data?.AdminApp_Company_Employee_add,
     addCompanyEmployee,
     loading,
+    error,
   };
 };
