@@ -1,6 +1,7 @@
 import PrimaryButton from "@/components/buttons/PrimaryButton";
 import ScrollContainer from "@/components/containers/ScrollContainer";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
+import { useSession } from "@/hooks/auth.ctx";
 import { useCompanyGetProfileQuery } from "@/hooks/company/useCompanyGetProfileQuery";
 import { useCompanyUpdateProfileMutation } from "@/hooks/company/useCompanyUpdateProfileMutation";
 import { useEmployeeGetProfileQuery } from "@/hooks/employee/useEmployeeGetProfileQuery";
@@ -29,6 +30,7 @@ export default function ProfileScreen() {
   const [form, setForm] = useState<FormValues>({} as FormValues);
   const { updateCompanyProfile, loading: profileLoading } =
     useCompanyUpdateProfileMutation();
+  const { signOut } = useSession();
 
   const {
     getCompanyProfile,
@@ -69,7 +71,7 @@ export default function ProfileScreen() {
   }, [profileInfo]);
 
   const handleLogout = async () => {
-    await AsyncStorage.removeItem("token");
+    await signOut();
     await AsyncStorage.removeItem("role");
     router.replace("/login");
   };

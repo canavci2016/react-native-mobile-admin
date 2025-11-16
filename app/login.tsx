@@ -3,6 +3,7 @@ import KeyboardAvoidingContainer from "@/components/containers/KeyboardAvoidingC
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import TextInput from "@/components/inputs/TextInput";
 import { AdminApp_Auth_login } from "@/graphql/users/AdminApp_Auth_login";
+import { useSession } from "@/hooks/auth.ctx";
 import { useMutation } from "@apollo/client/react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -24,6 +25,7 @@ type FormType = {
 };
 
 export default function Login() {
+  const { signIn } = useSession();
   const router = useRouter();
   const [loginUser, { loading, error }] = useMutation<any>(AdminApp_Auth_login);
   const { width } = useWindowDimensions();
@@ -41,10 +43,7 @@ export default function Login() {
       variables: { userName: values.userName, password: values.password },
     }).then(async (res) => {
       if (res.data?.AdminApp_Auth_login) {
-        await AsyncStorage.setItem(
-          "token",
-          res.data?.AdminApp_Auth_login?.access_token
-        );
+        signIn(res.data?.AdminApp_Auth_login.access_token);
         await AsyncStorage.setItem("role", res.data?.AdminApp_Auth_login?.role);
         router.replace("/tabs");
       }

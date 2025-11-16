@@ -1,5 +1,5 @@
 import { Colors } from "@/constants/Colors";
-import { AdminApp_Employee_updateProfile } from "@/graphql/employee/AdminApp_Employee_updateProfile";
+import { AdminApp_Auth_SetDeviceToken } from "@/hooks/admin/useAdminAuthSetDeviceToken";
 import { usePushNotification } from "@/hooks/usePushNotification";
 import { useMutation } from "@apollo/client/react";
 import EvilIcons from "@expo/vector-icons/EvilIcons";
@@ -10,16 +10,14 @@ import React, { useEffect } from "react";
 import { Text } from "tamagui";
 
 export default function TabLayout() {
-  const [setUserDeviceToken] = useMutation(AdminApp_Employee_updateProfile);
+  const [setUserDeviceToken] = useMutation(AdminApp_Auth_SetDeviceToken);
   const { expoPushToken } = usePushNotification();
 
   useEffect(() => {
     if (expoPushToken) {
       setUserDeviceToken({
         variables: {
-          payload: {
-            deviceToken: expoPushToken,
-          },
+          payload: expoPushToken,
         },
       });
     }
