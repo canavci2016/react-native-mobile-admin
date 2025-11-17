@@ -4,13 +4,13 @@ import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import DateInput from "@/components/inputs/DateInput";
 import SelectInput from "@/components/inputs/SelectInput";
+import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
 import { useCompanyAppointmentAddMutation } from "@/hooks/company/useCompanyAppointmentAddMutation";
 import { useCompanyEmployeeListByEmployeeIdLazyQuery } from "@/hooks/company/useCompanyEmployeeListByEmployeeIdLazyQuery";
-import { useCompanyUserListQuery } from "@/hooks/company/useCompanyUserListQuery";
 import { useEmployeeAppointmentAddMutation } from "@/hooks/employee/useEmployeeAppointmentAddMutation";
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
-import { useEmployeeUserListQuery } from "@/hooks/employee/useEmployeeUserListQuery";
 import useUserRole from "@/hooks/useUserRole";
+import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
@@ -26,7 +26,6 @@ const NewAppointment = () => {
   const [items, setItems] = useState([]);
   const [availability, setAvailability] = useState("");
   const [data, setData] = useState([]);
-  const [userList, setUserList] = useState([]);
   const [user, setUser] = useState("");
 
   const { getEmployeeListById, data: employeeAvailability } =
@@ -34,21 +33,25 @@ const NewAppointment = () => {
   const { getCompanyEmployeeListById, data: companyAvailability } =
     useCompanyEmployeeListByEmployeeIdLazyQuery();
 
-  const { getCompanyUserList, data: companyUserList } =
-    useCompanyUserListQuery();
-  const { getEmployeeUserList, data: employeeUserList } =
-    useEmployeeUserListQuery();
-
   const { createEmployeeAppointment, loading: empAppointmentLoading } =
     useEmployeeAppointmentAddMutation();
   const { createCompanyAppointment, loading: compAppointmentLoading } =
     useCompanyAppointmentAddMutation();
 
-  useEffect(() => {
-    if (!isRoleLoading) {
-      isCompany ? getCompanyUserList() : getEmployeeUserList();
-    }
+  const {
+    loading,
+    error,
+    data: userListData,
+    refetch,
+  } = useQuery(AdminApp_User_list, {
+    variables: { pagination: { number: 1, length: 100 } },
   });
+
+  const userList =
+    userListData?.AdminApp_User_list?.map((item: any) => ({
+      ...item,
+      fullName: `${item.name} ${item.lastName}`,
+    })) || [];
 
   useEffect(() => {
     if (!isRoleLoading) {
@@ -68,26 +71,6 @@ const NewAppointment = () => {
           });
     }
   }, [employee, date]);
-
-  useEffect(() => {
-    if (employeeUserList) {
-      setUserList(
-        employeeUserList?.map((item: any) => ({
-          ...item,
-          fullName: `${item.name} ${item.lastName}`,
-        }))
-      );
-    }
-
-    if (companyUserList) {
-      setUserList(
-        companyUserList?.map((item: any) => ({
-          ...item,
-          fullName: `${item.name} ${item.lastName}`,
-        }))
-      );
-    }
-  }, [employeeUserList, companyUserList]);
 
   useEffect(() => {
     if (employeeAvailability) {
