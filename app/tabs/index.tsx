@@ -8,7 +8,7 @@ import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import moment from "moment";
 import { useEffect, useState } from "react";
-import { FlatList } from "react-native";
+import { FlatList, Text } from "react-native";
 import { View } from "tamagui";
 
 export default function HomeScreen() {
@@ -82,6 +82,11 @@ export default function HomeScreen() {
             currentPage={currentPage}
             onPageChange={setCurrentPage}
           />
+        }
+        ListEmptyComponent={
+          <View>
+            <Text>Randevu bulunamadı.</Text>
+          </View>
         }
       />
     </Container>

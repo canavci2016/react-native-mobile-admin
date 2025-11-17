@@ -56,8 +56,6 @@ export function DefaultLayout() {
   const colorScheme = useColorScheme();
   const { session: authToken, signOut } = useSession();
 
-  console.log("Auth Token:", authToken);
-
   const client = graphqlClient(authToken);
 
   return (
