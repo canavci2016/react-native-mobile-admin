@@ -5,6 +5,7 @@ import { useSession } from "@/hooks/auth.ctx";
 import { useCompanyGetProfileQuery } from "@/hooks/company/useCompanyGetProfileQuery";
 import { useCompanyUpdateProfileMutation } from "@/hooks/company/useCompanyUpdateProfileMutation";
 import { useEmployeeGetProfileQuery } from "@/hooks/employee/useEmployeeGetProfileQuery";
+import { usePushNotification } from "@/hooks/usePushNotification";
 import useUserRole from "@/hooks/useUserRole";
 import { Company } from "@/interfaces/Company";
 import AntDesign from "@expo/vector-icons/AntDesign";
@@ -31,6 +32,7 @@ export default function ProfileScreen() {
   const { updateCompanyProfile, loading: profileLoading } =
     useCompanyUpdateProfileMutation();
   const { signOut } = useSession();
+  const { expoPushToken } = usePushNotification();
 
   const {
     getCompanyProfile,
@@ -198,6 +200,10 @@ export default function ProfileScreen() {
       >
         <AntDesign name="logout" size={24} color="black" />
         <Text>Çıkış Yap</Text>
+      </View>
+      <View>
+        <Label>Token : </Label>
+        <Text>{expoPushToken}</Text>
       </View>
     </ScrollContainer>
   );
