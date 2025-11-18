@@ -12,6 +12,7 @@ import {
   Image,
   Keyboard,
   StyleSheet,
+  TouchableOpacity,
   TouchableWithoutFeedback,
   View,
 } from "react-native";
@@ -99,6 +100,10 @@ export default function Login() {
             </View>
           )}
 
+          <TouchableOpacity onPress={() => router.push("/forget-password")}>
+            <Text style={styles.forgotPassword}>Şifreni mi unuttun?</Text>
+          </TouchableOpacity>
+
           <Button
             style={styles.button}
             onPress={handleSubmit(onSubmit)}
@@ -158,5 +163,12 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontSize: 16,
     fontWeight: "600",
+  },
+  forgotPassword: {
+    width: "100%",
+    textAlign: "right",
+    marginBottom: 25,
+    color: "#666",
+    fontSize: 13,
   },
 });
