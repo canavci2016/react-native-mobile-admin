@@ -5,16 +5,18 @@ import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
+import { BasicErrorDisplay } from "../shared/basic-error";
 import UserForm from "./user-form";
 
 const AddUserModal = ({ refetch }: { refetch: any }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { addCompanyUser, loading } = useCompanyUserAddMutation();
+  const { addCompanyUser, loading, error } = useCompanyUserAddMutation();
 
   return (
     <View style={{ width: "100%" }}>
       {loading && <LoadingOverlay />}
+
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
           <ButtonWithoutFeedback
@@ -58,6 +60,7 @@ const AddUserModal = ({ refetch }: { refetch: any }) => {
             exitStyle={{ x: 0, y: 10, opacity: 0, scale: 0.95 }}
             gap="$4"
           >
+            <BasicErrorDisplay error={error} />
             <Dialog.Title fontSize={18}>Kullanıcı Ekle</Dialog.Title>
             <Dialog.Close asChild>
               <Button

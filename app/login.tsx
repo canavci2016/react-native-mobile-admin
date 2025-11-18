@@ -1,5 +1,6 @@
 import KeyboardAvoidingContainer from "@/components/containers/KeyboardAvoidingContainer";
 import TextInput from "@/components/inputs/TextInput";
+import { BasicErrorDisplay } from "@/components/shared/basic-error";
 import { AdminApp_Auth_login } from "@/graphql/users/AdminApp_Auth_login";
 import { useSession } from "@/hooks/auth.ctx";
 import { useMutation } from "@apollo/client/react";
@@ -63,6 +64,8 @@ export default function Login() {
             source={require("../assets/images/logo.png")} // put your logo inside assets folder
             style={styles.logo}
           />
+          <Text style={styles.title}>Şirket / Çalışan Giriş</Text>
+
           <Controller
             name="userName"
             control={control}
@@ -92,13 +95,7 @@ export default function Login() {
             )}
           />
 
-          {error && (
-            <View style={{ marginBottom: 20, width: width * 0.8 }}>
-              <Text style={{ color: "red", textAlign: "left" }}>
-                {error.message}
-              </Text>
-            </View>
-          )}
+          <BasicErrorDisplay error={error} />
 
           <TouchableOpacity onPress={() => router.push("/forget-password")}>
             <Text style={styles.forgotPassword}>Şifreni mi unuttun?</Text>
@@ -113,12 +110,12 @@ export default function Login() {
           </Button>
 
           <Text style={styles.footerText}>
-            Şifrenimi unuttun ?{" "}
+            Hesabın yok mu?{" "}
             <Text
-              onPress={() => router.replace("/forget-password")}
+              onPress={() => router.replace("/register")}
               style={styles.link}
             >
-              Buraya tıklayın
+              Oluştur
             </Text>
           </Text>
         </View>
@@ -170,5 +167,11 @@ const styles = StyleSheet.create({
     marginBottom: 25,
     color: "#666",
     fontSize: 13,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "700",
+    marginBottom: 24,
+    color: "#111",
   },
 });
