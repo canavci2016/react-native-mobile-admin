@@ -77,6 +77,14 @@ const AddUserModal = ({ refetch }: { refetch: any }) => {
                 setIsOpen={setIsOpen}
                 refetch={refetch}
                 mutation={addCompanyUser}
+                defaultValues={{
+                  name: "",
+                  email: "",
+                  lastName: "",
+                  password: "",
+                  phone: "",
+                  userName: "",
+                }}
               />
             </View>
           </Dialog.Content>
