@@ -3,9 +3,9 @@ import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
-import ToastManager, { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
+import { BasicErrorDisplay } from "../shared/basic-error";
 import EmployeeForm from "./employee-form";
 
 const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
@@ -14,14 +14,8 @@ const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
   const { addCompanyEmployee, loading, error } =
     useCompanyEmployeeAddMutation();
 
-  if (error) {
-    Toast.error("Bir hata oluştu: bütün alanların dolu olduğuna emin olunuz ");
-  }
-
   return (
     <View style={{ width: "100%" }}>
-      <ToastManager />
-
       {loading && <LoadingOverlay />}
       <Dialog modal open={isOpen}>
         <Dialog.Trigger asChild onPress={() => setIsOpen(true)}>
@@ -66,6 +60,7 @@ const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
             exitStyle={{ x: 0, y: 10, opacity: 0, scale: 0.95 }}
             gap="$4"
           >
+            <BasicErrorDisplay error={error} />
             <Dialog.Title fontSize={18}>Kullanıcı Ekle</Dialog.Title>
             <Dialog.Close asChild>
               <Button
@@ -82,6 +77,14 @@ const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
                 setIsOpen={setIsOpen}
                 refetch={refetch}
                 mutation={addCompanyEmployee}
+                defaultValues={{
+                  name: "",
+                  email: "",
+                  lastName: "",
+                  password: "",
+                  phone: "",
+                  userName: "",
+                }}
               />
             </View>
           </Dialog.Content>
