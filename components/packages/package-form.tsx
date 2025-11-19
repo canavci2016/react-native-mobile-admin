@@ -103,18 +103,6 @@ const PackageForm = ({
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
-          placeholder="Period"
-          defaultValue={form?.expiresInNumber?.toString()}
-          onChangeText={(value: string) =>
-            setForm({
-              ...form,
-              expiresInNumber: Number(value),
-            })
-          }
-        />
-      </View>
-      <View style={{ width: "100%", marginBlockEnd: 10 }}>
-        <Input
           placeholder="Kota"
           defaultValue={form?.quota?.toString()}
           onChangeText={(value: string) =>
@@ -125,6 +113,19 @@ const PackageForm = ({
           }
         />
       </View>
+      <View style={{ width: "100%", marginBlockEnd: 10 }}>
+        <Input
+          placeholder="Period"
+          defaultValue={form?.expiresInNumber?.toString()}
+          onChangeText={(value: string) =>
+            setForm({
+              ...form,
+              expiresInNumber: Number(value),
+            })
+          }
+        />
+      </View>
+
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <SelectInput
           options={selectItems}
