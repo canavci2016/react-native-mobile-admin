@@ -1,10 +1,11 @@
 import { Check } from "@tamagui/lucide-icons";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Checkbox, Input, Label } from "tamagui";
+import { Checkbox, Input, Label, Text } from "tamagui";
 import { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import SelectInput from "../inputs/SelectInput";
+import { BasicErrorDisplay } from "../shared/basic-error";
 
 type expiresInType = "DAY" | "MONTH" | "YEAR";
 
@@ -15,6 +16,10 @@ type FormType = {
   isActive: boolean;
   name: string;
   quota: number;
+};
+
+type FormErrors = {
+  message: string;
 };
 
 const PackageForm = ({
@@ -29,6 +34,7 @@ const PackageForm = ({
   defaultValues?: any;
 }) => {
   const [form, setForm] = useState<FormType>({} as FormType);
+  const [errors, setErrors] = useState<FormErrors>({});
 
   const selectItems = useMemo(
     () => [
@@ -64,7 +70,35 @@ const PackageForm = ({
     }
   }, [defaultValues]);
 
+  const validateForm = (): boolean => {
+    const messages: string[] = [];
+
+    if (!form.name || form.name.trim() === "") {
+      messages.push("Ad alanı zorunludur");
+    }
+
+    if (!form.quota || form.quota <= 0) {
+      messages.push("Kota 0'dan büyük olmalıdır");
+    }
+
+    if (!form.expiresInNumber || form.expiresInNumber <= 0) {
+      messages.push("Period 0'dan büyük olmalıdır");
+    }
+
+    if (!form.expiresInType) {
+      messages.push("Period tipi seçilmelidir");
+    }
+
+    setErrors({ message: messages.join(", ") });
+    return messages.length === 0;
+  };
+
   const handleSubmit = () => {
+    if (!validateForm()) {
+      Toast.error("Lütfen tüm alanları doğru şekilde doldurun");
+      return;
+    }
+
     mutation({
       variables: {
         id: defaultValues?.id,
@@ -85,44 +119,56 @@ const PackageForm = ({
       ...prev,
       expiresInType: value as expiresInType,
     }));
+    setErrors((prev) => ({ ...prev, expiresInType: undefined }));
   }, []);
 
   return (
     <View style={{ width: "100%" }}>
+      <BasicErrorDisplay error={errors} />
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Adı"
           defaultValue={form?.name}
-          onChangeText={(e) =>
+          onChangeText={(e) => {
             setForm({
               ...form,
               name: e,
-            })
-          }
+            });
+            setErrors((prev) => ({ ...prev, name: undefined }));
+          }}
         />
+        {errors.name && (
+          <Text color="red" fontSize={12}>
+            {errors.name}
+          </Text>
+        )}
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Kota"
+          keyboardType="numeric"
           defaultValue={form?.quota?.toString()}
-          onChangeText={(value: string) =>
+          onChangeText={(value: string) => {
             setForm({
               ...form,
               quota: Number(value),
-            })
-          }
+            });
+            setErrors((prev) => ({ ...prev, quota: undefined }));
+          }}
         />
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Period"
+          keyboardType="numeric"
           defaultValue={form?.expiresInNumber?.toString()}
-          onChangeText={(value: string) =>
+          onChangeText={(value: string) => {
             setForm({
               ...form,
               expiresInNumber: Number(value),
-            })
-          }
+            });
+            setErrors((prev) => ({ ...prev, expiresInNumber: undefined }));
+          }}
         />
       </View>
 
