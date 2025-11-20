@@ -77,14 +77,6 @@ const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
                 setIsOpen={setIsOpen}
                 refetch={refetch}
                 mutation={addCompanyEmployee}
-                defaultValues={{
-                  name: "",
-                  email: "",
-                  lastName: "",
-                  password: "",
-                  phone: "",
-                  userName: "",
-                }}
               />
             </View>
           </Dialog.Content>

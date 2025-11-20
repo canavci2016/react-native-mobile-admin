@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { Input } from "tamagui";
 import { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
+import { BasicErrorDisplay } from "../shared/basic-error";
 
 type FormType = {
   id?: string;
@@ -40,7 +41,47 @@ const EmployeeForm = ({
     }
   }, [defaultValues]);
 
+  const [errors, setErrors] = useState<{ message: string }>({ message: "" });
+
+  const validateForm = (): boolean => {
+    const messages: string[] = [];
+
+    if (!form.name || form.name.trim() === "") {
+      messages.push("Ad alanı zorunludur");
+    }
+
+    if (!form.lastName || form.lastName.trim() === "") {
+      messages.push("Soyad alanı zorunludur");
+    }
+
+    if (!form.email || form.email.trim() === "") {
+      messages.push("E-Posta alanı zorunludur");
+    }
+
+    if (!form.password || form.password.trim() === "") {
+      messages.push("Şifre alanı zorunludur");
+    }
+
+    if (!form.userName || form.userName.trim() === "") {
+      messages.push("Kullanıcı Adı alanı zorunludur");
+    }
+
+    if (messages.length > 0) {
+      setErrors({ message: messages.join(", ") });
+      Toast.error(messages.join(", "));
+      return false;
+    }
+
+    setErrors({ message: "" });
+    return true;
+  };
+
   const handleSubmit = () => {
+    if (!validateForm()) {
+      Toast.error("Lütfen tüm alanları doğru şekilde doldurun");
+      return;
+    }
+
     mutation({
       variables: {
         id: defaultValues?.id,
@@ -58,6 +99,7 @@ const EmployeeForm = ({
 
   return (
     <View style={{ width: "100%" }}>
+      <BasicErrorDisplay error={errors} />
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Adı"
@@ -82,6 +124,19 @@ const EmployeeForm = ({
           }
         />
       </View>
+      <View style={{ width: "100%", marginBlockEnd: 10 }}>
+        <Input
+          placeholder="Kullanıcı Adı"
+          defaultValue={form?.userName}
+          onChangeText={(e) =>
+            setForm({
+              ...form,
+              userName: e,
+            })
+          }
+        />
+      </View>
+
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="E-Posta"
@@ -115,19 +170,6 @@ const EmployeeForm = ({
             setForm({
               ...form,
               phone: e,
-            })
-          }
-        />
-      </View>
-
-      <View style={{ width: "100%", marginBlockEnd: 10 }}>
-        <Input
-          placeholder="Kullanıcı Adı"
-          defaultValue={form?.userName}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              userName: e,
             })
           }
         />
