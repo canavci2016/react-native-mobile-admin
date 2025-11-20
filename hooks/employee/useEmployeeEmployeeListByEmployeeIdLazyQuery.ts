@@ -3,10 +3,12 @@ import { useLazyQuery } from "@apollo/client/react";
 
 export const AdminApp_Employee_Availability_list = gql`
   query AdminApp_Employee_Availability_list(
+    $employeeId: String!
     $startDate: String
     $endDate: String
   ) {
     AdminApp_Employee_Availability_list(
+      employeeId: $employeeId
       startDate: $startDate
       endDate: $endDate
     ) {

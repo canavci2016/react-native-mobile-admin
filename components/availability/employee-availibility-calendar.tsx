@@ -1,8 +1,6 @@
-import { useCompanyEmployeeListByEmployeeIdLazyQuery } from "@/hooks/company/useCompanyEmployeeListByEmployeeIdLazyQuery";
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
-import useUserRole from "@/hooks/useUserRole";
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FlatList, TouchableOpacity } from "react-native";
 import { Text, View } from "tamagui";
 import AvailabilityAddModal from "./availability-add-modal";
@@ -35,8 +33,6 @@ export default function EmployeeAvailabilityCalendar({
   setItems,
   setIsEmployeeAvailabilityLoading,
 }: EmployeeAvailabilityCalendarProps) {
-  const { isCompany, isLoading } = useUserRole();
-  const [data, setData] = useState([]);
   const [startDate, setStartDate] = useState<string | null>(
     moment().format("YYYY-MM-DD")
   );
@@ -44,47 +40,35 @@ export default function EmployeeAvailabilityCalendar({
 
   const {
     getEmployeeListById,
-    data: employeeAvailability,
+    data,
+    loading,
     refetch: refetchEmployee,
   } = useEmployeeEmployeeListByEmployeeIdLazyQuery();
-  const {
-    getCompanyEmployeeListById,
-    data: companyAvailability,
-    refetch: refetchCompany,
-  } = useCompanyEmployeeListByEmployeeIdLazyQuery();
 
-  useEffect(() => {
-    if (!isLoading) {
+  const refreshEmployee = useCallback(() => {
+    if (employeeId) {
+      console.log("employeeId", employeeId);
+      console.log("startDate", startDate);
       setIsEmployeeAvailabilityLoading(true);
 
-      if (isCompany) {
-        getCompanyEmployeeListById({
-          variables: {
-            employeeId,
-            startDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
-            endDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
-          },
-        }).finally(() => setIsEmployeeAvailabilityLoading(false));
-      } else {
-        getEmployeeListById({
-          variables: {
-            startDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
-            endDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
-          },
-        }).finally(() => setIsEmployeeAvailabilityLoading(false));
-      }
+      getEmployeeListById({
+        variables: {
+          employeeId: employeeId || "",
+          startDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
+          endDate: moment(startDate, "YYYY-MM-DD").format("YYYY-MM-DD"),
+        },
+      }).finally(() => setIsEmployeeAvailabilityLoading(false));
     }
-  }, [isLoading, employeeId, startDate]);
+  }, [
+    employeeId,
+    startDate,
+    setIsEmployeeAvailabilityLoading,
+    getEmployeeListById,
+  ]);
 
   useEffect(() => {
-    if (employeeAvailability) {
-      setData(employeeAvailability);
-    }
-
-    if (companyAvailability) {
-      setData(companyAvailability);
-    }
-  }, [employeeAvailability, companyAvailability]);
+    refreshEmployee();
+  }, [employeeId, refreshEmployee, startDate]);
 
   const days = [];
 
@@ -131,11 +115,13 @@ export default function EmployeeAvailabilityCalendar({
     let backgroundColor = "#FFF";
 
     if (item?.appointments?.length > 0) {
-      if (item?.appointments[0]?.status == "ACCEPTED") {
+      const status = item?.appointments[0]?.status;
+
+      if (status == "ACCEPTED") {
         backgroundColor = "#97dfa8ff";
-      } else if (item?.appointments[0]?.status == "REJECTED") {
+      } else if (status == "REJECTED") {
         backgroundColor = "#ebb6baff";
-      } else if (item?.appointments[0]?.status == "PENDING") {
+      } else if (status == "PENDING") {
         backgroundColor = "#e4caacff";
       }
     } else {
@@ -217,11 +203,11 @@ export default function EmployeeAvailabilityCalendar({
             >
               <AvailabilityEditModal
                 selecteItem={item}
-                refetch={isCompany ? refetchCompany : refetchEmployee}
+                refetch={refetchEmployee}
               />
               <AvailabilityDeleteModal
                 selectedItem={item}
-                refetch={isCompany ? refetchCompany : refetchEmployee}
+                refetch={refetchEmployee}
               />
             </View>
           )}
@@ -239,7 +225,7 @@ export default function EmployeeAvailabilityCalendar({
       <AvailabilityAddModal
         employees={items}
         selectedDate={selectedDate}
-        refetch={isCompany ? refetchCompany : refetchEmployee}
+        refetch={refetchEmployee}
       />
       <EmployeeListSelect
         setVal={setVal}
@@ -261,7 +247,9 @@ export default function EmployeeAvailabilityCalendar({
         }}
       />
       <FlatList
-        data={data}
+        refreshing={loading}
+        onRefresh={refreshEmployee}
+        data={data || []}
         ListEmptyComponent={
           <Text style={{ textAlign: "center" }}>İçerik bulunamadı</Text>
         }
