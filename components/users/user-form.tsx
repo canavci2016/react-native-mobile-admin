@@ -84,6 +84,18 @@ const UserForm = ({
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
+          placeholder="Kullanıcı Adı"
+          defaultValue={form?.userName}
+          onChangeText={(e) =>
+            setForm({
+              ...form,
+              userName: e,
+            })
+          }
+        />
+      </View>
+      <View style={{ width: "100%", marginBlockEnd: 10 }}>
+        <Input
           placeholder="E-Posta"
           defaultValue={form?.email}
           onChangeText={(e) =>
@@ -115,19 +127,6 @@ const UserForm = ({
             setForm({
               ...form,
               phone: e,
-            })
-          }
-        />
-      </View>
-
-      <View style={{ width: "100%", marginBlockEnd: 10 }}>
-        <Input
-          placeholder="Kullanıcı Adı"
-          defaultValue={form?.userName}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              userName: e,
             })
           }
         />
