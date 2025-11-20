@@ -1,7 +1,7 @@
 import { Check } from "@tamagui/lucide-icons";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Checkbox, Input, Label, Text } from "tamagui";
+import { Checkbox, Input, Label } from "tamagui";
 import { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import SelectInput from "../inputs/SelectInput";
@@ -137,11 +137,6 @@ const PackageForm = ({
             setErrors((prev) => ({ ...prev, name: undefined }));
           }}
         />
-        {errors.name && (
-          <Text color="red" fontSize={12}>
-            {errors.name}
-          </Text>
-        )}
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
