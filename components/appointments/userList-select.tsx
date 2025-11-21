@@ -1,7 +1,7 @@
 import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
 import { useQuery } from "@apollo/client/react";
 import { View } from "tamagui";
-import SelectInput from "../inputs/SelectInput";
+import DropdownInput from "../inputs/DropDownInput";
 
 export default function UserListSelect({
   setUser,
@@ -27,13 +27,11 @@ export default function UserListSelect({
 
   return (
     <View style={{ width: "100%", marginBlockEnd: 20 }}>
-      <SelectInput
-        options={userList}
-        setVal={setUser}
+      <DropdownInput
+        data={userList.map((us) => ({ label: us.fullName, value: us.id }))}
+        label="Kullanıcılar"
         val={user}
-        valueKey="id"
-        labelKey="fullName"
-        label="Kullanıcı"
+        setVal={setUser}
       />
     </View>
   );

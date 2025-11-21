@@ -1,7 +1,7 @@
 import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
 import { useQuery } from "@apollo/client/react";
-import React, { useEffect } from "react";
-import SelectInput from "../inputs/SelectInput";
+import React from "react";
+import DropdownInput from "../inputs/DropDownInput";
 
 type EmployeeListSelectProps = {
   items: any[];
@@ -18,32 +18,22 @@ export default function EmployeeListSelect({
   setVal,
   setIsEmployeeListLoading,
 }: EmployeeListSelectProps) {
+  const { loading, error, data, refetch } = useQuery(AdminApp_Employee_list, {
+    variables: { pagination: { number: 1, length: 100 } },
+  });
 
-
-  const { loading, error, data ,refetch} = useQuery(AdminApp_Employee_list, {
-      variables: { pagination: { number: 1, length: 10 } },
-    });
-
-
-  useEffect(() => {
-    if (Array.isArray(data?.AdminApp_Employee_list)) {
-      setItems(
-        data.AdminApp_Employee_list.map((item: any) => ({
-          ...item,
-          fullName: `${item.name} ${item.lastName}`,
-        }))
-      );
-    }
-  }, [data]);
+  const employees =
+    data?.AdminApp_Employee_list.map((item: any) => ({
+      ...item,
+      fullName: `${item.name} ${item.lastName}`,
+    })) || [];
 
   return (
-    <SelectInput
-      options={items}
-      setVal={setVal}
+    <DropdownInput
+      data={employees.map((us) => ({ label: us.fullName, value: us.id }))}
+      label="Çalışanlar"
       val={val}
-      valueKey="id"
-      labelKey="fullName"
-      label="Çalışan"
+      setVal={setVal}
     />
   );
 }

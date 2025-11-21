@@ -4,7 +4,7 @@ import ButtonWithoutFeedback from "@/components/buttons/ButtonWithoutFeedback";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import DateInput from "@/components/inputs/DateInput";
-import SelectInput from "@/components/inputs/SelectInput";
+import DropdownInput from "@/components/inputs/DropDownInput";
 import { useCompanyAppointmentAddMutation } from "@/hooks/company/useCompanyAppointmentAddMutation";
 import { useEmployeeAppointmentAddMutation } from "@/hooks/employee/useEmployeeAppointmentAddMutation";
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
@@ -107,10 +107,10 @@ const NewAppointment = () => {
         isRoleLoading ||
         empAppointmentLoading ||
         compAppointmentLoading) && <LoadingOverlay />}
-      <View style={{ width: "100%", marginBlockEnd: 20 }}>
+      <View style={{ width: "100%" }}>
         <DateInput onValueChange={setDate} value={date} label="Tarih" />
       </View>
-      <View style={{ width: "100%", marginBlockEnd: 20 }}>
+      <View style={{ width: "100%" }}>
         <EmployeeListSelect
           setVal={setEmployee}
           val={employee}
@@ -119,14 +119,15 @@ const NewAppointment = () => {
           setIsEmployeeListLoading={setIsLoading}
         />
       </View>
-      <View style={{ width: "100%", marginBlockEnd: 20 }}>
-        <SelectInput
-          options={availabilities}
-          setVal={setAvailability}
+      <View style={{ width: "100%" }}>
+        <DropdownInput
+          data={availabilities.map((us) => ({
+            label: us.labelName,
+            value: us.id,
+          }))}
+          label="Müsaitlikler"
           val={availability}
-          valueKey="id"
-          labelKey="labelName"
-          label="Randevu Zamanı"
+          setVal={setAvailability}
         />
       </View>
 
