@@ -1,15 +1,14 @@
+import UserListSelect from "@/components/appointments/userList-select";
 import EmployeeListSelect from "@/components/availability/employee-list-select";
 import ButtonWithoutFeedback from "@/components/buttons/ButtonWithoutFeedback";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import DateInput from "@/components/inputs/DateInput";
 import SelectInput from "@/components/inputs/SelectInput";
-import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
 import { useCompanyAppointmentAddMutation } from "@/hooks/company/useCompanyAppointmentAddMutation";
 import { useEmployeeAppointmentAddMutation } from "@/hooks/employee/useEmployeeAppointmentAddMutation";
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
 import useUserRole from "@/hooks/useUserRole";
-import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
@@ -33,21 +32,6 @@ const NewAppointment = () => {
     useEmployeeAppointmentAddMutation();
   const { createCompanyAppointment, loading: compAppointmentLoading } =
     useCompanyAppointmentAddMutation();
-
-  const {
-    loading,
-    error,
-    data: userListData,
-    refetch,
-  } = useQuery(AdminApp_User_list, {
-    variables: { pagination: { number: 1, length: 100 } },
-  });
-
-  const userList =
-    userListData?.AdminApp_User_list?.map((item: any) => ({
-      ...item,
-      fullName: `${item.name} ${item.lastName}`,
-    })) || [];
 
   useEffect(() => {
     if (employee) {
@@ -110,7 +94,7 @@ const NewAppointment = () => {
         });
   };
 
-  const data =
+  const availabilities =
     employeeAvailability?.map((item: any) => ({
       ...item,
       labelName: `${item.startTime} - ${item.endTime} (${item.numberOfAppointments}/${item.capacity})`,
@@ -137,7 +121,7 @@ const NewAppointment = () => {
       </View>
       <View style={{ width: "100%", marginBlockEnd: 20 }}>
         <SelectInput
-          options={data}
+          options={availabilities}
           setVal={setAvailability}
           val={availability}
           valueKey="id"
@@ -146,16 +130,7 @@ const NewAppointment = () => {
         />
       </View>
 
-      <View style={{ width: "100%", marginBlockEnd: 20 }}>
-        <SelectInput
-          options={userList}
-          setVal={setUser}
-          val={user}
-          valueKey="id"
-          labelKey="fullName"
-          label="Kullanıcı"
-        />
-      </View>
+      <UserListSelect setUser={setUser} user={user} />
       <View style={{ width: "100%", marginBlockEnd: 20 }}>
         <ButtonWithoutFeedback
           onPress={handleAppointmentCreate}
