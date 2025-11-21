@@ -6,7 +6,6 @@ import DateInput from "@/components/inputs/DateInput";
 import SelectInput from "@/components/inputs/SelectInput";
 import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
 import { useCompanyAppointmentAddMutation } from "@/hooks/company/useCompanyAppointmentAddMutation";
-import { useCompanyEmployeeListByEmployeeIdLazyQuery } from "@/hooks/company/useCompanyEmployeeListByEmployeeIdLazyQuery";
 import { useEmployeeAppointmentAddMutation } from "@/hooks/employee/useEmployeeAppointmentAddMutation";
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
 import useUserRole from "@/hooks/useUserRole";
@@ -25,13 +24,10 @@ const NewAppointment = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [items, setItems] = useState([]);
   const [availability, setAvailability] = useState("");
-  const [data, setData] = useState([]);
   const [user, setUser] = useState("");
 
   const { getEmployeeListById, data: employeeAvailability } =
     useEmployeeEmployeeListByEmployeeIdLazyQuery();
-  const { getCompanyEmployeeListById, data: companyAvailability } =
-    useCompanyEmployeeListByEmployeeIdLazyQuery();
 
   const { createEmployeeAppointment, loading: empAppointmentLoading } =
     useEmployeeAppointmentAddMutation();
@@ -54,43 +50,18 @@ const NewAppointment = () => {
     })) || [];
 
   useEffect(() => {
-    if (!isRoleLoading) {
-      isCompany
-        ? getCompanyEmployeeListById({
-            variables: {
-              employeeId: employee,
-              startDate: moment(date, "YYYY-MM-DD").format("YYYY-MM-DD"),
-              endDate: moment(date, "YYYY-MM-DD").format("YYYY-MM-DD"),
-            },
-          })
-        : getEmployeeListById({
-            variables: {
-              startDate: moment(date, "YYYY-MM-DD").format("YYYY-MM-DD"),
-              endDate: moment(date, "YYYY-MM-DD").format("YYYY-MM-DD"),
-            },
-          });
+    if (employee) {
+      console.log("employee", employee);
+      console.log("date", date);
+      getEmployeeListById({
+        variables: {
+          employeeId: employee,
+          startDate: moment(date, "YYYY-MM-DD").format("YYYY-MM-DD"),
+          endDate: moment(date, "YYYY-MM-DD").format("YYYY-MM-DD"),
+        },
+      });
     }
   }, [employee, date]);
-
-  useEffect(() => {
-    if (employeeAvailability) {
-      setData(
-        employeeAvailability?.map((item: any) => ({
-          ...item,
-          labelName: `${item.startTime} - ${item.endTime} (${item.numberOfAppointments}/${item.capacity})`,
-        }))
-      );
-    }
-
-    if (companyAvailability) {
-      setData(
-        companyAvailability?.map((item: any) => ({
-          ...item,
-          labelName: `${item.startTime} - ${item.endTime} (${item.numberOfAppointments}/${item.capacity})`,
-        }))
-      );
-    }
-  }, [employeeAvailability, companyAvailability]);
 
   const handleAppointmentCreate = () => {
     if (!date) {
@@ -138,6 +109,12 @@ const NewAppointment = () => {
           },
         });
   };
+
+  const data =
+    employeeAvailability?.map((item: any) => ({
+      ...item,
+      labelName: `${item.startTime} - ${item.endTime} (${item.numberOfAppointments}/${item.capacity})`,
+    })) || [];
 
   return (
     <Container>
