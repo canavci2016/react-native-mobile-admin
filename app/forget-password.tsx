@@ -35,8 +35,9 @@ export default function ForgetPasswordScreen() {
       variables: { userNameOrEmail: username },
     })
       .then(async (res) => {
-        console.log(res);
-        Toast.success("Şifre sıfırlama talimatları e-posta adresinize gönderildi.");
+        Toast.success(
+          "Şifre sıfırlama talimatları e-posta adresinize gönderildi."
+        );
       })
       .catch((err) => Toast.error("hata oluştu : " + err.message));
   };

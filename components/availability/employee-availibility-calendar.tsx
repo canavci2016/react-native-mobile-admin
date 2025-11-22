@@ -47,8 +47,6 @@ export default function EmployeeAvailabilityCalendar({
 
   const refreshEmployee = useCallback(() => {
     if (employeeId) {
-      console.log("employeeId", employeeId);
-      console.log("startDate", startDate);
       setIsEmployeeAvailabilityLoading(true);
 
       getEmployeeListById({
@@ -227,13 +225,7 @@ export default function EmployeeAvailabilityCalendar({
         selectedDate={selectedDate}
         refetch={refetchEmployee}
       />
-      <EmployeeListSelect
-        setVal={setVal}
-        val={val}
-        items={items}
-        setItems={setItems}
-        setIsEmployeeListLoading={setIsLoading}
-      />
+      <EmployeeListSelect setVal={setVal} val={val} setItems={setItems} />
       <FlatList
         horizontal
         data={days}

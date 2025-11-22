@@ -1,26 +1,33 @@
 import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
 import { useQuery } from "@apollo/client/react";
-import React from "react";
+import React, { useEffect } from "react";
 import DropdownInput from "../inputs/DropDownInput";
 
 type EmployeeListSelectProps = {
-  items: any[];
   setItems: any;
   val: any;
   setVal: any;
-  setIsEmployeeListLoading: any;
 };
 
 export default function EmployeeListSelect({
-  items,
   setItems,
   val,
   setVal,
-  setIsEmployeeListLoading,
 }: EmployeeListSelectProps) {
   const { loading, error, data, refetch } = useQuery(AdminApp_Employee_list, {
     variables: { pagination: { number: 1, length: 100 } },
   });
+
+  useEffect(() => {
+    const list = data?.AdminApp_Employee_list || [];
+    if (list) {
+      const formatted = list.map((item: any) => ({
+        ...item,
+        fullName: `${item.name} ${item.lastName}`,
+      }));
+      setItems(formatted);
+    }
+  }, [data, setItems]);
 
   const employees =
     data?.AdminApp_Employee_list.map((item: any) => ({

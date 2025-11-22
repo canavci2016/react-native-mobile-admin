@@ -20,7 +20,6 @@ const NewAppointment = () => {
   const { isCompany, isLoading: isRoleLoading } = useUserRole();
   const [date, setDate] = useState(new Date());
   const [employee, setEmployee] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const [items, setItems] = useState([]);
   const [availability, setAvailability] = useState("");
   const [user, setUser] = useState("");
@@ -35,8 +34,6 @@ const NewAppointment = () => {
 
   useEffect(() => {
     if (employee) {
-      console.log("employee", employee);
-      console.log("date", date);
       getEmployeeListById({
         variables: {
           employeeId: employee,
@@ -103,10 +100,9 @@ const NewAppointment = () => {
   return (
     <Container>
       <ToastManager />
-      {(isLoading ||
-        isRoleLoading ||
-        empAppointmentLoading ||
-        compAppointmentLoading) && <LoadingOverlay />}
+      {(isRoleLoading || empAppointmentLoading || compAppointmentLoading) && (
+        <LoadingOverlay />
+      )}
       <View style={{ width: "100%" }}>
         <DateInput onValueChange={setDate} value={date} label="Tarih" />
       </View>
@@ -114,9 +110,7 @@ const NewAppointment = () => {
         <EmployeeListSelect
           setVal={setEmployee}
           val={employee}
-          items={items}
           setItems={setItems}
-          setIsEmployeeListLoading={setIsLoading}
         />
       </View>
       <View style={{ width: "100%" }}>

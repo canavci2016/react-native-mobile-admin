@@ -9,7 +9,7 @@ import { Button, Dialog } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import DateInput from "../inputs/DateInput";
-import SelectInput from "../inputs/SelectInput";
+import DropdownInput from "../inputs/DropDownInput";
 import TimeInput from "../inputs/TimeInput";
 
 function roundToQuarter(date: Date) {
@@ -171,13 +171,14 @@ export default function AvailabilityAddModal({
               />
             </Dialog.Close>
             <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <SelectInput
-                options={employees}
-                setVal={setEmployee}
+              <DropdownInput
+                data={employees.map((us) => ({
+                  label: us.fullName,
+                  value: us.id,
+                }))}
+                label="Çalışanlar"
                 val={employee}
-                valueKey="id"
-                labelKey="fullName"
-                label="Çalışan"
+                setVal={setEmployee}
               />
               <DateInput
                 value={availableDate}
