@@ -20,7 +20,7 @@ export const useCompanyUserPackageListQuery = () => {
   );
 
   return {
-    data: data?.AdminApp_Company_UserPackage_list,
+    data: data?.AdminApp_UserPackage_list,
     refetch,
     loading,
     error

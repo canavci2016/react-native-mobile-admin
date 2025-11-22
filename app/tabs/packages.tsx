@@ -121,6 +121,8 @@ const Packages = () => {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={{ width: "100%" }}
+        refreshing={loading}
+        onRefresh={refetch}
         ListEmptyComponent={
           <Text style={{ textAlign: "center" }}>
             İçerik bulunamadı yada izniniz yok
