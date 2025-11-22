@@ -15,7 +15,7 @@ const Packages = () => {
   const { isCompany, isLoading } = useUserRole();
   const [selectedItem, setSelectedItem] = useState({} as any);
 
-  const { data, loading, refetch } = useCompanyUserPackageListQuery();
+  const { data, loading, refetch, error } = useCompanyUserPackageListQuery();
 
   const renderItem = ({ item }: { item: any }) => {
     return (
@@ -116,11 +116,16 @@ const Packages = () => {
       {isCompany && !isLoading && <AddPackageModal refetch={refetch} />}
       <FlatList
         horizontal={false}
-        data={data}
+        data={data || []}
         keyExtractor={(item) => item?.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         style={{ width: "100%" }}
+        ListEmptyComponent={
+          <Text style={{ textAlign: "center" }}>
+            İçerik bulunamadı yada izniniz yok
+          </Text>
+        }
       />
     </Container>
   );
