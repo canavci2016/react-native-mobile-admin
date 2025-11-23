@@ -58,7 +58,7 @@ const EmployeeForm = ({
       messages.push("E-Posta alanı zorunludur");
     }
 
-    if (!form.password || form.password.trim() === "") {
+    if (!defaultValues && (!form.password || form.password.trim() === "")) {
       messages.push("Şifre alanı zorunludur");
     }
 
