@@ -3,7 +3,7 @@ import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import UpdateUserPackageModal from "@/components/user-package/update-user-package-modal";
 import UserPackageDeleteModal from "@/components/user-package/user-package-delete-modal";
-import { useCompanyUserPackageListForAUserQuery } from "@/hooks/company/useCompanyUserPackageListForAUserQuery";
+import { useAdminUserPackageListForAUserQuery } from "@/hooks/admin/useAdminUserPackageListForAUserQuery";
 import { convertPackageExpiresType } from "@/utils/convertPackageExpiresType";
 import { BadgeCheck } from "@tamagui/lucide-icons";
 import { useLocalSearchParams } from "expo-router";
@@ -15,12 +15,14 @@ import { Text, View, XStack } from "tamagui";
 export default function UserDetail() {
   const params = useLocalSearchParams();
   const [selectedItem, setSelectedItem] = useState({} as any);
-  const { getCompanyUserPackageListForAUser, data, loading, refetch } =
-    useCompanyUserPackageListForAUserQuery();
-
+  const { getUserPackageListForAUser, data, loading, refetch, error } =
+    useAdminUserPackageListForAUserQuery();
+  console.log("error", error);
+  console.log("params", params);
+  console.log("data", data);
   useEffect(() => {
     if (params?.id) {
-      getCompanyUserPackageListForAUser({
+      getUserPackageListForAUser({
         variables: { userId: params.id as string },
       });
     }

@@ -1,8 +1,8 @@
 import { gql } from "@apollo/client";
 import { useLazyQuery } from "@apollo/client/react";
 
-export const AdminApp_Company_UserPackage_listForAUser = gql`
-  query AdminApp_Company_UserPackage_listForAUser(
+export const AdminApp_UserPackage_listForAUser = gql`
+  query AdminApp_UserPackage_listForAUser(
     $pagination: PaginationInput
     $userId: String!
   ) {
@@ -30,12 +30,12 @@ export const AdminApp_Company_UserPackage_listForAUser = gql`
   }
 `;
 
-export const useCompanyUserPackageListForAUserQuery = () => {
-  const [getCompanyUserPackageListForAUser, { data, loading, refetch, error }] =
-    useLazyQuery<any>(AdminApp_Company_UserPackage_listForAUser);
+export const useAdminUserPackageListForAUserQuery = () => {
+  const [getUserPackageListForAUser, { data, loading, refetch, error }] =
+    useLazyQuery<any>(AdminApp_UserPackage_listForAUser);
 
   return {
-    getCompanyUserPackageListForAUser,
+    getUserPackageListForAUser,
     data: data?.AdminApp_Company_UserPackage_listForAUser,
     refetch,
     loading,
