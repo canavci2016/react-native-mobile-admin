@@ -29,7 +29,7 @@ export default function UserListSelect({
     <View style={{ width: "100%", marginBlockEnd: 20 }}>
       <DropdownInput
         data={userList.map((us) => ({ label: us.fullName, value: us.id }))}
-        label="Kullanıcılar"
+        label="Müşteriler"
         val={user}
         setVal={setUser}
       />

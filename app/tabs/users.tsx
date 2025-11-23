@@ -1,7 +1,6 @@
 import Badge from "@/components/badge";
 import PrimaryButton from "@/components/buttons/PrimaryButton";
 import Container from "@/components/containers/Container";
-import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import Pagination from "@/components/shared/pagination/pagination";
 import AddUserModal from "@/components/users/add-user-modal";
 import UpdateUserModal from "@/components/users/update-user-modal";
@@ -14,7 +13,7 @@ import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
-  const pageLength = 5;
+  const pageLength = 10;
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const { loading, error, data, refetch } = useQuery(AdminApp_User_list, {
@@ -25,10 +24,6 @@ export default function Users() {
   useEffect(() => {
     refetch({ pagination: { number: currentPage, length: pageLength } });
   }, [currentPage]);
-
-  if (loading) {
-    return <LoadingOverlay />;
-  }
 
   const renderItem = ({ item }: { item: any }) => {
     return (
@@ -145,6 +140,8 @@ export default function Users() {
       <ToastManager />
       <AddUserModal refetch={refetch} />
       <FlatList
+        refreshing={loading}
+        onRefresh={refetch}
         horizontal={false}
         data={data?.AdminApp_User_list || []}
         keyExtractor={(item) => item?.id}

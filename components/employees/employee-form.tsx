@@ -166,7 +166,7 @@ const EmployeeForm = ({
 
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
-          placeholder="Telefon"
+          placeholder="Telefon (opsiyonel)"
           defaultValue={form?.phone}
           onChangeText={(e) =>
             setForm({

@@ -119,7 +119,7 @@ export default function TabLayout() {
         name="users"
         options={{
           headerShown: false,
-          headerTitle: "Kullanıcılar",
+          headerTitle: "Müşteriler",
           tabBarLabel: ({ color, focused }) => {
             return (
               <Text
@@ -130,7 +130,7 @@ export default function TabLayout() {
                     : Colors.tabIcons.secondary,
                 }}
               >
-                Kullanıcılar
+                Müşteriler
               </Text>
             );
           },
