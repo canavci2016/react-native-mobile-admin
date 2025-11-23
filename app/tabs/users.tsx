@@ -121,7 +121,7 @@ export default function Users() {
             <UserDeleteModal selectedItem={item} refetch={refetch} />
             <UpdateUserModal item={item} refetch={refetch} />
             <PrimaryButton
-              text="Detay"
+              text="Paketler"
               onPress={() =>
                 router.navigate({
                   pathname: "/user-package/[id]",
