@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { Input } from "tamagui";
 import { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
+import MultipleDropdownInput from "../inputs/MultipleDropDownInput";
 import { BasicErrorDisplay } from "../shared/basic-error";
 
 type FormType = {
@@ -16,15 +17,13 @@ type FormType = {
 };
 
 const UserForm = ({
-  setIsOpen,
-  refetch,
-  mutation,
   defaultValues = null,
+  onSubmit,
+  packages = [],
 }: {
-  setIsOpen: any;
-  refetch: any;
-  mutation: any;
   defaultValues?: any;
+  onSubmit: (payload: FormType) => void;
+  packages: Record<string, any>[];
 }) => {
   const [form, setForm] = useState<FormType>({} as FormType);
   const [errors, setErrors] = useState<{ message: string }>({ message: "" });
@@ -79,19 +78,7 @@ const UserForm = ({
       return;
     }
 
-    mutation({
-      variables: {
-        userId: defaultValues?.id,
-        payload: form,
-      },
-      onCompleted() {
-        refetch();
-        setIsOpen(false);
-      },
-      onError(error: any) {
-        Toast.error(error.message);
-      },
-    });
+    onSubmit(form);
   };
 
   return (
@@ -169,6 +156,24 @@ const UserForm = ({
               phone: e,
             })
           }
+        />
+      </View>
+
+      <View style={{ width: "100%", marginBlockEnd: 10 }}>
+        <MultipleDropdownInput
+          data={packages.map((pkg) => ({
+            label: pkg.name,
+            value: pkg.id,
+          }))}
+          selectedValues={
+            defaultValues?.selectedPackages?.map(
+              (p) => p.companyUserPackageId
+            ) || []
+          }
+          onSelect={(val) => {
+            console.log("selected values", val);
+          }}
+          label="Paketler"
         />
       </View>
 

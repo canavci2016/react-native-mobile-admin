@@ -1,8 +1,11 @@
+import { useAdminUserPackageListForAUserQuery } from "@/hooks/admin/useAdminUserPackageListForAUserQuery";
+import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import { useCompanyUserUpdateMutation } from "@/hooks/company/useCompanyUserUpdateMutation";
 import { X } from "@tamagui/lucide-icons";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
+import { Toast } from "toastify-react-native";
 import PrimaryButton from "../buttons/PrimaryButton";
 import LoadingOverlay from "../feedbacks/LoadingOverlay";
 import UserForm from "./user-form";
@@ -11,6 +14,43 @@ const UpdateUserModal = ({ refetch, item }: { refetch: any; item: any }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const { updateCompanyUser, loading } = useCompanyUserUpdateMutation();
+  const {
+    data: packages,
+    refetch: packageRefetch,
+    error: packageError,
+  } = useCompanyUserPackageListQuery();
+
+  const {
+    getUserPackageListForAUser,
+    data: selectedPackages,
+    error,
+  } = useAdminUserPackageListForAUserQuery();
+
+  useEffect(() => {
+    if (item?.id) {
+      getUserPackageListForAUser({
+        variables: { userId: item.id as string },
+      });
+    }
+  }, [item]);
+
+  const validPackages = selectedPackages?.filter((pkg: any) => pkg.valid);
+
+  function onSubmit(payload: any) {
+    updateCompanyUser({
+      variables: {
+        userId: item?.id,
+        payload: payload,
+      },
+      onCompleted() {
+        refetch();
+        setIsOpen(false);
+      },
+      onError(error: any) {
+        Toast.error(error.message);
+      },
+    });
+  }
 
   return (
     <View>
@@ -66,10 +106,12 @@ const UpdateUserModal = ({ refetch, item }: { refetch: any; item: any }) => {
             </Dialog.Close>
             <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <UserForm
-                setIsOpen={setIsOpen}
-                refetch={refetch}
-                mutation={updateCompanyUser}
-                defaultValues={item}
+                onSubmit={onSubmit}
+                defaultValues={{
+                  ...item,
+                  selectedPackages: validPackages || [],
+                }}
+                packages={packages}
               />
             </View>
           </Dialog.Content>

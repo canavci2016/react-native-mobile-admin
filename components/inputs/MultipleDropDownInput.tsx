@@ -42,7 +42,7 @@ const MultiSelectDropDown = ({
     return (
       <View style={styles.item}>
         <Text style={styles.selectedTextStyle}>{item.label}</Text>
-        <AntDesign style={styles.icon} color="black" name="Safety" size={20} />
+        <AntDesign style={styles.icon} color="black" name="search" size={20} />
       </View>
     );
   };
@@ -67,7 +67,7 @@ const MultiSelectDropDown = ({
           <AntDesign
             style={styles.icon}
             color="black"
-            name="Safety"
+            name="align-right"
             size={20}
           />
         )}

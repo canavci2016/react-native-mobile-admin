@@ -17,9 +17,6 @@ export default function UserDetail() {
   const [selectedItem, setSelectedItem] = useState({} as any);
   const { getUserPackageListForAUser, data, loading, refetch, error } =
     useAdminUserPackageListForAUserQuery();
-  console.log("error", error);
-  console.log("params", params);
-  console.log("data", data);
   useEffect(() => {
     if (params?.id) {
       getUserPackageListForAUser({
