@@ -44,6 +44,7 @@ const UpdateUserModal = ({ refetch, item }: { refetch: any; item: any }) => {
       },
       onCompleted() {
         refetch();
+        Toast.success("Kullanıcı başarıyla güncellendi.");
         setIsOpen(false);
       },
       onError(error: any) {
