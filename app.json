@@ -71,10 +71,10 @@
     },
     "extra": {
       "eas": {
-        "projectId": "2d35bcc1-d167-4984-bf11-f14edfd79fdc"
+        "projectId": "b29f4623-1ce3-49aa-95a8-77ff5960c7d8"
       },
       "router": {}
     },
-    "owner": "multi-reservation"
+    "owner": "multireservation1"
   }
 }
