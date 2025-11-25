@@ -74,6 +74,7 @@ const NewAppointment = () => {
       ? createCompanyAppointment({
           variables: { payload: requestData },
           onCompleted() {
+            Toast.success("Randevu başarıyla oluşturuldu.");
             router.push("/");
           },
           onError(error) {
@@ -83,6 +84,7 @@ const NewAppointment = () => {
       : createEmployeeAppointment({
           variables: { payload: requestData },
           onCompleted() {
+            Toast.success("Randevu başarıyla oluşturuldu.");
             router.push("/");
           },
           onError(error) {
