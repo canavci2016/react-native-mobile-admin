@@ -132,8 +132,6 @@ export default function UserDetail() {
   }
 
   function onAssignPackage(val: string) {
-    console.log("Assigned package ID:", val);
-
     attachPackage({
       variables: {
         payload: { id: val, userId: params.id as string },
@@ -148,10 +146,10 @@ export default function UserDetail() {
     });
   }
 
-  console.log(updatedPackages);
 
   return (
     <Container>
+      <ToastManager />
       <ToastManager />
 
       {loading && <LoadingOverlay />}
@@ -162,10 +160,15 @@ export default function UserDetail() {
 
       <FlatList
         horizontal={false}
+        refreshing={loading}
+        onRefresh={() => refetch()}
         data={data}
         keyExtractor={(item) => item?.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <Text style={{ textAlign: "center" }}>Paket bulunamadı</Text>
+        }
         style={{ width: "100%" }}
       />
     </Container>
