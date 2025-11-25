@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Input } from "tamagui";
 import { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
-import MultipleDropdownInput from "../inputs/MultipleDropDownInput";
 import { BasicErrorDisplay } from "../shared/basic-error";
 
 type FormType = {
@@ -19,11 +18,9 @@ type FormType = {
 const UserForm = ({
   defaultValues = null,
   onSubmit,
-  packages = [],
 }: {
   defaultValues?: any;
   onSubmit: (payload: FormType) => void;
-  packages: Record<string, any>[];
 }) => {
   const [form, setForm] = useState<FormType>({} as FormType);
   const [errors, setErrors] = useState<{ message: string }>({ message: "" });
@@ -159,24 +156,6 @@ const UserForm = ({
         />
       </View>
 
-      <View style={{ width: "100%", marginBlockEnd: 10 }}>
-        <MultipleDropdownInput
-          data={packages.map((pkg) => ({
-            label: pkg.name,
-            value: pkg.id,
-          }))}
-          selectedValues={
-            defaultValues?.selectedPackages?.map(
-              (p) => p.companyUserPackageId
-            ) || []
-          }
-          onSelect={(val) => {
-            console.log("selected values", val);
-          }}
-          label="Paketler"
-        />
-      </View>
-
       <View style={{ width: "100%" }}>
         <ButtonWithoutFeedback onPress={handleSubmit} text="Kaydet" />
       </View>
@@ -185,3 +164,30 @@ const UserForm = ({
 };
 
 export default UserForm;
+
+const styles = StyleSheet.create({
+  selectedStyle: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 14,
+    backgroundColor: "white",
+    shadowColor: "#000",
+    marginTop: 8,
+    marginRight: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 1.41,
+
+    elevation: 2,
+  },
+  textSelectedStyle: {
+    marginRight: 5,
+    fontSize: 16,
+  },
+});

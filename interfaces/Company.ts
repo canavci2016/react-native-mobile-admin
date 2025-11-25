@@ -6,4 +6,5 @@ export interface Company {
   secretKey: string;
   tax: string;
   userName: string;
+  email: string;
 }

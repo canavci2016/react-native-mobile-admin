@@ -8,6 +8,7 @@ export const AdminApp_Company_getProfile = gql`
       enableUserPackageSystem
       name
       userName
+      email
     }
   }
 `;

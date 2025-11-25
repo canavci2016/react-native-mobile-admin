@@ -1,8 +1,6 @@
-import { useAdminUserPackageListForAUserQuery } from "@/hooks/admin/useAdminUserPackageListForAUserQuery";
-import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import { useCompanyUserUpdateMutation } from "@/hooks/company/useCompanyUserUpdateMutation";
 import { X } from "@tamagui/lucide-icons";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View } from "react-native";
 import { Button, Dialog } from "tamagui";
 import { Toast } from "toastify-react-native";
@@ -14,27 +12,6 @@ const UpdateUserModal = ({ refetch, item }: { refetch: any; item: any }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const { updateCompanyUser, loading } = useCompanyUserUpdateMutation();
-  const {
-    data: packages,
-    refetch: packageRefetch,
-    error: packageError,
-  } = useCompanyUserPackageListQuery();
-
-  const {
-    getUserPackageListForAUser,
-    data: selectedPackages,
-    error,
-  } = useAdminUserPackageListForAUserQuery();
-
-  useEffect(() => {
-    if (item?.id) {
-      getUserPackageListForAUser({
-        variables: { userId: item.id as string },
-      });
-    }
-  }, [item]);
-
-  const validPackages = selectedPackages?.filter((pkg: any) => pkg.valid);
 
   function onSubmit(payload: any) {
     updateCompanyUser({
@@ -110,9 +87,7 @@ const UpdateUserModal = ({ refetch, item }: { refetch: any; item: any }) => {
                 onSubmit={onSubmit}
                 defaultValues={{
                   ...item,
-                  selectedPackages: validPackages || [],
                 }}
-                packages={packages}
               />
             </View>
           </Dialog.Content>

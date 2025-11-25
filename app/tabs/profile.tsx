@@ -22,6 +22,7 @@ type FormValues = {
   name: string;
   userName: string;
   password: string;
+  email: string;
 };
 
 export default function ProfileScreen() {
@@ -68,6 +69,7 @@ export default function ProfileScreen() {
         name: profileInfo.name,
         userName: profileInfo.userName,
         password: "",
+        email: profileInfo.email,
       });
     }
   }, [profileInfo]);
@@ -144,6 +146,15 @@ export default function ProfileScreen() {
             onChange={(e) => setForm({ ...form, userName: e.nativeEvent.text })}
             value={form.userName}
             placeholder="Kullanıcı Adı"
+          />
+        </View>
+
+        <View>
+          <Label>Email</Label>
+          <Input
+            onChange={(e) => setForm({ ...form, email: e.nativeEvent.text })}
+            value={form.email}
+            placeholder="Email"
           />
         </View>
         <View>

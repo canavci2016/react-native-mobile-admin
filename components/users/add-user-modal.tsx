@@ -1,5 +1,4 @@
 import { useCompanyUserAddMutation } from "@/hooks/company/useCompanyUserAddMutation";
-import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { View } from "react-native";
@@ -14,12 +13,6 @@ const AddUserModal = ({ refetch }: { refetch: any }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const { addCompanyUser, loading, error } = useCompanyUserAddMutation();
-  const {
-    data: packages,
-    refetch: packageRefetch,
-    error: packageError,
-  } = useCompanyUserPackageListQuery();
-
 
   function onSubmit(payload: any) {
     addCompanyUser({
@@ -96,7 +89,7 @@ const AddUserModal = ({ refetch }: { refetch: any }) => {
               />
             </Dialog.Close>
             <View style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <UserForm onSubmit={onSubmit} packages={packages} />
+              <UserForm onSubmit={onSubmit} />
             </View>
           </Dialog.Content>
         </Dialog.Portal>
