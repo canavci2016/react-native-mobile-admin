@@ -6,6 +6,7 @@ import AddUserModal from "@/components/users/add-user-modal";
 import UpdateUserModal from "@/components/users/update-user-modal";
 import UserDeleteModal from "@/components/users/user-delete-modal";
 import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
+import useUserRole from "@/hooks/useUserRole";
 import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -20,6 +21,7 @@ export default function Users() {
     variables: { pagination: { number: 1, length: pageLength } },
   });
   const [selectedItem, setSelectedItem] = useState({} as any);
+  const { isCompany, isLoading: isRoleLoading } = useUserRole();
 
   useEffect(() => {
     refetch({ pagination: { number: currentPage, length: pageLength } });
@@ -120,15 +122,17 @@ export default function Users() {
           >
             <UserDeleteModal selectedItem={item} refetch={refetch} />
             <UpdateUserModal item={item} refetch={refetch} />
-            <PrimaryButton
-              text="Paketler"
-              onPress={() =>
-                router.navigate({
-                  pathname: "/user-package/[id]",
-                  params: { id: item.id },
-                })
-              }
-            />
+            {isCompany && (
+              <PrimaryButton
+                text="Paketler"
+                onPress={() =>
+                  router.navigate({
+                    pathname: "/user-package/[id]",
+                    params: { id: item.id },
+                  })
+                }
+              />
+            )}
           </View>
         )}
       </Pressable>

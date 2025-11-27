@@ -89,6 +89,9 @@ export default function ProfileScreen() {
         Toast.success("Profil başarıyla güncellendi.");
         isCompany ? getCompanyProfile() : getEmployeeProfile();
       },
+      onError(error: any) {
+        Toast.error(error.message);
+      },
     });
   };
 
