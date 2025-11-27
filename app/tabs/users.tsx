@@ -10,7 +10,14 @@ import useUserRole from "@/hooks/useUserRole";
 import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import {
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Users() {
@@ -22,10 +29,18 @@ export default function Users() {
   });
   const [selectedItem, setSelectedItem] = useState({} as any);
   const { isCompany, isLoading: isRoleLoading } = useUserRole();
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     refetch({ pagination: { number: currentPage, length: pageLength } });
   }, [currentPage]);
+
+  useEffect(() => {
+    refetch({
+      pagination: { number: currentPage, length: pageLength },
+      q: search,
+    });
+  }, [search]);
 
   const renderItem = ({ item }: { item: any }) => {
     return (
@@ -143,6 +158,15 @@ export default function Users() {
     <Container>
       <ToastManager />
       <AddUserModal refetch={refetch} />
+      {/* Search Box */}
+      <TextInput
+        style={styles.search}
+        placeholder="Search..."
+        value={search}
+        onChangeText={setSearch}
+      />
+
+      {/* List */}
       <FlatList
         refreshing={loading}
         onRefresh={refetch}
@@ -164,3 +188,13 @@ export default function Users() {
     </Container>
   );
 }
+const styles = StyleSheet.create({
+  search: {
+    width: "100%",
+    padding: 12,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    marginBottom: 12,
+  },
+});

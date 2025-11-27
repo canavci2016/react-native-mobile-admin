@@ -13,8 +13,8 @@ type GetAdminUserListQuery = {
 };
 
 export const AdminApp_User_list: TypedDocumentNode<GetAdminUserListQuery> = gql`
-  query AdminApp_User_list($pagination: PaginationInput) {
-    AdminApp_User_list(pagination: $pagination) {
+  query AdminApp_User_list($pagination: PaginationInput,$q: String) {
+    AdminApp_User_list(pagination: $pagination,q: $q) {
       id
       name
       lastName
