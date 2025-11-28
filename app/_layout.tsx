@@ -4,6 +4,7 @@ import { tamaguiConfig } from "@/tamagui.config";
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { SetContextLink } from "@apollo/client/link/context";
 import { ApolloProvider } from "@apollo/client/react";
+import { Ionicons } from "@expo/vector-icons";
 import {
   DarkTheme,
   DefaultTheme,
@@ -12,6 +13,7 @@ import {
 import { TamaguiProvider } from "@tamagui/core";
 import { SplashScreen, Stack } from "expo-router";
 import { useEffect } from "react";
+import { Pressable } from "react-native";
 
 import "react-native-reanimated";
 import { PortalProvider } from "tamagui";
@@ -65,8 +67,26 @@ export function DefaultLayout() {
           <ApolloProvider client={client}>
             <Stack initialRouteName="login">
               <Stack.Protected guard={!!authToken}>
-                <Stack.Screen name="index" options={{ headerShown: false }} />
-                <Stack.Screen name="tabs" options={{ headerShown: false }} />
+                <Stack.Screen name="index" options={{}} />
+                <Stack.Screen
+                  name="tabs"
+                  options={{
+                    headerShown: true,
+                    headerTitle: "",
+                    headerRight: () => (
+                      <Pressable
+                        onPress={() => console.log("Icon pressed")}
+                        style={{
+                          width: 28,
+                          height: 28,
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Ionicons name="person" size={24} />
+                      </Pressable>
+                    ),
+                  }}
+                />
                 <Stack.Screen
                   name="user-package/[id]"
                   options={{ headerShown: false }}
