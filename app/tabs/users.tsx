@@ -1,6 +1,7 @@
 import Badge from "@/components/badge";
 import PrimaryButton from "@/components/buttons/PrimaryButton";
 import Container from "@/components/containers/Container";
+import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
 import AddUserModal from "@/components/users/add-user-modal";
 import UpdateUserModal from "@/components/users/update-user-modal";
@@ -157,6 +158,7 @@ export default function Users() {
   return (
     <Container>
       <ToastManager />
+      <Header />
       <AddUserModal refetch={refetch} />
       {/* Search Box */}
       <TextInput

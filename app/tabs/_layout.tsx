@@ -2,7 +2,6 @@ import { Colors } from "@/constants/Colors";
 import { AdminApp_Auth_SetDeviceToken } from "@/hooks/admin/useAdminAuthSetDeviceToken";
 import { usePushNotification } from "@/hooks/usePushNotification";
 import { useMutation } from "@apollo/client/react";
-import EvilIcons from "@expo/vector-icons/EvilIcons";
 import Feather from "@expo/vector-icons/Feather";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { Tabs } from "expo-router";
@@ -136,36 +135,6 @@ export default function TabLayout() {
           },
           tabBarIcon: ({ color, focused }) => (
             <Feather
-              name="user"
-              size={24}
-              color={
-                focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
-              }
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          headerShown: false,
-          headerTitle: "Profil",
-          tabBarLabel: ({ color, focused }) => {
-            return (
-              <Text
-                style={{
-                  fontSize: 12,
-                  color: focused
-                    ? Colors.tabIcons.primary
-                    : Colors.tabIcons.secondary,
-                }}
-              >
-                Profil
-              </Text>
-            );
-          },
-          tabBarIcon: ({ color, focused }) => (
-            <EvilIcons
               name="user"
               size={24}
               color={

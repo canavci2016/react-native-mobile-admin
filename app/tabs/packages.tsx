@@ -4,6 +4,7 @@ import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import AddPackageModal from "@/components/packages/add-package-modal";
 import PackageDeleteModal from "@/components/packages/package-delete-modal";
 import UpdatePackageModal from "@/components/packages/update-package-modal";
+import Header from "@/components/shared/header";
 import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import useUserRole from "@/hooks/useUserRole";
 import React, { useState } from "react";
@@ -111,6 +112,7 @@ const Packages = () => {
 
   return (
     <Container>
+      <Header />
       <ToastManager />
       {loading && <LoadingOverlay />}
       {isCompany && !isLoading && <AddPackageModal refetch={refetch} />}

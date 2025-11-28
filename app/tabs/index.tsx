@@ -2,6 +2,7 @@ import PrimaryButton from "@/components/buttons/PrimaryButton";
 import AppointmentCardItem from "@/components/cards/AppointmentCardItem";
 import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
+import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
 import { AdminApp_Appointment_list } from "@/hooks/admin/useAdminAppointmentListQuery";
 import { useQuery } from "@apollo/client/react";
@@ -41,6 +42,7 @@ export default function HomeScreen() {
   return (
     <Container>
       {loading && <LoadingOverlay />}
+      <Header />
       <View
         style={{
           flexDirection: "row",
@@ -52,12 +54,12 @@ export default function HomeScreen() {
         }}
       >
         <PrimaryButton
-          text="Yeni Randevu"
+          text="Randevu oluştur"
           onPress={() => router.push("/new-appointment")}
           style={{ flex: 1 }}
         />
         <PrimaryButton
-          text="Müsaitlik"
+          text="Müsaitlik oluştur"
           onPress={() => router.push("/availability")}
           style={{ flex: 1 }}
           variant="outline"

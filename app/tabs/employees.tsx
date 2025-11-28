@@ -3,6 +3,7 @@ import AddEmployeeModal from "@/components/employees/add-employee-modal";
 import EmployeeDeleteModal from "@/components/employees/employee-delete-modal";
 import UpdateEmployeeModal from "@/components/employees/update-employee-modal";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
+import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
 import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
 import { useQuery } from "@apollo/client/react";
@@ -108,6 +109,8 @@ export default function Employees() {
 
   return (
     <Container>
+      <Header />
+
       <ToastManager />
       {loading && <LoadingOverlay />}
       <AddEmployeeModal refetch={refetch} />
