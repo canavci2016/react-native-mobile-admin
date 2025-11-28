@@ -22,8 +22,6 @@ export default function Container({
           alignItems: isCentered ? "center" : "flex-start",
           backgroundColor: "#FFFFFF",
           padding: 12,
-          paddingBottom: 0,
-          paddingTop: 0,
         }}
       >
         {children}
