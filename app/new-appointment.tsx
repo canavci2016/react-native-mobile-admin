@@ -123,6 +123,7 @@ const NewAppointment = () => {
           }))}
           label="Müsaitlikler"
           val={availability}
+          icon="calendar"
           setVal={setAvailability}
         />
       </View>

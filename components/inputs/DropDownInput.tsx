@@ -8,11 +8,13 @@ const DropdownInput = ({
   val = null,
   label,
   setVal,
+  icon = "user",
 }: {
   data: { label: string; value: string }[];
   label: string;
   val: string | null;
   setVal: (val: string) => void;
+  icon: "user" | "calendar" | "downcircleo" | "upcircleo";
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -54,7 +56,7 @@ const DropdownInput = ({
           <AntDesign
             style={styles.icon}
             color={isFocus ? "blue" : "black"}
-            name="user"
+            name={icon}
             size={20}
           />
         )}
