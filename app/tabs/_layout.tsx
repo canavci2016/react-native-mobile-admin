@@ -39,6 +39,36 @@ export default function TabLayout() {
                     : Colors.tabIcons.secondary,
                 }}
               >
+                Anasayfa
+              </Text>
+            );
+          },
+          tabBarIcon: ({ color, focused }) => (
+            <Feather
+              name="home"
+              size={24}
+              color={
+                focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
+              }
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="reservation"
+        options={{
+          headerShown: false,
+          headerTitle: "Randevu",
+          tabBarLabel: ({ color, focused }) => {
+            return (
+              <Text
+                style={{
+                  fontSize: 12,
+                  color: focused
+                    ? Colors.tabIcons.primary
+                    : Colors.tabIcons.secondary,
+                }}
+              >
                 Randevu
               </Text>
             );
