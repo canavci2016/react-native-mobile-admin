@@ -4,7 +4,7 @@ import { View } from "react-native";
 import { Checkbox, Input, Label } from "tamagui";
 import { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
-import SelectInput from "../inputs/SelectInput";
+import DropdownInput from "../inputs/DropDownInput";
 import { BasicErrorDisplay } from "../shared/basic-error";
 
 type expiresInType = "DAY" | "MONTH" | "YEAR";
@@ -168,13 +168,12 @@ const PackageForm = ({
       </View>
 
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
-        <SelectInput
-          options={selectItems}
+        <DropdownInput
+          data={selectItems}
           label="Period Tipi"
-          setVal={handleSetVal}
           val={form?.expiresInType}
-          labelKey="label"
-          valueKey="value"
+          icon="calendar"
+          setVal={handleSetVal}
         />
       </View>
       <View
