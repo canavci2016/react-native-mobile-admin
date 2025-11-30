@@ -28,7 +28,6 @@ export default function Users() {
   const { loading, error, data, refetch } = useQuery(AdminApp_User_list, {
     variables: { pagination: { number: 1, length: pageLength } },
   });
-  const [selectedItem, setSelectedItem] = useState({} as any);
   const { isCompany, isLoading: isRoleLoading } = useUserRole();
   const [search, setSearch] = useState("");
 
@@ -46,7 +45,7 @@ export default function Users() {
   const renderItem = ({ item }: { item: any }) => {
     return (
       <Pressable
-        onPress={() => setSelectedItem(item)}
+        onPress={() => 1}
         style={{
           width: "100%",
           backgroundColor: "#f8f8f8",
@@ -125,32 +124,30 @@ export default function Users() {
           </View>
         </View>
 
-        {selectedItem?.id === item?.id && (
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "flex-end",
-              alignItems: "center",
-              marginBlockStart: 10,
-              gap: 16,
-            }}
-          >
-            <UserDeleteModal selectedItem={item} refetch={refetch} />
-            <UpdateUserModal item={item} refetch={refetch} />
-            {isCompany && (
-              <PrimaryButton
-                text="Paketler"
-                onPress={() =>
-                  router.navigate({
-                    pathname: "/user-package/[id]",
-                    params: { id: item.id },
-                  })
-                }
-              />
-            )}
-          </View>
-        )}
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-end",
+            alignItems: "center",
+            marginBlockStart: 10,
+            gap: 16,
+          }}
+        >
+          <UserDeleteModal selectedItem={item} refetch={refetch} />
+          <UpdateUserModal item={item} refetch={refetch} />
+          {isCompany && (
+            <PrimaryButton
+              text="Paketler"
+              onPress={() =>
+                router.navigate({
+                  pathname: "/user-package/[id]",
+                  params: { id: item.id },
+                })
+              }
+            />
+          )}
+        </View>
       </Pressable>
     );
   };

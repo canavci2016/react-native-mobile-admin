@@ -17,7 +17,6 @@ export default function Employees() {
   const { loading, error, data, refetch } = useQuery(AdminApp_Employee_list, {
     variables: { pagination: { number: 1, length: pageLength } },
   });
-  const [selectedItem, setSelectedItem] = useState({} as any);
 
   useEffect(() => {
     refetch({ pagination: { number: currentPage, length: pageLength } });
@@ -28,7 +27,7 @@ export default function Employees() {
   const renderItem = ({ item }: { item: any }) => {
     return (
       <Pressable
-        onPress={() => setSelectedItem(item)}
+        onPress={() => 1}
         style={{
           width: "100%",
           backgroundColor: "#f8f8f8",
@@ -89,20 +88,18 @@ export default function Employees() {
           <Text>{item.userName ?? "-"}</Text>
         </View>
 
-        {selectedItem?.id === item?.id && (
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBlockStart: 10,
-            }}
-          >
-            <EmployeeDeleteModal selectedItem={item} refetch={refetch} />
-            <UpdateEmployeeModal item={item} refetch={refetch} />
-          </View>
-        )}
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBlockStart: 10,
+          }}
+        >
+          <EmployeeDeleteModal selectedItem={item} refetch={refetch} />
+          <UpdateEmployeeModal item={item} refetch={refetch} />
+        </View>
       </Pressable>
     );
   };

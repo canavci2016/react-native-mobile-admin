@@ -7,21 +7,19 @@ import UpdatePackageModal from "@/components/packages/update-package-modal";
 import Header from "@/components/shared/header";
 import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import useUserRole from "@/hooks/useUserRole";
-import React, { useState } from "react";
+import React from "react";
 import { FlatList, Pressable } from "react-native";
 import { Text, View } from "tamagui";
 import ToastManager from "toastify-react-native";
 
 const Packages = () => {
   const { isCompany, isLoading } = useUserRole();
-  const [selectedItem, setSelectedItem] = useState({} as any);
-
   const { data, loading, refetch, error } = useCompanyUserPackageListQuery();
 
   const renderItem = ({ item }: { item: any }) => {
     return (
       <Pressable
-        onPress={() => setSelectedItem(item)}
+        onPress={() => 1}
         style={{
           width: "100%",
           backgroundColor: "#f8f8f8",
@@ -92,20 +90,18 @@ const Packages = () => {
           {item.isActive && <Badge color="success" text="Aktif" />}
           {!item.isActive && <Badge color="danger" text="Pasif" />}
         </View>
-        {selectedItem?.id === item?.id && (
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBlockStart: 10,
-            }}
-          >
-            <PackageDeleteModal selectedItem={item} refetch={refetch} />
-            <UpdatePackageModal item={item} refetch={refetch} />
-          </View>
-        )}
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBlockStart: 10,
+          }}
+        >
+          <PackageDeleteModal selectedItem={item} refetch={refetch} />
+          <UpdatePackageModal item={item} refetch={refetch} />
+        </View>
       </Pressable>
     );
   };
