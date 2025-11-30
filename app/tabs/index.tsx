@@ -1,7 +1,9 @@
 import ScrollContainer from "@/components/containers/ScrollContainer";
+import { useAdminAppointmentCountQuery } from "@/hooks/admin/useAdminAppointmentCountQuery";
 import { useAdminUserCountQuery } from "@/hooks/admin/useAdminUserCountQuery";
 import { useEvent } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
+import moment from "moment";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -19,6 +21,13 @@ const activities: ActivityItem[] = [
 
 const DashboardScreen: React.FC = () => {
   const [userCount] = useAdminUserCountQuery();
+  const [appointmentCount] = useAdminAppointmentCountQuery({
+    startDate: moment()
+      .subtract(2, "years")
+      .startOf("month")
+      .format("YYYY-MM-DD"),
+    endDate: moment().endOf("month").format("YYYY-MM-DD"),
+  });
 
   const player = useVideoPlayer(
     {
@@ -42,7 +51,7 @@ const DashboardScreen: React.FC = () => {
       {/* Stats Section */}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Toplam Rezervasyon</Text>
-        <Text style={styles.cardValue}>1,200</Text>
+        <Text style={styles.cardValue}>{appointmentCount}</Text>
       </View>
 
       <View style={styles.card}>
