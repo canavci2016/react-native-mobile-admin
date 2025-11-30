@@ -128,7 +128,7 @@ export default function UserPackageDeleteModal({
                   justifyContent: "space-between",
                 }}
               >
-                <Text>Kota :</Text>
+                <Text>Kullanım adeti :</Text>
                 <Text>{selectedItem.quota}</Text>
               </View>
               <View>

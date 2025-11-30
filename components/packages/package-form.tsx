@@ -78,7 +78,7 @@ const PackageForm = ({
     }
 
     if (!form.quota || form.quota <= 0) {
-      messages.push("Kota 0'dan büyük olmalıdır");
+      messages.push("Kullanım adeti 0'dan büyük olmalıdır");
     }
 
     if (!form.expiresInNumber || form.expiresInNumber <= 0) {
@@ -140,7 +140,7 @@ const PackageForm = ({
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
-          placeholder="Kota"
+          placeholder="Kullanım adeti"
           keyboardType="numeric"
           defaultValue={form?.quota?.toString()}
           onChangeText={(value: string) => {

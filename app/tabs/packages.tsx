@@ -77,7 +77,7 @@ const Packages = () => {
             alignItems: "center",
           }}
         >
-          <Text>Kota </Text>
+          <Text>Kullanım adeti </Text>
           <Text>{item.quota}</Text>
         </View>
         <View
