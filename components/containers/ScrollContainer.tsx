@@ -6,18 +6,17 @@ import { ScrollView } from "tamagui";
 type ContainerProps = {
   children: ReactNode;
   isCentered?: boolean;
-    enableRefreshing?: boolean,
-  onRefresh?: () => Promise<boolean>
+  enableRefreshing?: boolean;
+  onRefresh?: () => Promise<boolean>;
 };
 
 export default function ScrollContainer({
   children,
   isCentered = false,
-    enableRefreshing = false,
-  onRefresh = async () => true
+  enableRefreshing = false,
+  onRefresh = async () => true,
 }: ContainerProps) {
-
-    const [refreshing, setRefreshing] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const refreshHandler = async () => {
     setRefreshing(true);
@@ -27,7 +26,9 @@ export default function ScrollContainer({
 
   const props: Record<string, any> = {};
   if (enableRefreshing) {
-    props['refreshControl'] = <RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />;
+    props["refreshControl"] = (
+      <RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />
+    );
   }
 
   return (
@@ -43,7 +44,9 @@ export default function ScrollContainer({
           padding: 12,
         }}
       >
-        <ScrollView showsVerticalScrollIndicator={false}>{children}</ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false} {...props}>
+          {children}
+        </ScrollView>
       </SafeAreaView>
     </>
   );

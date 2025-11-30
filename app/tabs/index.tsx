@@ -20,14 +20,15 @@ const activities: ActivityItem[] = [
 ];
 
 const DashboardScreen: React.FC = () => {
-  const [userCount] = useAdminUserCountQuery();
-  const [appointmentCount] = useAdminAppointmentCountQuery({
-    startDate: moment()
-      .subtract(2, "years")
-      .startOf("month")
-      .format("YYYY-MM-DD"),
-    endDate: moment().endOf("month").format("YYYY-MM-DD"),
-  });
+  const [userCount, refetchUserCount] = useAdminUserCountQuery();
+  const [appointmentCount, refetchAppointmentCount] =
+    useAdminAppointmentCountQuery({
+      startDate: moment()
+        .subtract(2, "years")
+        .startOf("month")
+        .format("YYYY-MM-DD"),
+      endDate: moment().endOf("month").format("YYYY-MM-DD"),
+    });
 
   const player = useVideoPlayer(
     {
@@ -44,7 +45,14 @@ const DashboardScreen: React.FC = () => {
   });
 
   return (
-    <ScrollContainer>
+    <ScrollContainer
+      enableRefreshing={true}
+      onRefresh={async () => {
+        refetchUserCount();
+        refetchAppointmentCount();
+        return true;
+      }}
+    >
       {/* Header */}
       <Text style={styles.title}>Yönetim</Text>
 
