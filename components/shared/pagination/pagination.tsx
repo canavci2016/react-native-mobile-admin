@@ -9,17 +9,22 @@ const Pagination = ({ defaultItemCount,itemCount,currentPage, onPageChange }:{ d
         onPress={() => currentPage > 1 && onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
       >
-        <Text style={styles.navText}>‹ Prev</Text>
+        <Text style={styles.navText}>‹ Önceki</Text>
       </TouchableOpacity>
 
       <View style={styles.pageList}></View>
 
       <TouchableOpacity
-        style={[styles.navButton, defaultItemCount > itemCount && styles.disabledButton]}
-        onPress={() => defaultItemCount === itemCount && onPageChange(currentPage + 1)}
+        style={[
+          styles.navButton,
+          defaultItemCount > itemCount && styles.disabledButton,
+        ]}
+        onPress={() =>
+          defaultItemCount === itemCount && onPageChange(currentPage + 1)
+        }
         disabled={defaultItemCount > itemCount}
       >
-        <Text style={styles.navText}>Next ›</Text>
+        <Text style={styles.navText}>Sonraki ›</Text>
       </TouchableOpacity>
     </View>
   );

@@ -163,7 +163,7 @@ export default function Users() {
       {/* Search Box */}
       <TextInput
         style={styles.search}
-        placeholder="Search..."
+        placeholder="Arama yap..."
         value={search}
         onChangeText={setSearch}
       />

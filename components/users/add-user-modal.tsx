@@ -39,7 +39,7 @@ const AddUserModal = ({ refetch }: { refetch: any }) => {
             style={{
               marginBlockEnd: 10,
             }}
-            text="Yeni Ekle"
+            text="Yeni Müşteri Ekle"
           />
         </Dialog.Trigger>
         <Dialog.Portal>

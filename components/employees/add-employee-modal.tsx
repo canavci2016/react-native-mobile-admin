@@ -23,7 +23,7 @@ const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
             style={{
               marginBlockEnd: 10,
             }}
-            text="Yeni Ekle"
+            text="Yeni Çalışan Ekle"
           />
         </Dialog.Trigger>
         <Dialog.Portal>
@@ -61,7 +61,7 @@ const AddEmployeeModal = ({ refetch }: { refetch: any }) => {
             gap="$4"
           >
             <BasicErrorDisplay error={error} />
-            <Dialog.Title fontSize={18}>Kullanıcı Ekle</Dialog.Title>
+            <Dialog.Title fontSize={18}>Çalışan Ekle</Dialog.Title>
             <Dialog.Close asChild>
               <Button
                 position="absolute"

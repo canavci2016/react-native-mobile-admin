@@ -84,36 +84,7 @@ export default function TabLayout() {
           ),
         }}
       />
-      <Tabs.Screen
-        name="packages"
-        options={{
-          headerShown: false,
-          headerTitle: "Paketler",
-          tabBarLabel: ({ color, focused }) => {
-            return (
-              <Text
-                style={{
-                  fontSize: 12,
-                  color: focused
-                    ? Colors.tabIcons.primary
-                    : Colors.tabIcons.secondary,
-                }}
-              >
-                Paketler
-              </Text>
-            );
-          },
-          tabBarIcon: ({ color, focused }) => (
-            <Feather
-              name="package"
-              size={24}
-              color={
-                focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
-              }
-            />
-          ),
-        }}
-      />
+
       <Tabs.Screen
         name="employees"
         options={{
@@ -166,6 +137,36 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Feather
               name="user"
+              size={24}
+              color={
+                focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
+              }
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="packages"
+        options={{
+          headerShown: false,
+          headerTitle: "Paketler",
+          tabBarLabel: ({ color, focused }) => {
+            return (
+              <Text
+                style={{
+                  fontSize: 12,
+                  color: focused
+                    ? Colors.tabIcons.primary
+                    : Colors.tabIcons.secondary,
+                }}
+              >
+                Paketler
+              </Text>
+            );
+          },
+          tabBarIcon: ({ color, focused }) => (
+            <Feather
+              name="package"
               size={24}
               color={
                 focused ? Colors.tabIcons.primary : Colors.tabIcons.secondary
