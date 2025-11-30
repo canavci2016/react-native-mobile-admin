@@ -1,4 +1,5 @@
 import ScrollContainer from "@/components/containers/ScrollContainer";
+import { useAdminUserCountQuery } from "@/hooks/admin/useAdminUserCountQuery";
 import { useEvent } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import React from "react";
@@ -17,6 +18,8 @@ const activities: ActivityItem[] = [
 ];
 
 const DashboardScreen: React.FC = () => {
+  const [userCount] = useAdminUserCountQuery();
+
   const player = useVideoPlayer(
     {
       uri: "https://multireservation-statics.s3.eu-central-1.amazonaws.com/videos/admin.mp4",
@@ -44,7 +47,7 @@ const DashboardScreen: React.FC = () => {
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Kullanıcı sayısı</Text>
-        <Text style={styles.cardValue}>$8,400</Text>
+        <Text style={styles.cardValue}>{userCount} </Text>
       </View>
 
       <View style={styles.card}>
