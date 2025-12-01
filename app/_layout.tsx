@@ -84,6 +84,10 @@ export function DefaultLayout() {
                   name="user/create"
                   options={{ headerShown: false, headerTitle: "Yeni Müşteri" }}
                 />
+                <Stack.Screen
+                  name="user/[id]"
+                  options={{ headerShown: false, headerTitle: "Yeni Müşteri" }}
+                />
               </Stack.Protected>
 
               <Stack.Screen

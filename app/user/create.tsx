@@ -5,7 +5,15 @@ import { BasicErrorDisplay } from "@/components/shared/basic-error";
 import { useCompanyUserAddMutation } from "@/hooks/company/useCompanyUserAddMutation";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
-import { StyleSheet, Text } from "react-native";
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableWithoutFeedback,
+} from "react-native";
 import { View } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
 
@@ -45,7 +53,14 @@ const CreateUser = () => {
         payload,
       },
       onCompleted() {
-        router.back();
+        Toast.show({
+          type: "success",
+          text1: "Müşteri başarıyla oluşturuldu.",
+          visibilityTime: 1000,
+          onHide: () => {
+            router.back();
+          },
+        });
       },
       onError(error: any) {
         Toast.error(error.message);
@@ -88,98 +103,114 @@ const CreateUser = () => {
   };
 
   return (
-    <Container>
-      <ToastManager />
-      <BasicErrorDisplay error={errors} />
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={1}
+    >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ flexGrow: 1 }}
+        >
+          <Container>
+            <ToastManager />
+            <BasicErrorDisplay error={errors} />
 
-      <View style={{ width: "100%", alignItems: "center" }}>
-        <Title>Yeni Müşteri Oluştur</Title>
-      </View>
-      <View style={{ width: "100%" }}>
-        <TextInput
-          placeholder="Adı"
-          style={{ width: "100%" }}
-          defaultValue={form?.name}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              name: e,
-            })
-          }
-        />
-      </View>
-      <View style={{ width: "100%" }}>
-        <TextInput
-          placeholder="Soyadı"
-          style={{ width: "100%" }}
-          defaultValue={form?.lastName}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              lastName: e,
-            })
-          }
-        />
-      </View>
-      <View style={{ width: "100%" }}>
-        <TextInput
-          placeholder="Kullanıcı Adı"
-          style={{ width: "100%" }}
-          defaultValue={form?.userName}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              userName: e,
-            })
-          }
-        />
-      </View>
+            <View style={{ width: "100%", alignItems: "center" }}>
+              <Title>Yeni Müşteri Oluştur</Title>
+            </View>
+            <View style={{ width: "100%" }}>
+              <TextInput
+                placeholder="Adı"
+                style={{ width: "100%" }}
+                defaultValue={form?.name}
+                onChangeText={(e) =>
+                  setForm({
+                    ...form,
+                    name: e,
+                  })
+                }
+              />
+            </View>
+            <View style={{ width: "100%" }}>
+              <TextInput
+                placeholder="Soyadı"
+                style={{ width: "100%" }}
+                defaultValue={form?.lastName}
+                onChangeText={(e) =>
+                  setForm({
+                    ...form,
+                    lastName: e,
+                  })
+                }
+              />
+            </View>
+            <View style={{ width: "100%" }}>
+              <TextInput
+                placeholder="Kullanıcı Adı"
+                style={{ width: "100%" }}
+                defaultValue={form?.userName}
+                onChangeText={(e) =>
+                  setForm({
+                    ...form,
+                    userName: e,
+                  })
+                }
+              />
+            </View>
 
-      <View style={{ width: "100%" }}>
-        <TextInput
-          placeholder="E-Posta (opsiyonel)"
-          style={{ width: "100%" }}
-          defaultValue={form?.email}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              email: e,
-            })
-          }
-        />
-      </View>
-      <View style={{ width: "100%" }}>
-        <TextInput
-          placeholder="Şifre"
-          style={{ width: "100%" }}
-          defaultValue={form?.password}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              password: e,
-            })
-          }
-        />
-      </View>
+            <View style={{ width: "100%" }}>
+              <TextInput
+                placeholder="E-Posta (opsiyonel)"
+                style={{ width: "100%" }}
+                defaultValue={form?.email}
+                onChangeText={(e) =>
+                  setForm({
+                    ...form,
+                    email: e,
+                  })
+                }
+              />
+            </View>
+            <View style={{ width: "100%" }}>
+              <TextInput
+                placeholder="Şifre"
+                style={{ width: "100%" }}
+                defaultValue={form?.password}
+                onChangeText={(e) =>
+                  setForm({
+                    ...form,
+                    password: e,
+                  })
+                }
+              />
+            </View>
 
-      <View style={{ width: "100%" }}>
-        <TextInput
-          placeholder="Telefon (opsiyonel)"
-          style={{ width: "100%" }}
-          defaultValue={form?.phone}
-          onChangeText={(e) =>
-            setForm({
-              ...form,
-              phone: e,
-            })
-          }
-        />
-      </View>
+            <View style={{ width: "100%" }}>
+              <TextInput
+                placeholder="Telefon (opsiyonel)"
+                style={{ width: "100%" }}
+                defaultValue={form?.phone}
+                onChangeText={(e) =>
+                  setForm({
+                    ...form,
+                    phone: e,
+                  })
+                }
+              />
+            </View>
 
-      <View style={{ width: "100%", marginBlockEnd: 20 }}>
-        <ButtonWithoutFeedback onPress={handleSubmit} text="Müşteri Oluştur" />
-      </View>
-    </Container>
+            <View style={{ width: "100%", marginBlockEnd: 20 }}>
+              <ButtonWithoutFeedback
+                onPress={handleSubmit}
+                text="Müşteri Oluştur"
+              />
+            </View>
+          </Container>
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 };
 

@@ -4,7 +4,6 @@ import PrimaryButton from "@/components/buttons/PrimaryButton";
 import Container from "@/components/containers/Container";
 import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
-import UpdateUserModal from "@/components/users/update-user-modal";
 import UserDeleteModal from "@/components/users/user-delete-modal";
 import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
 import useUserRole from "@/hooks/useUserRole";
@@ -135,7 +134,16 @@ export default function Users() {
           }}
         >
           <UserDeleteModal selectedItem={item} refetch={refetch} />
-          <UpdateUserModal item={item} refetch={refetch} />
+          <PrimaryButton
+            text="Güncelle"
+            variant="outline"
+            onPress={() =>
+              router.navigate({
+                pathname: "/user/[id]",
+                params: { id: item.id },
+              })
+            }
+          />
           {isCompany && (
             <PrimaryButton
               text="Paketler"
