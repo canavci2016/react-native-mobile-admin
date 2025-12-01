@@ -79,6 +79,11 @@ export function DefaultLayout() {
                   name="new-appointment"
                   options={{ headerShown: true, headerTitle: "Yeni Randevu" }}
                 />
+
+                <Stack.Screen
+                  name="user/create"
+                  options={{ headerShown: false, headerTitle: "Yeni Müşteri" }}
+                />
               </Stack.Protected>
 
               <Stack.Screen

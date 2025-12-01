@@ -1,9 +1,9 @@
 import Badge from "@/components/badge";
+import ButtonWithoutFeedback from "@/components/buttons/ButtonWithoutFeedback";
 import PrimaryButton from "@/components/buttons/PrimaryButton";
 import Container from "@/components/containers/Container";
 import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
-import AddUserModal from "@/components/users/add-user-modal";
 import UpdateUserModal from "@/components/users/update-user-modal";
 import UserDeleteModal from "@/components/users/user-delete-modal";
 import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
@@ -156,7 +156,13 @@ export default function Users() {
     <Container>
       <ToastManager />
       <Header />
-      <AddUserModal refetch={refetch} />
+      <ButtonWithoutFeedback
+        style={{
+          marginBlockEnd: 10,
+        }}
+        text="Yeni Müşteri Ekle"
+        onPress={() => router.push("/user/create")}
+      />
       {/* Search Box */}
       <TextInput
         style={styles.search}
