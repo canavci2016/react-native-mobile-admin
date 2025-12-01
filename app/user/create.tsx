@@ -1,8 +1,11 @@
 import ButtonWithoutFeedback from "@/components/buttons/ButtonWithoutFeedback";
 import Container from "@/components/containers/Container";
+import DropdownInput from "@/components/inputs/DropDownInput";
 import TextInput from "@/components/inputs/TextInput";
 import { BasicErrorDisplay } from "@/components/shared/basic-error";
 import { useCompanyUserAddMutation } from "@/hooks/company/useCompanyUserAddMutation";
+import { useCompanyUserPackageAttachMutation } from "@/hooks/company/useCompanyUserPackageAttachMutation";
+import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -14,7 +17,7 @@ import {
   Text,
   TouchableWithoutFeedback,
 } from "react-native";
-import { View } from "tamagui";
+import { Label, View } from "tamagui";
 import ToastManager, { Toast } from "toastify-react-native";
 
 type FormType = {
@@ -44,8 +47,30 @@ const CreateUser = () => {
   const router = useRouter();
   const [form, setForm] = useState<FormType>({} as FormType);
   const [errors, setErrors] = useState<{ message: string }>({ message: "" });
+  const [selectedPackage, setSelectedPackage] = useState("");
+
+  const {
+    data: packages,
+    refetch: packageRefetch,
+    error: packageError,
+  } = useCompanyUserPackageListQuery();
+  const { attachPackage } = useCompanyUserPackageAttachMutation();
 
   const { addCompanyUser, loading, error } = useCompanyUserAddMutation();
+
+  function onAssignPackage(val: string) {
+    attachPackage({
+      variables: {
+        payload: { id: val, userId: params.id as string },
+      },
+      onCompleted() {
+        Toast.success("Paket başarıyla güncellendi.");
+      },
+      onError(error: any) {
+        Toast.error(error.message);
+      },
+    });
+  }
 
   function onSubmit(payload: any) {
     addCompanyUser({
@@ -101,6 +126,16 @@ const CreateUser = () => {
 
     onSubmit(form);
   };
+
+  const updatedPackages = [];
+  if (Array.isArray(packages)) {
+    updatedPackages.push(
+      ...packages.map((pkg) => ({
+        label: pkg.name,
+        value: pkg.id,
+      }))
+    );
+  }
 
   return (
     <KeyboardAvoidingView
@@ -198,6 +233,17 @@ const CreateUser = () => {
                     phone: e,
                   })
                 }
+              />
+            </View>
+
+            <View style={{ width: "100%" }}>
+              <Label>Paketler</Label>
+              <DropdownInput
+                data={updatedPackages}
+                label={""}
+                val={selectedPackage}
+                setVal={setSelectedPackage}
+                icon={"user"}
               />
             </View>
 
