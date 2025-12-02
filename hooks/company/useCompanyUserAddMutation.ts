@@ -3,7 +3,12 @@ import { useMutation } from "@apollo/client/react";
 
 const AdminApp_Company_User_add = gql`
   mutation AdminApp_Company_User_add($payload: UserAddInput!) {
-    AdminApp_Company_User_add(payload: $payload)
+    AdminApp_Company_User_add(payload: $payload){
+    id
+    userName
+    name
+    email
+    }
   }
 `;
 

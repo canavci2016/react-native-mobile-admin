@@ -56,15 +56,22 @@ const CreateUser = () => {
   } = useCompanyUserPackageListQuery();
   const { attachPackage } = useCompanyUserPackageAttachMutation();
 
-  const { addCompanyUser, loading, error } = useCompanyUserAddMutation();
+  const { addCompanyUser, loading, error, data } = useCompanyUserAddMutation();
 
-  function onAssignPackage(val: string) {
+  function onAssignPackage(id: string, userId: string) {
     attachPackage({
       variables: {
-        payload: { id: val, userId: params.id as string },
+        payload: { id: id, userId: userId },
       },
       onCompleted() {
-        Toast.success("Paket başarıyla güncellendi.");
+        Toast.show({
+          type: "success",
+          text1: "Müşteri başarıyla oluşturuldu.",
+          visibilityTime: 1000,
+          onHide: () => {
+            router.back();
+          },
+        });
       },
       onError(error: any) {
         Toast.error(error.message);
@@ -77,15 +84,21 @@ const CreateUser = () => {
       variables: {
         payload,
       },
-      onCompleted() {
-        Toast.show({
-          type: "success",
-          text1: "Müşteri başarıyla oluşturuldu.",
-          visibilityTime: 1000,
-          onHide: () => {
-            router.back();
-          },
-        });
+      onCompleted(res) {
+        const id: string = res?.AdminApp_Company_User_add?.id;
+
+        if (selectedPackage) {
+          onAssignPackage(selectedPackage, id);
+        } else {
+          Toast.show({
+            type: "success",
+            text1: "Müşteri başarıyla oluşturuldu.",
+            visibilityTime: 1000,
+            onHide: () => {
+              router.back();
+            },
+          });
+        }
       },
       onError(error: any) {
         Toast.error(error.message);
