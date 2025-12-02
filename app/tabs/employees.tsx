@@ -1,5 +1,5 @@
+import ButtonWithoutFeedback from "@/components/buttons/ButtonWithoutFeedback";
 import Container from "@/components/containers/Container";
-import AddEmployeeModal from "@/components/employees/add-employee-modal";
 import EmployeeDeleteModal from "@/components/employees/employee-delete-modal";
 import UpdateEmployeeModal from "@/components/employees/update-employee-modal";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
@@ -7,12 +7,14 @@ import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
 import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
 import { useQuery } from "@apollo/client/react";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
 
 export default function Employees() {
   const pageLength = 10;
+  const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const { loading, error, data, refetch } = useQuery(AdminApp_Employee_list, {
     variables: { pagination: { number: 1, length: pageLength } },
@@ -110,7 +112,13 @@ export default function Employees() {
 
       <ToastManager />
       {loading && <LoadingOverlay />}
-      <AddEmployeeModal refetch={refetch} />
+      <ButtonWithoutFeedback
+        style={{
+          marginBlockEnd: 10,
+        }}
+        text="Yeni Çalışan Ekle"
+        onPress={() => router.push("/employee/create")}
+      />
       <FlatList
         refreshing={loading}
         onRefresh={() => refetch()}
