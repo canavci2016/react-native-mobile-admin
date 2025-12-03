@@ -21,14 +21,18 @@ export default function UserListSelect({
 
   const userList =
     userListData?.AdminApp_User_list?.map((item: any) => ({
-      ...item,
-      fullName: `${item.name} ${item.lastName}`,
+      label: `${item.name} ${item.lastName}`,
+      value: item.id,
     })) || [];
 
   return (
     <View style={{ width: "100%", marginBlockEnd: 20 }}>
       <DropdownInput
-        data={userList.map((us) => ({ label: us.fullName, value: us.id }))}
+        onFocus={() => {
+          refetch();
+        }}
+        icon="user"
+        data={userList}
         label="Müşteriler"
         val={user}
         setVal={setUser}

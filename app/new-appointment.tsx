@@ -24,8 +24,11 @@ const NewAppointment = () => {
   const [availability, setAvailability] = useState("");
   const [user, setUser] = useState("");
 
-  const { getEmployeeListById, data: employeeAvailability } =
-    useEmployeeEmployeeListByEmployeeIdLazyQuery();
+  const {
+    getEmployeeListById,
+    data: employeeAvailability,
+    refetch: refetchEmployeeAvailability,
+  } = useEmployeeEmployeeListByEmployeeIdLazyQuery();
 
   const { createEmployeeAppointment, loading: empAppointmentLoading } =
     useEmployeeAppointmentAddMutation();
@@ -117,6 +120,9 @@ const NewAppointment = () => {
       </View>
       <View style={{ width: "100%" }}>
         <DropdownInput
+          onFocus={() => {
+            refetchEmployeeAvailability();
+          }}
           data={availabilities.map((us) => ({
             label: us.labelName,
             value: us.id,

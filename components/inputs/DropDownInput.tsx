@@ -9,12 +9,14 @@ const DropdownInput = ({
   label,
   setVal,
   icon = "user",
+  onFocus,
 }: {
   data: { label: string; value: string }[];
   label: string;
   val: string | null;
   setVal: (val: string) => void;
   icon: "user" | "calendar" | "downcircleo" | "upcircleo";
+  onFocus?: () => void;
 }) => {
   const [isFocus, setIsFocus] = useState(false);
 
@@ -46,7 +48,10 @@ const DropdownInput = ({
         placeholder={!isFocus ? label : "..."}
         searchPlaceholder="Arama ..."
         value={val}
-        onFocus={() => setIsFocus(true)}
+        onFocus={() => {
+          setIsFocus(true);
+          onFocus && onFocus();
+        }}
         onBlur={() => setIsFocus(false)}
         onChange={(item) => {
           setVal(item.value);

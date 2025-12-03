@@ -37,10 +37,14 @@ export default function EmployeeListSelect({
 
   return (
     <DropdownInput
+      onFocus={() => {
+        refetch();
+      }}
       data={employees.map((us) => ({ label: us.fullName, value: us.id }))}
       label="Çalışanlar"
       val={val}
       setVal={setVal}
+      icon={"user"}
     />
   );
 }
