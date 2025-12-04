@@ -33,7 +33,9 @@ const PackageForm = ({
   mutation: any;
   defaultValues?: any;
 }) => {
-  const [form, setForm] = useState<FormType>({} as FormType);
+  const [form, setForm] = useState<FormType>({
+    expiresInType: "DAY",
+  } as FormType);
   const [errors, setErrors] = useState<FormErrors>({});
 
   const selectItems = useMemo(
@@ -154,7 +156,11 @@ const PackageForm = ({
       </View>
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
-          placeholder="Period"
+          placeholder={
+            ["MONTH", "YEAR"].includes(form?.expiresInType)
+              ? "süre"
+              : "Kaç gün geçerli"
+          }
           keyboardType="numeric"
           defaultValue={form?.expiresInNumber?.toString()}
           onChangeText={(value: string) => {
@@ -167,7 +173,15 @@ const PackageForm = ({
         />
       </View>
 
-      <View style={{ width: "100%", marginBlockEnd: 10 }}>
+      <View
+        style={{
+          width: "100%",
+          marginBlockEnd: 10,
+          display: ["MONTH", "YEAR"].includes(form?.expiresInType)
+            ? "flex"
+            : "none",
+        }}
+      >
         <DropdownInput
           data={selectItems}
           label="Period Tipi"
