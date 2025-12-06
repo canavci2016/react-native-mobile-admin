@@ -4,7 +4,7 @@ import TextInput from "@/components/inputs/TextInput";
 import { BasicErrorDisplay } from "@/components/shared/basic-error";
 import { useCompanyEmployeeAddMutation } from "@/hooks/company/useCompanyEmployeeAddMutation";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -44,6 +44,7 @@ const CreateEmployee = () => {
   const router = useRouter();
   const [form, setForm] = useState<FormType>({} as FormType);
   const [errors, setErrors] = useState<{ message: string }>({ message: "" });
+  const reloadId = useId();
 
   const { addCompanyEmployee } = useCompanyEmployeeAddMutation();
 
@@ -58,7 +59,10 @@ const CreateEmployee = () => {
           text1: "Çalışan başarıyla oluşturuldu.",
           visibilityTime: 1000,
           onHide: () => {
-            router.back();
+            router.push({
+              pathname: "/tabs/employees",
+              params: { reload: reloadId },
+            });
           },
         });
       },
@@ -77,10 +81,6 @@ const CreateEmployee = () => {
 
     if (!form.lastName || form.lastName.trim() === "") {
       messages.push("Soyad alanı zorunludur");
-    }
-
-    if (!form.email || form.email.trim() === "") {
-      messages.push("E-Posta alanı zorunludur");
     }
 
     if (!form.password || form.password.trim() === "") {
@@ -167,20 +167,6 @@ const CreateEmployee = () => {
                 }
               />
             </View>
-
-            <View style={{ width: "100%" }}>
-              <TextInput
-                placeholder="E-Posta"
-                style={{ width: "100%" }}
-                defaultValue={form?.email}
-                onChangeText={(e) =>
-                  setForm({
-                    ...form,
-                    email: e,
-                  })
-                }
-              />
-            </View>
             <View style={{ width: "100%" }}>
               <TextInput
                 placeholder="Şifre"
@@ -190,20 +176,6 @@ const CreateEmployee = () => {
                   setForm({
                     ...form,
                     password: e,
-                  })
-                }
-              />
-            </View>
-
-            <View style={{ width: "100%" }}>
-              <TextInput
-                placeholder="Telefon (opsiyonel)"
-                style={{ width: "100%" }}
-                defaultValue={form?.phone}
-                onChangeText={(e) =>
-                  setForm({
-                    ...form,
-                    phone: e,
                   })
                 }
               />

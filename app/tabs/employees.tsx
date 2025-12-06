@@ -7,7 +7,7 @@ import Header from "@/components/shared/header";
 import Pagination from "@/components/shared/pagination/pagination";
 import { AdminApp_Employee_list } from "@/hooks/admin/useAdminEmployeeListQuery";
 import { useQuery } from "@apollo/client/react";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import ToastManager from "toastify-react-native/components/ToastManager";
@@ -19,6 +19,7 @@ export default function Employees() {
   const { loading, error, data, refetch } = useQuery(AdminApp_Employee_list, {
     variables: { pagination: { number: 1, length: pageLength } },
   });
+  const { reload = null } = useLocalSearchParams();
 
   useEffect(() => {
     refetch({ pagination: { number: currentPage, length: pageLength } });

@@ -1,4 +1,5 @@
 import ScrollContainer from "@/components/containers/ScrollContainer";
+import Header from "@/components/shared/header";
 import { useAdminAppointmentCountQuery } from "@/hooks/admin/useAdminAppointmentCountQuery";
 import { useAdminUserCountQuery } from "@/hooks/admin/useAdminUserCountQuery";
 import { Ionicons } from "@expo/vector-icons";
@@ -46,6 +47,8 @@ const DashboardScreen: React.FC = () => {
       }}
     >
       {/* Header */}
+
+      <Header />
 
       <View style={{ width: "100%", alignItems: "center" }}>
         <Text style={styles.title}>Yönetim</Text>
