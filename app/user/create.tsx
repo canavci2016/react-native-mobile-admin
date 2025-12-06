@@ -3,9 +3,11 @@ import Container from "@/components/containers/Container";
 import DropdownInput from "@/components/inputs/DropDownInput";
 import TextInput from "@/components/inputs/TextInput";
 import { BasicErrorDisplay } from "@/components/shared/basic-error";
+import { AdminApp_Auth_profile } from "@/hooks/admin/useAdminAuthProfileQuery";
 import { useCompanyUserAddMutation } from "@/hooks/company/useCompanyUserAddMutation";
 import { useCompanyUserPackageAttachMutation } from "@/hooks/company/useCompanyUserPackageAttachMutation";
 import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
+import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -55,8 +57,8 @@ const CreateUser = () => {
     error: packageError,
   } = useCompanyUserPackageListQuery();
   const { attachPackage } = useCompanyUserPackageAttachMutation();
-
   const { addCompanyUser, loading, error, data } = useCompanyUserAddMutation();
+  const { data: authProfileData } = useQuery(AdminApp_Auth_profile);
 
   function onAssignPackage(id: string, userId: string) {
     attachPackage({
@@ -123,7 +125,6 @@ const CreateUser = () => {
 
     if (messages.length > 0) {
       setErrors({ message: messages.join(", ") });
-      Toast.error(messages.join(", "));
       return false;
     }
 
@@ -210,19 +211,6 @@ const CreateUser = () => {
 
             <View style={{ width: "100%" }}>
               <TextInput
-                placeholder="E-Posta (opsiyonel)"
-                style={{ width: "100%" }}
-                defaultValue={form?.email}
-                onChangeText={(e) =>
-                  setForm({
-                    ...form,
-                    email: e,
-                  })
-                }
-              />
-            </View>
-            <View style={{ width: "100%" }}>
-              <TextInput
                 placeholder="Şifre"
                 style={{ width: "100%" }}
                 defaultValue={form?.password}
@@ -235,36 +223,21 @@ const CreateUser = () => {
               />
             </View>
 
-            <View style={{ width: "100%" }}>
-              <TextInput
-                placeholder="Telefon (opsiyonel)"
-                style={{ width: "100%" }}
-                defaultValue={form?.phone}
-                onChangeText={(e) =>
-                  setForm({
-                    ...form,
-                    phone: e,
-                  })
-                }
-              />
-            </View>
-
-            <View style={{ width: "100%" }}>
-              <Label>Paketler</Label>
-              <DropdownInput
-                data={updatedPackages}
-                label={""}
-                val={selectedPackage}
-                setVal={setSelectedPackage}
-                icon={"user"}
-              />
-            </View>
+            {authProfileData?.AdminApp_Auth_profile.enableUserPackageSystem && (
+              <View style={{ width: "100%" }}>
+                <Label>Paketler</Label>
+                <DropdownInput
+                  data={updatedPackages}
+                  label={""}
+                  val={selectedPackage}
+                  setVal={setSelectedPackage}
+                  icon={"user"}
+                />
+              </View>
+            )}
 
             <View style={{ width: "100%", marginBlockEnd: 20 }}>
-              <ButtonWithoutFeedback
-                onPress={handleSubmit}
-                text="Müşteri Oluştur"
-              />
+              <ButtonWithoutFeedback onPress={handleSubmit} text="Kaydet" />
             </View>
           </Container>
         </ScrollView>
