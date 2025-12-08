@@ -54,10 +54,6 @@ const EmployeeForm = ({
       messages.push("Soyad alanı zorunludur");
     }
 
-    if (!form.email || form.email.trim() === "") {
-      messages.push("E-Posta alanı zorunludur");
-    }
-
     if (!defaultValues) {
       if (!form.password || form.password.trim() === "") {
         messages.push("Şifre alanı zorunludur");
@@ -90,8 +86,17 @@ const EmployeeForm = ({
         payload: form,
       },
       onCompleted() {
-        refetch();
-        setIsOpen(false);
+        Toast.success("Çalışan başarıyla kaydedildi.");
+
+        Toast.show({
+          type: "success",
+          text1: "Çalışan başarıyla kaydedildi.",
+          visibilityTime: 1000,
+          onHide: () => {
+            refetch();
+            setIsOpen(false);
+          },
+        });
       },
       onError(error: any) {
         Toast.error(error.message);
@@ -141,7 +146,7 @@ const EmployeeForm = ({
 
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
-          placeholder="E-Posta"
+          placeholder="E-Posta (opsiyonel)"
           defaultValue={form?.email}
           onChangeText={(e) =>
             setForm({
