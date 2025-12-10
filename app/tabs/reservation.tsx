@@ -34,7 +34,7 @@ export default function HomeScreen() {
   const router = useRouter();
 
   async function onRefresh() {
-    setCurrentPage(currentPage);
+    refetch({ pagination: { number: currentPage, length: pageLength } });
   }
 
   const items = data?.AdminApp_Appointment_list || [];
