@@ -139,7 +139,6 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   footerText: {
-    display: "none",
     marginTop: 24,
     fontSize: 14,
     color: "#666",
