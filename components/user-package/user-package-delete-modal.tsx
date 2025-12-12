@@ -1,4 +1,4 @@
-import { useCompanyUserPackageDeleteMutation } from "@/hooks/company/useCompanyUserPackageDeleteMutation";
+import { useCompanyUserPackageDetachMutation } from "@/hooks/company/useCompanyUserPackageDetachMutation";
 import { X } from "@tamagui/lucide-icons";
 import React, { useState } from "react";
 import { Text, View } from "react-native";
@@ -14,11 +14,11 @@ export default function UserPackageDeleteModal({
   refetch: any;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const { deleteUserPackage } = useCompanyUserPackageDeleteMutation();
+  const { detachUserPackage, error } = useCompanyUserPackageDetachMutation();
 
   const handleSubmit = () => {
-    deleteUserPackage({
-      variables: { id: selectedItem.id },
+    detachUserPackage({
+      variables: { payload: { id: selectedItem.id } },
       onCompleted() {
         Toast.success("Silme işlemi başarıyla gerçekleşti");
         refetch();
