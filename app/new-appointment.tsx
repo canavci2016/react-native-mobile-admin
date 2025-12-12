@@ -5,10 +5,8 @@ import Container from "@/components/containers/Container";
 import LoadingOverlay from "@/components/feedbacks/LoadingOverlay";
 import DateInput from "@/components/inputs/DateInput";
 import DropdownInput from "@/components/inputs/DropDownInput";
-import { useCompanyAppointmentAddMutation } from "@/hooks/company/useCompanyAppointmentAddMutation";
-import { useEmployeeAppointmentAddMutation } from "@/hooks/employee/useEmployeeAppointmentAddMutation";
+import { useAdminAppointmentAddMutation } from "@/hooks/admin/useAdminAppointmentAddMutation";
 import { useEmployeeEmployeeListByEmployeeIdLazyQuery } from "@/hooks/employee/useEmployeeEmployeeListByEmployeeIdLazyQuery";
-import useUserRole from "@/hooks/useUserRole";
 import { useRouter } from "expo-router";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
@@ -17,7 +15,6 @@ import ToastManager, { Toast } from "toastify-react-native";
 
 const NewAppointment = () => {
   const router = useRouter();
-  const { isCompany, isLoading: isRoleLoading } = useUserRole();
   const [date, setDate] = useState(new Date());
   const [employee, setEmployee] = useState("");
   const [items, setItems] = useState([]);
@@ -30,10 +27,8 @@ const NewAppointment = () => {
     refetch: refetchEmployeeAvailability,
   } = useEmployeeEmployeeListByEmployeeIdLazyQuery();
 
-  const { createEmployeeAppointment, loading: empAppointmentLoading } =
-    useEmployeeAppointmentAddMutation();
-  const { createCompanyAppointment, loading: compAppointmentLoading } =
-    useCompanyAppointmentAddMutation();
+  const { createAdminAppointment, loading: adAppointmentLoading } =
+    useAdminAppointmentAddMutation();
 
   useEffect(() => {
     if (employee) {
@@ -73,27 +68,16 @@ const NewAppointment = () => {
       userId: user,
     };
 
-    isCompany
-      ? createCompanyAppointment({
-          variables: { payload: requestData },
-          onCompleted() {
-            Toast.success("Randevu başarıyla oluşturuldu.");
-            router.push("/tabs/reservation");
-          },
-          onError(error) {
-            Toast.error(error.message);
-          },
-        })
-      : createEmployeeAppointment({
-          variables: { payload: requestData },
-          onCompleted() {
-            Toast.success("Randevu başarıyla oluşturuldu.");
-            router.push("/tabs/reservation");
-          },
-          onError(error) {
-            Toast.error(error.message);
-          },
-        });
+    createAdminAppointment({
+      variables: { payload: requestData },
+      onCompleted() {
+        Toast.success("Randevu başarıyla oluşturuldu.");
+        router.push("/tabs/reservation");
+      },
+      onError(error) {
+        Toast.error(error.message);
+      },
+    });
   };
 
   const availabilities =
@@ -105,9 +89,7 @@ const NewAppointment = () => {
   return (
     <Container>
       <ToastManager />
-      {(isRoleLoading || empAppointmentLoading || compAppointmentLoading) && (
-        <LoadingOverlay />
-      )}
+      {adAppointmentLoading && <LoadingOverlay />}
       <View style={{ width: "100%" }}>
         <DateInput onValueChange={setDate} value={date} label="Tarih" />
       </View>
