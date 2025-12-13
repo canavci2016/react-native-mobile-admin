@@ -215,6 +215,7 @@ const NewAppointment = () => {
                 placeholder="Şifre"
                 style={{ width: "100%" }}
                 defaultValue={form?.password}
+                secureTextEntry
                 onChangeText={(e) =>
                   setForm({
                     ...form,

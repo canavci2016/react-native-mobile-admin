@@ -147,6 +147,7 @@ export default function EmployeeProfileScreen() {
         <View>
           <Label>Şifre</Label>
           <Input
+            secureTextEntry
             onChange={(e) => setForm({ ...form, password: e.nativeEvent.text })}
             value={form.password}
             placeholder="Şifre"

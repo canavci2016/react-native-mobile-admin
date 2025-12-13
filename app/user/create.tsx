@@ -221,6 +221,7 @@ const CreateUser = () => {
               <TextInput
                 placeholder="Şifre"
                 style={{ width: "100%" }}
+                secureTextEntry
                 defaultValue={form?.password}
                 onChangeText={(e) =>
                   setForm({

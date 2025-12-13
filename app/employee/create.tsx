@@ -170,6 +170,7 @@ const CreateEmployee = () => {
             <View style={{ width: "100%" }}>
               <TextInput
                 placeholder="Şifre"
+                secureTextEntry
                 style={{ width: "100%" }}
                 defaultValue={form?.password}
                 onChangeText={(e) =>

@@ -159,6 +159,7 @@ const EmployeeForm = ({
       <View style={{ width: "100%", marginBlockEnd: 10 }}>
         <Input
           placeholder="Şifre"
+          secureTextEntry
           defaultValue={form?.password}
           onChangeText={(e) =>
             setForm({

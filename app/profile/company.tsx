@@ -138,6 +138,7 @@ export default function CompanyProfileScreen() {
         <View>
           <Label>Şifre</Label>
           <Input
+            secureTextEntry
             onChange={(e) => setForm({ ...form, password: e.nativeEvent.text })}
             value={form.password}
             placeholder="Şifre"
