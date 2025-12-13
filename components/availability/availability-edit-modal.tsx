@@ -21,9 +21,6 @@ export default function AvailabilityEditModal({
   const [isOpen, setIsOpen] = useState(false);
   const { isCompany } = useUserRole();
   const [capacity, setCapacity] = useState(selecteItem.capacity);
-  //   const [startTime, setStartTime] = useState(
-  //     moment(selecteItem.startTime, "HH:mm:ss").toDate()
-  //   );
   const [endTime, setEndTime] = useState(
     moment(selecteItem.endTime, "HH:mm:ss").toDate()
   );
@@ -38,7 +35,7 @@ export default function AvailabilityEditModal({
     const payload = {
       //   startTime: moment(startTime).format("HH:mm"),
       endTime: moment(endTime).format("HH:mm"),
-      capacity,
+      capacity: parseInt(capacity),
     };
 
     isCompany
@@ -52,10 +49,8 @@ export default function AvailabilityEditModal({
             refetch();
             setIsOpen(false);
           },
-          onError() {
-            Toast.error(
-              "İşlem sırasında bir hata oluştu lütfen tekrar deneyin"
-            );
+          onError(e) {
+            Toast.error("İşlem sırasında bir hata oluştu: " + e.message);
           },
         })
       : updateEmployeeAvailability({
@@ -133,7 +128,7 @@ export default function AvailabilityEditModal({
                 placeholder="Kapasite"
                 containerStyle={{ marginBottom: 0 }}
                 label="Kapasite"
-                value={capacity}
+                value={capacity.toString()}
                 onChangeText={setCapacity}
               />
               {/* <TimeInput

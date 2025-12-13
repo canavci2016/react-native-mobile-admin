@@ -10,6 +10,7 @@ import ToastManager, { Toast } from "toastify-react-native";
 import ButtonWithoutFeedback from "../buttons/ButtonWithoutFeedback";
 import DateInput from "../inputs/DateInput";
 import DropdownInput from "../inputs/DropDownInput";
+import TextInput from "../inputs/TextInput";
 import TimeInput from "../inputs/TimeInput";
 
 function roundToQuarter(date: Date) {
@@ -42,6 +43,7 @@ export default function AvailabilityAddModal({
   const [endTime, setEndTime] = useState(() =>
     roundToQuarter(moment().add(1, "hour").toDate())
   );
+  const [capacity, setCapacity] = useState(1);
 
   useEffect(() => {
     if (selectedDate) {
@@ -76,6 +78,11 @@ export default function AvailabilityAddModal({
       return;
     }
 
+    if (capacity <= 0) {
+      Toast.error("Kişi adeti en az 1 olmalıdır");
+      return;
+    }
+
     isCompany
       ? addCompanyAvailability({
           variables: {
@@ -84,6 +91,7 @@ export default function AvailabilityAddModal({
               employeeId: employee,
               startTime: moment(startTime).format("HH:mm"),
               endTime: moment(endTime).format("HH:mm"),
+              capacity: parseInt(capacity.toString()),
             },
           },
           onCompleted() {
@@ -92,9 +100,7 @@ export default function AvailabilityAddModal({
             setIsOpen(false);
           },
           onError(e) {
-            Toast.error(
-              "İşlem sırasında bir hata oluştu lütfen tekrar deneyin"
-            );
+            Toast.error("İşlem sırasında bir hata oluştu: " + e.message);
           },
         })
       : addEmployeeAvailability({
@@ -103,6 +109,7 @@ export default function AvailabilityAddModal({
               availableDate: moment(availableDate).format("YYYY-MM-DD"),
               startTime: moment(startTime).format("HH:mm"),
               endTime: moment(endTime).format("HH:mm"),
+              capacity: parseInt(capacity.toString()),
             },
           },
           onCompleted() {
@@ -184,6 +191,11 @@ export default function AvailabilityAddModal({
                 value={availableDate}
                 onValueChange={(e: any) => setAvailableDate(e)}
                 label="Tarih"
+              />
+              <TextInput
+                value={capacity.toString()}
+                onChangeText={(e: any) => setCapacity(e)}
+                label="Kişi adeti"
               />
               <TimeInput
                 value={startTime}
