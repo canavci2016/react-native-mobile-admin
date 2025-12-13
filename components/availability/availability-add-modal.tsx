@@ -1,6 +1,4 @@
-import { useCompanyEmployeeAvailabilityAddMutation } from "@/hooks/company/useCompanyEmployeeAvailabilityAddMutation";
-import { useEmployeeEmployeeAvailabilityAddMutation } from "@/hooks/employee/useEmployeeEmployeeAvailabilityAddMutation";
-import useUserRole from "@/hooks/useUserRole";
+import { useAdminEmployeeAvailabilityAddMutation } from "@/hooks/admin/useAdminEmployeeAvailabilityAddMutation";
 import { X } from "@tamagui/lucide-icons";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
@@ -33,7 +31,6 @@ export default function AvailabilityAddModal({
   refetch: any;
   selectedDate: any;
 }) {
-  const { isCompany } = useUserRole();
   const [isOpen, setIsOpen] = useState(false);
   const [availableDate, setAvailableDate] = useState(moment().toDate());
   const [employee, setEmployee] = useState("");
@@ -51,11 +48,7 @@ export default function AvailabilityAddModal({
     }
   }, [selectedDate]);
 
-  const { addCompanyAvailability } =
-    useCompanyEmployeeAvailabilityAddMutation();
-
-  const { addEmployeeAvailability } =
-    useEmployeeEmployeeAvailabilityAddMutation();
+  const { addAvailability } = useAdminEmployeeAvailabilityAddMutation();
 
   const handleSubmit = () => {
     if (!employee) {
@@ -83,46 +76,25 @@ export default function AvailabilityAddModal({
       return;
     }
 
-    isCompany
-      ? addCompanyAvailability({
-          variables: {
-            payload: {
-              availableDate: moment(availableDate).format("YYYY-MM-DD"),
-              employeeId: employee,
-              startTime: moment(startTime).format("HH:mm"),
-              endTime: moment(endTime).format("HH:mm"),
-              capacity: parseInt(capacity.toString()),
-            },
-          },
-          onCompleted() {
-            Toast.success("İşlem başarıyla gerçekleşti");
-            refetch();
-            setIsOpen(false);
-          },
-          onError(e) {
-            Toast.error("İşlem sırasında bir hata oluştu: " + e.message);
-          },
-        })
-      : addEmployeeAvailability({
-          variables: {
-            payload: {
-              availableDate: moment(availableDate).format("YYYY-MM-DD"),
-              startTime: moment(startTime).format("HH:mm"),
-              endTime: moment(endTime).format("HH:mm"),
-              capacity: parseInt(capacity.toString()),
-            },
-          },
-          onCompleted() {
-            Toast.success("İşlem başarıyla gerçekleşti");
-            refetch();
-            setIsOpen(false);
-          },
-          onError(e) {
-            Toast.error(
-              "İşlem sırasında bir hata oluştu lütfen tekrar deneyin"
-            );
-          },
-        });
+    const payload = {
+      availableDate: moment(availableDate).format("YYYY-MM-DD"),
+      employeeId: employee,
+      startTime: moment(startTime).format("HH:mm"),
+      endTime: moment(endTime).format("HH:mm"),
+      capacity: parseInt(capacity.toString()),
+    };
+
+    addAvailability({
+      variables: { payload: payload },
+      onCompleted() {
+        Toast.success("İşlem başarıyla gerçekleşti");
+        refetch();
+        setIsOpen(false);
+      },
+      onError(e) {
+        Toast.error("İşlem sırasında bir hata oluştu: " + e.message);
+      },
+    });
   };
   return (
     <View style={{ width: "100%" }}>
