@@ -14,8 +14,7 @@
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://api.slotory.com/graphql",
-        "EXPO_PUBLIC_COMPANY_SECRET_KEY": "5UrH1rgq2P74wqPR6GKd8dvs2dzlpjGHYORojvrwWqBc7AJu6qdfi1uodGlpeySf"
+        "EXPO_PUBLIC_API_URL": "https://api.slotory.com/graphql"
       }
     }
   },

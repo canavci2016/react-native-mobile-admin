@@ -33,13 +33,11 @@ function graphqlClient(authToken: string | null | undefined) {
   });
 
   const authLink = new SetContextLink(async ({ headers }) => {
-    const companySecretKey = process.env.EXPO_PUBLIC_COMPANY_SECRET_KEY;
-
     return {
       headers: {
         ...headers,
         authorization: authToken ? `Bearer ${authToken}` : "",
-        CompanySecretKey: companySecretKey ? companySecretKey : "",
+        CompanySecretKey: "",
       },
     };
   });
