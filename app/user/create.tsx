@@ -9,7 +9,7 @@ import { useCompanyUserPackageAttachMutation } from "@/hooks/company/useCompanyU
 import { useCompanyUserPackageListQuery } from "@/hooks/company/useCompanyUserPackageListQuery";
 import { useQuery } from "@apollo/client/react";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -50,6 +50,7 @@ const CreateUser = () => {
   const [form, setForm] = useState<FormType>({} as FormType);
   const [errors, setErrors] = useState<{ message: string }>({ message: "" });
   const [selectedPackage, setSelectedPackage] = useState("");
+  const reloadId = useId();
 
   const {
     data: packages,
@@ -71,6 +72,10 @@ const CreateUser = () => {
           text1: "Müşteri başarıyla oluşturuldu.",
           visibilityTime: 1000,
           onHide: () => {
+            router.push({
+              pathname: "/tabs/users",
+              params: { reload: reloadId },
+            });
             router.back();
           },
         });
@@ -97,7 +102,10 @@ const CreateUser = () => {
             text1: "Müşteri başarıyla oluşturuldu.",
             visibilityTime: 1000,
             onHide: () => {
-              router.back();
+              router.push({
+                pathname: "/tabs/users",
+                params: { reload: reloadId },
+              });
             },
           });
         }

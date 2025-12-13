@@ -8,7 +8,7 @@ import UserDeleteModal from "@/components/users/user-delete-modal";
 import { AdminApp_User_list } from "@/hooks/admin/useAdminUserListQuery";
 import useUserRole from "@/hooks/useUserRole";
 import { useQuery } from "@apollo/client/react";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
   FlatList,
@@ -29,10 +29,17 @@ export default function Users() {
   });
   const { isCompany, isLoading: isRoleLoading } = useUserRole();
   const [search, setSearch] = useState("");
+  const { reload = null } = useLocalSearchParams();
 
   useEffect(() => {
     refetch({ pagination: { number: currentPage, length: pageLength } });
   }, [currentPage]);
+
+  useEffect(() => {
+    if (reload) {
+      refetch({ pagination: { number: currentPage, length: pageLength } });
+    }
+  }, [reload]);
 
   useEffect(() => {
     refetch({
