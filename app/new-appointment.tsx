@@ -103,7 +103,9 @@ const NewAppointment = () => {
       <View style={{ width: "100%" }}>
         <DropdownInput
           onFocus={() => {
-            refetchEmployeeAvailability();
+            if (employee) {
+              refetchEmployeeAvailability();
+            }
           }}
           data={availabilities.map((us) => ({
             label: us.labelName,
