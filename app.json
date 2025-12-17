@@ -14,7 +14,8 @@
       "jsEngine": "jsc",
       "bundleIdentifier": "com.slotory.admin",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIBackgroundModes": []
       }
     },
     "android": {
