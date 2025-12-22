@@ -133,10 +133,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   logo: {
-    width: 100,
-    height: 100,
+    width: 200,
+    height: 200,
     resizeMode: "contain",
-    marginBottom: 32,
   },
   footerText: {
     marginTop: 24,
