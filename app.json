@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Slotory",
-    "slug": "slotory",
-    "version": "2.0.0",
+    "name": "SlotoryAdmin",
+    "slug": "slotoryadmin",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
     "scheme": "slotory-admin",
@@ -12,7 +12,7 @@
     "ios": {
       "supportsTablet": true,
       "jsEngine": "jsc",
-      "bundleIdentifier": "com.slotory.admin",
+      "bundleIdentifier": "com.slotory.admin.prod",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": []
@@ -80,10 +80,10 @@
     },
     "extra": {
       "eas": {
-        "projectId": "b29f4623-1ce3-49aa-95a8-77ff5960c7d8"
+        "projectId": "3147c383-9fda-4400-9475-68281e6a727c"
       },
       "router": {}
     },
-    "owner": "multireservation1"
+    "owner": "multi-reservation"
   }
 }
