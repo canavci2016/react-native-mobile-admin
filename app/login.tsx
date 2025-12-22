@@ -141,7 +141,6 @@ const styles = StyleSheet.create({
     marginTop: 24,
     fontSize: 14,
     color: "#666",
-    display: "none",
   },
   link: {
     color: "#000",
